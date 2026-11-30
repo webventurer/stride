@@ -145,7 +145,7 @@ describe("card check", () => {
     ok(check.includes("| <the card's words> | Not acted on |"));
     ok(
       check.includes(
-        "It is current on the same tree as `git rev-parse HEAD^{tree}`, the same card and every verdict Kept, Fixed or Not acted on",
+        "It is current on the same tree as `git rev-parse HEAD^{tree}`, the same card and every verdict Kept, Fixed, Not acted on or Note",
       ),
     );
   });
@@ -188,12 +188,12 @@ describe("card check", () => {
     );
     ok(
       check.includes(
-        "`no fresh check: the card's own change is as checked`, same card, every verdict Kept, Fixed or Not acted on",
+        "`no fresh check: the card's own change is as checked`, same card, every verdict Kept, Fixed, Not acted on or Note",
       ),
     );
     ok(
       check.includes(
-        "Any other line from the script, or a different card, every verdict Kept, Fixed or Not acted on",
+        "Any other line from the script, or a different card, every verdict Kept, Fixed, Not acted on or Note",
       ),
     );
     ok(
@@ -329,6 +329,121 @@ describe("card check", () => {
   });
 });
 
+describe("a late round", () => {
+  const check = read(".claude/commands/linear/reference/card-check.md");
+  const anchor = "card-check.md#only-a-broken-main-promise-stops-a-late-round";
+  const section = check.slice(
+    check.indexOf("## Only a broken main promise stops a late round"),
+    check.indexOf("## 1. Run the reviewers"),
+  );
+
+  it("is a check run again once the branch holds work, never a first check", () => {
+    ok(section.includes("run again"));
+    ok(section.includes("git log origin/main..<card-branch> --oneline"));
+    ok(
+      section.includes(
+        "A first start check and a first end check are never late",
+      ),
+    );
+    ok(section.includes('A card with no "The change:" line'));
+  });
+
+  it("writes the stop rule before the reviewers start and keeps it in the record", () => {
+    ok(
+      inOrder(section, [
+        "Before the reviewers start",
+        "`Stop rule: <sentence>`",
+        '"The change:" line',
+        "/tmp/<identifier>/stop-rule.txt",
+        "isn't changed once the findings are read",
+      ]),
+    );
+    ok(check.includes("Stop rule: <sentence, in a late round only>"));
+  });
+
+  it("stops only for the stop rule and the findings that always stop", () => {
+    for (const phrase of [
+      "`unclear`, `uncheckable` or `contradictory`",
+      "outside the repo",
+      "`done` finding from all three reviewers",
+      "decision recorded in a comment that the card doesn't carry",
+      "empty verdicts file",
+    ]) {
+      ok(section.includes(phrase), phrase);
+    }
+  });
+
+  it("notes everything else, changing nothing and starting no new round", () => {
+    ok(section.includes("Neither the card nor the code changes for a note"));
+    ok(section.includes("A note starts no round"));
+    ok(section.includes("**Late check notes**"));
+    ok(check.includes("| <the card's words> | Note |"));
+    ok(
+      check.includes(
+        "recorded as Not acted on with its reason, or, in a late round, as a Note",
+      ),
+    );
+  });
+
+  it("is applied by /linear:start step 3 to a resumed start check", () => {
+    const start = read(".claude/commands/linear/start.md");
+    const step3 = start.slice(
+      start.indexOf("### 3. Check the card"),
+      start.indexOf("### 4. Load project context"),
+    );
+
+    ok(step3.includes(anchor));
+    ok(step3.includes("stop-rule.txt"));
+    ok(step3.includes("`Stop rule:`"));
+    ok(step3.includes("Every other stop is a note"));
+  });
+
+  it("reads the card's branch, not whatever is checked out", () => {
+    const start = read(".claude/commands/linear/start.md");
+
+    ok(start.includes("git log origin/main..<card-branch> --oneline"));
+    ok(!start.includes("origin/main..HEAD"));
+    ok(!check.includes("origin/main..HEAD"));
+  });
+
+  it("keeps the stop rule in the record of a card found already done", () => {
+    const start = read(".claude/commands/linear/start.md");
+    const done = start
+      .split("\n")
+      .find((line) => line.startsWith("5. **Already done**"));
+
+    ok(done.includes("leaving out `--findings` outside a late round"));
+  });
+
+  it("is applied by /linear:finish to its fresh check, and Note rows pass", () => {
+    const finish = read(".claude/commands/linear/finish.md");
+    const step8 = finish.slice(
+      finish.indexOf("### 8. Check the change against its card"),
+      finish.indexOf("### 9. Merge"),
+    );
+
+    ok(step8.includes(anchor));
+    ok(step8.includes("stop rule"));
+    ok(
+      step8.includes(
+        "every recorded verdict is Kept, Fixed, Not acted on or Note",
+      ),
+    );
+    ok(step8.includes("starts no new round"));
+  });
+
+  it("tells the start reviewers the notes are stride's own record", () => {
+    const brief = read(
+      ".claude/commands/linear/reference/card-start-review.md",
+    );
+
+    ok(brief.includes(anchor));
+    ok(brief.includes("stop rule"));
+    ok(brief.includes("becomes a note"));
+    ok(brief.includes("a notes comment, which starts `**Late check notes**`"));
+  });
+});
+
 describe("carrying a merged card's lesson to Todo", () => {
   it("runs in /linear:finish after Done and before the milestone check", () => {
     const finish = read(".claude/commands/linear/finish.md");
@@ -363,7 +478,7 @@ describe("carrying a merged card's lesson to Todo", () => {
       ),
     );
     ok(brief.includes("a card with no check record is read from the pull request alone"));
-    ok(brief.includes("whose verdict is Fixed or Not acted on, as one rule"));
+    ok(brief.includes("whose verdict is Fixed, Not acted on or Note, as one rule"));
     ok(brief.includes('cards-to-come <issue-id> --project "<project>"'));
     ok(
       brief.includes(

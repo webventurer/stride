@@ -168,6 +168,8 @@ Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). The command su
 
 **The check at the start looks only at what is new.** A card that has passed a check carries a comment saying so. If nothing has reached `main` since, nobody has commented on the card or its siblings, and the card reads the same, the start check is skipped and says why. If something has, the reviewers look only at what changed. A card with no such comment, or reworded since, is checked in full.
 
+**Late checks stop only for the card's main promise.** Once work has started, a repeated check fixes only what would break that promise, plus the few findings that always stop. Everything else becomes a note that starts no new round, as [late rounds](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#late-rounds) sets out.
+
 <mark>**While iterating, you naturally produce journey-shaped commits — "first attempt", "wait that broke X", "ok now it's fixed", "format pass". Before merge, those should be rewritten to describe where you ended up, not how you got there.**</mark>
 
 The agent groups commits by purpose and squashes similar ones into single commits with rewritten messages. Conservative by default — when uncertain whether two commits belong together, they stay separate. The user gates via terminal review and can recover the original commits via reflog if a squash was wrong.
@@ -209,7 +211,7 @@ Reviewer feedback takes priority over the original issue — plans evolve throug
 
 ### /linear:finish
 
-**Finish the issue.** Runs build + tests (stops if they fail), re-checks the change against its card if the card's own change or wording moved since the last passing check (work pulled in from `main` without a clash doesn't count), [unless only unpromised docs or card wording changed, and neither a promise nor behaviour did](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#at-the-end) (stops if a promise is still broken), merges the PR with `--merge` so each atomic commit lands on `main` intact, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
+**Finish the issue.** Runs build + tests (stops if they fail), re-checks the change against its card if the card's own change or wording moved since the last passing check (work pulled in from `main` without a clash doesn't count), [unless only unpromised docs or card wording changed, and neither a promise nor behaviour did](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#at-the-end) (stops if a promise is still broken, except that a [late check](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#late-rounds) only notes what leaves the card's main promise whole), merges the PR with `--merge` so each atomic commit lands on `main` intact, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
 
 The merge commit carries only the default subject. The branch's own commits explain what was built and why, each reading as if the work was done right the first time — no mention of rejections, fix cycles, or iterations.
 

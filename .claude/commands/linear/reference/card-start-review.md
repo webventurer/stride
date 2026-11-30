@@ -17,7 +17,7 @@ Answer one question: **can every promise on this card be checked, should it stil
 - **The card** you were given: its title and whole description. **Today:** (older cards: "Where things stand") is where it says what it assumes about the code; check that assumption against the repository. Its promises are exactly the ones the end check reads; follow [Find the promises](card-check-review.md#find-the-promises) in the end check's brief, including what it says makes no promise
 - **`VISION.md`:** the criterion the card's "Serves:" line (older cards: "Why this matters") claims to serve
 - **The current repository:** the code, tests and documents the card's promises concern
-- **The card's comments:** every comment in the comments file you were given, whatever its time, in a full check as in a check of changes. A comment headed **Lesson from** another card that overtakes a promise is a `stale` finding, as a commit that overtakes one is. A comment that records a decision the card doesn't carry, such as an `Answer:` to a question or a choice agreed on the card, is a `stale` stop: the card is the deal the end check reads, so `proposed` writes the decision into the card as the comment states it. Stride's own records carry no decision: a check record, which starts `**Card checked**`, and a rewrite's comment saying what became of each part
+- **The card's comments:** every comment in the comments file you were given, whatever its time, in a full check as in a check of changes. A comment headed **Lesson from** another card that overtakes a promise is a `stale` finding, as a commit that overtakes one is. A comment that records a decision the card doesn't carry, such as an `Answer:` to a question or a choice agreed on the card, is a `stale` stop: the card is the deal the end check reads, so `proposed` writes the decision into the card as the comment states it. Stride's own records carry no decision: a check record, which starts `**Card checked**`, a notes comment, which starts `**Late check notes**`, and a rewrite's comment saying what became of each part
 - **Finished sibling cards**, when you were given a parent epic. List its cards with `uv run .claude/tools/linear_cli.py list-by-parent <epic-UUID>`, using the UUID you were given, read each Done sibling with `uv run .claude/tools/linear_cli.py issue get <id>`, and see what it shipped with `git log main -i --grep=<id>`
 - **What changed since the card's description last changed.** [Agility](agility.md) says why. Use the time you were given when the card was just rewritten into the new shape, because the rewrite reset the description's change time. Otherwise get that time with `uv run .claude/tools/linear_cli.py issue description-changed-at <card-id>`: the last change to the description, or when the card was created if it never changed. A move between columns, a new place in the column or a new link doesn't move it. Then read:
   - **Commits that reached `main` since that time**, whichever card they came from, if any. This lists them by when GitHub received them, not the date each commit carries, so a commit made earlier but pushed or merged later is still read. `/linear:start` has already fetched `main` from GitHub, so you read it as it is there:
@@ -90,7 +90,7 @@ When the orchestrator says the card is a draft not yet filed, read it as above, 
 When the orchestrator says to check only what changed since a time, the card as it reads now already passed a check then. Read the card, then what changed:
 
 - **Commits that reached `main` since that time:** `.claude/tools/main_changes_since.sh <time>`
-- **Comments posted since that time** on the card itself and on every sibling card: `uv run .claude/tools/linear_cli.py comment list <id>`. The siblings are the other cards under the card's parent, whatever its title: `issue get <card-id>` shows `parent.id`, and `list-by-parent <parent-id>` lists them. A comment that starts `**Card checked**` is a check's own record, not a change
+- **Comments posted since that time** on the card itself and on every sibling card: `uv run .claude/tools/linear_cli.py comment list <id>`. The siblings are the other cards under the card's parent, whatever its title: `issue get <card-id>` shows `parent.id`, and `list-by-parent <parent-id>` lists them. A comment that starts `**Card checked**` or `**Late check notes**` is a check's own record, not a change
 
 A comment on this card or on any sibling card that overtakes a promise is a `stale` finding, as a commit that overtakes one is.
 
@@ -170,6 +170,8 @@ Two cases are `stop` whatever the answer, because the job would be refused when 
 | `long` | Always `note`: length is an aim, and every decision and exclusion on the card comes before it |
 
 <mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases.</mark>
+
+In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](card-check.md#only-a-broken-main-promise-stops-a-late-round), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
 
 ## Output contract
 

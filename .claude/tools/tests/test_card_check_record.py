@@ -115,6 +115,17 @@ def test_check_records_never_count_as_changes():
     assert result["check"] == "none"
 
 
+@pytest.mark.parametrize("where", ["card", "sibling"])
+def test_a_late_checks_notes_comment_is_not_a_change(where):
+    notes = comment("**Late check notes**\n\n- A duplicate picture")
+    on_card = [notes] if where == "card" else []
+    on_sibling = [notes] if where == "sibling" else []
+
+    result = scope([record(), *on_card], siblings=on_sibling)
+
+    assert result == {"check": "none", "since": READ_AT}
+
+
 def test_the_newest_record_is_the_one_that_counts():
     old_wording = {**CARD, "description": "An older draft."}
     older = record(old_wording, "2026-11-25T09:00:00Z", created_at=BEFORE)

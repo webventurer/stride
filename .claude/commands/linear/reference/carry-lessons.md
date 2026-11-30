@@ -13,13 +13,13 @@ gh pr view <number> --json body -q .body
 uv run .claude/tools/linear_cli.py comment list <issue-id>
 ```
 
-A check record is a comment starting `**Card checked**`, posted when the card was filed and when its start check completed, listing that check's stops and notes. A record with nothing below its first line found nothing, and a card with no check record is read from the pull request alone. A pull request with neither section, such as one merged through `/linear:quick`, has nothing to read: report "no lesson for cards to come" and stop here.
+A check record is a comment starting `**Card checked**`, posted when the card was filed and when its start check completed, listing that check's stops and notes. A record with nothing below its first line, or only a late round's `Stop rule:` line, found nothing, and a card with no check record is read from the pull request alone. A pull request with neither section, such as one merged through `/linear:quick`, has nothing to read: report "no lesson for cards to come" and stop here.
 
 Take the lessons from these records, never from memory of the build.
 
 ## 2. Name each lesson
 
-State each start-check stop or note, and each row of the `## Card check` record whose verdict is Fixed or Not acted on, as one rule about how a promise is worded or tested. For example, a finding that a promise naming two worktree locations was tested for one becomes "a promise naming two situations needs a test for each". Each line of `## Lessons for later cards` is a lesson as it stands.
+State each start-check stop or note, and each row of the `## Card check` record whose verdict is Fixed, Not acted on or Note, as one rule about how a promise is worded or tested. For example, a finding that a promise naming two worktree locations was tested for one becomes "a promise naming two situations needs a test for each". Each line of `## Lessons for later cards` is a lesson as it stands.
 
 Then judge each lesson with [moves the needle](moves-the-needle.md). The judgement decides only whether a card in Todo is reworded or a card is asked a question. A lesson that has come back, which a comment on a card in Todo or the `## Card check` record of another recently merged pull request shows (read them when a lesson looks familiar), or that would cost a lot even once, can reword a card or raise a question. A lesson that only repeats a **Lesson from** comment on the merged card is that same sighting, so neither that comment nor its copies on other cards show it came back. A one-off that cost little is commented on each card it applies to, no card in Todo is reworded for it, and it is named in step 5's report.
 

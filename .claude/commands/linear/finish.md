@@ -242,7 +242,9 @@ instead of needing a separate PR.
 
 <mark>**This step runs last before the merge**</mark>, after every step that can change the branch, so it judges the card's change exactly as it merges.
 
-Follow [card check](reference/card-check.md), starting from [Before merge: is the record current?](reference/card-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed or Not acted on, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
+Follow [card check](reference/card-check.md), starting from [Before merge: is the record current?](reference/card-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed, Not acted on or Note, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
+
+A check run here after an earlier end check is a [late round](reference/card-check.md#only-a-broken-main-promise-stops-a-late-round): write the stop rule before the reviewers start, and fix only what it stops. Every other finding that holds is a `Note` row, which passes and starts no new round.
 
 ### 9. Merge (preserve commits)
 
@@ -475,7 +477,7 @@ Read the output focus and apply this command's format from [reference/output-foc
 - Recording the stage times fails or finds no log → carry on; the card has already merged
 - Main checkout left alone in step 10a → run neither the checkout nor the pull, finish the remaining steps, report the reason and the steps that bring the work in at the top of the summary
 - `pull --ff-only` refuses in step 10a → leave the main checkout as it is, finish the remaining steps, report the refusal and `git log origin/main..main` in the summary
-- Card check finds an unclear promise or nothing checkable → stop, do not merge
+- Card check finds an unclear promise or nothing checkable → stop, do not merge, unless a late round's stop rule makes the unclear promise a note
 - Fixup commits present + user picks "abort" → exit cleanly, do not merge (autosquash + force-push manually, then re-run)
 - Fixup rebase conflicts → abort rebase, surface conflict, do not merge
 - Vision has no exact fit → tend the Vision with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md), re-check, then continue
