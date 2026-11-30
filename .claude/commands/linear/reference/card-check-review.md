@@ -31,6 +31,7 @@ A promise is anything the card says must be true when the work is done. Read the
 | **What we'll do** | Each rule that changes behaviour — what triggers it, what is checked, what happens on pass or fail — and each edge case or worked example |
 | **What we won't do** | Each exclusion — the change must not do it |
 | Anywhere | Each stated constraint ("never", "always", "only", "before X") |
+| Anywhere | **Not** an instruction about the order the work is done in, such as "Write tests first": the branch can't show it, and [`/linear:finish`](../finish.md) step 4 checks the pull request's test-first line instead |
 | Anywhere | **Not** a line saying the project's build or tests pass, such as "`make test` passes": it makes no promise, because the command runs the build and tests before this check |
 
 Split a bullet that makes two claims into two promises. Quote each promise in the card's own words, shortened only where it is long.

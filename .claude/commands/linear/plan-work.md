@@ -297,14 +297,14 @@ Every card is a claim on the attention of the person running stride, so a card i
 
 Assess whether tests make sense for this change. Not every issue needs them — pure documentation, config changes, or exploratory spikes typically don't.
 
-If tests do make sense, note in the issue that **tests should be written first, then the implementation to match**. Claude writes both at once so it's not strict TDD, but having tests in place makes sure future changes don't break the tool.
+If tests do make sense, the card says what to test, not in what order. Writing the failing tests before the code is the builder's step in [`/linear:start`](start.md) step 8, which records the proof in the pull request for [`/linear:finish`](finish.md) to check. An order written on the card is a promise the end check can't judge from the branch, so it stops the check instead of proving anything.
 
 Add a `### How to test it` section to the draft when applicable:
 
 ```markdown
 ### How to test it
-Write tests first. [Brief description of what to test — expected
-behaviour, edge cases, error conditions.]
+[Brief description of what to test — expected behaviour, edge
+cases, error conditions.]
 ```
 
 Omit the section entirely when tests don't apply.

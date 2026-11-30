@@ -293,7 +293,7 @@ details.
 - Follow architecture decisions
 - Keep scope tightly limited to the issue
 - Avoid unrelated refactors
-- Write the failing tests first, then the code that makes them pass
+- Write the failing tests first and run them before writing any code, noting how many fail, then write the code that makes them pass. The count goes in the pull request's test plan (step 17), and [`/linear:finish`](finish.md) step 4 won't merge a card with a "How to test it" section without it
 
 Keep the Vision outcome from step 2 in mind throughout. When choosing between approaches of roughly equal value, prefer the one that more directly serves the named outcome.
 
@@ -477,6 +477,7 @@ Then run `gh pr create`:
 <issue URL>
 
 ## Test plan
+New tests seen failing before the code: <failing> of <new tests>
 - [ ] <checklist of things to verify>
 
 ## Card check
