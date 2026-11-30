@@ -3,7 +3,8 @@ The record a card check leaves on its card, and what the next start check has le
 
 A check record is a comment saying when `main` was read and which wording was
 checked. `/linear:start` reads the newest one to decide whether the card needs
-the full start check, a check of what changed since, or none.
+the full start check, a check of what changed since, or none. A late end check
+also leaves a notes comment. Neither comment counts as a change.
 """
 
 import hashlib
@@ -20,6 +21,7 @@ RECORD_LINE = re.compile(
     rf"\*\*Card checked\*\* against `main` as of ({TIME})\. "
     r"Wording fingerprint: `([0-9a-f]+)`\."
 )
+NOTES_HEADING = "**Late check notes**"
 
 
 def wording_fingerprint(card: dict) -> str:
@@ -66,9 +68,13 @@ def posted_since(comments: list[dict], since: str) -> list[dict]:
     return [
         c
         for c in comments
-        if not RECORD_LINE.match(c["body"])
+        if not is_check_comment(c["body"])
         and as_time(c["createdAt"]) > as_time(since)
     ]
+
+
+def is_check_comment(body: str) -> bool:
+    return bool(RECORD_LINE.match(body)) or body.startswith(NOTES_HEADING)
 
 
 def as_time(stamp: str) -> datetime:

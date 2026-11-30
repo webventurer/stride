@@ -86,7 +86,17 @@ The check runs once. The author checks each finding against the branch and fixes
 - The agent never edits a card to make a verdict go away. At the start, before any code exists, it rewords weak promises in the open, recorded in a comment on the card; a reworded promise then cannot hide a broken one, because nothing has been built against it yet
 - When the card looks wrong at the end, the run stops and asks the user in a few plain lines: the problem, the rules that matter, one quoted fix and a yes or no question. The user decides whether to fix the code or change the card, in interactive and unattended mode alike
 - The one exception is a rewording that leaves behaviour as it is today, on `main` before this card, and keeps every ask: the agent makes it and notes it on the card without stopping, because it describes what already happens and drops nothing the card asked for
-- A changed card gets a comment on the card saying what changed, why, and either that the user signed off or that the change leaves behaviour as it is on `main` and keeps every ask. The check then runs again against the new wording
+- A changed card gets a comment on the card saying what changed, why, and either that the user signed off or that the change leaves behaviour as it is on `main` and keeps every ask. The check then runs again against the new wording, as a [late round](#late-rounds)
+
+### Late rounds
+
+Once work on a card has started, checking it again can find a smaller edge case every time. So before a late round, the agent writes one sentence saying what would break the card's main promise, taken from the card's "The change:" line. This is the stop rule, and it isn't changed once the findings are read.
+
+- **Which rounds are late.** The start check run again on a resumed job, the end check run again after a rewording, and a fresh end check before merge that follows an earlier one. Each applies once the card's branch holds work. A first check is never late, and a card with no "The change:" line is judged as before
+- **What stops.** A finding the stop rule names, and a promise it rests on that can't be judged. So do a check reaching outside the repo, a card all three reviewers find already done, a decision in a comment that the card doesn't carry, and a reviewer that returns nothing
+- **Everything else is a note.** It is listed on the card and in the check's record, changes neither the card nor the code, and starts no new round. In the pull request's table it reads `Note`, which passes; `Not acted on` still means the finding did not hold
+
+For a card promising that exported slides keep every picture, the stop rule is "a picture is lost and the check doesn't list it". A lost picture is fixed. A duplicate picture gets a note.
 
 ## Example
 
