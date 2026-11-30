@@ -8,3 +8,4 @@ Reusable moves for evolving stride itself. Different from [Concepts](/concepts/)
 | [Revise, don't stretch](./revise-dont-stretch) | Pattern | The Vision-trace feels strained at `/linear:plan-work` draft time |
 | [Vision evolves with the work](./vision-evolves-with-the-work) | Pattern | A trace gate fires because no Vision criterion fits — add the missing criterion on the same branch, not in a follow-up PR |
 | [Foreground loop, background structure](./foreground-loop-background-structure) | Pattern | You're making quick changes to your app while cards build — quick changes go in your own session, work that needs thought goes on a card |
+| [Shape the plan, then walk away](./shape-the-plan-then-walk-away) | Pattern | You're about to run several cards unattended — shape them in conversation, hear the plan explained back and run `/craap` on it until you like it, then start the run and leave it |
