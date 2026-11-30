@@ -31,6 +31,8 @@ description: Run a batch of independent jobs (captures, transcripts, reviews, au
 
 <mark>**Settle the batch and wait for "go", start the sessions in one turn, and let the slot store hold the limit.**</mark> A side session that can't claim a slot waits and retries; a `claude -p` session is started by the launcher only once it holds one. The coordinator or the launcher releases the slot of a session that exits, and a claim that is never renewed lapses as the backstop, so the batch never jams.
 
+**While a batch of stride cards runs, the coordinator changes no project file.** When the user asks for a change, it tells them to open a new session for it, so the coordinator stays free to run the cards, as [While a batch of stride cards runs](#while-a-batch-of-stride-cards-runs) sets out.
+
 | Piece | What it does |
 |:------|:-------------|
 | **The coordinator** | This session: settles the batch, shows it for "go", writes each brief, starts every job session in one turn, hears from each, checks each commit, sends work back and reports |
