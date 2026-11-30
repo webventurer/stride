@@ -80,6 +80,14 @@ Run the project's required checks, build command (e.g. `pnpm build`) and tests l
 
 If anything fails, stop — do not merge. Show what failed.
 
+When the card has a "How to test it" section, its tests were to be written and seen failing before the code, as [`/linear:start`](start.md) step 8 sets out. Check the pull request's test plan records it:
+
+```bash
+gh pr view <number> --json body -q .body | grep 'New tests seen failing before the code:'
+```
+
+When it prints nothing, stop — do not merge — and say the tests-first proof is missing from the pull request. A card with no "How to test it" section, such as a docs or config change, skips this check.
+
 ### 5. Check for pending fixup commits
 
 Before the merge, scan the branch for `fixup!` commits. These are journey-shaped commits meant to fold into an earlier target via `git rebase --autosquash` — if they land on `main` verbatim, the log fills with `fixup! feat: ...` subjects whose bodies don't explain why each change exists. That breaks the Vision criterion: *"Every commit on a stride-managed branch does one job, with no monolithic commits, and its message explains why."*
