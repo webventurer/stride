@@ -49,6 +49,7 @@ export default defineConfig({
           { text: 'New issue, not new scope', link: '/patterns/new-issue-not-new-scope' },
           { text: "Revise, don't stretch", link: '/patterns/revise-dont-stretch' },
           { text: 'Foreground loop, background structure', link: '/patterns/foreground-loop-background-structure' },
+          { text: 'Shape the plan, then walk away', link: '/patterns/shape-the-plan-then-walk-away' },
         ],
       },
       {
