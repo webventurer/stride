@@ -57,6 +57,7 @@ AI coding agents are improving fast, and the structure-vs-speed trade-off compou
 - [ ] You can review your working changes at any point without leaving the flow
 - [ ] Cards worked side by side each get a terminal in your current editor window, so you never switch between windows
 - [ ] Cards in Todo reach Done fast, side by side where possible, filling every free place, skipping no check that matters, with no scheduling by you
+- [ ] A project's everyday test run finishes within 30 seconds, and one full-suite command still runs every slow test
 - [ ] Planning a card takes about a minute and a half from command to filed card, and every check that catches a wrong card still runs
 - [ ] Cards say what you actually want before a run starts, so you can leave it to build and return to work you like
 - [ ] You keep making quick changes to your app while stride builds cards in the background, and neither one's work lands in the other's commits
