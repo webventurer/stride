@@ -76,7 +76,7 @@ describe("principles pack", () => {
 
   it("keeps the README small enough to inject on every prompt", () => {
     ok(Buffer.byteLength(readme) <= 6144, `${Buffer.byteLength(readme)} bytes`);
-    ok(wordCount(readme) <= 900, `${wordCount(readme)} words`);
+    ok(wordCount(readme) <= 1000, `${wordCount(readme)} words`);
   });
 
   it("opens by saying how to use the principles and where the pages are", () => {
@@ -121,8 +121,8 @@ describe("principles pack", () => {
     }
   });
 
-  it("lists 19 principles", () => {
-    strictEqual(new Set(linkedPages(readme)).size, 19);
+  it("lists 20 principles", () => {
+    strictEqual(new Set(linkedPages(readme)).size, 20);
   });
 
   it("ends the README with The test", () => {

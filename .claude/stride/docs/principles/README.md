@@ -21,23 +21,24 @@ Stride's principles, most important first. Apply each one with judgement; none i
 9. **[Earn the split](avoid-premature-organisation.md)** (avoid premature organisation). Work on a new thing as one blob until it is clear; split it only when you need to. Structure drawn before that clarity is a guess, and a wrong guess is harder to undo than a missing split.
 10. **[Keep each concern in one place](separation-of-concerns.md)** (separation of concerns). When one concern changes, one place is edited. Three modules that each own a concern are simpler than thirty that share one.
 11. **[Put one thing in each file](one-thing-per-file.md).** A thing earns its own file once it has its own reason to change. Its history and its diffs show changes to that thing alone.
-12. **[Keep structure apart from styling](keep-structure-apart-from-styling.md).** A component holds structure; its look comes from stylesheets. When the two are mixed, every change of look means editing the component.
+12. **[Give each key idea its own paragraph](one-idea-per-paragraph.md)** (one idea per paragraph). Split a block of text where a new idea starts. A reader can find, skip or change one idea without reading the others.
+13. **[Keep structure apart from styling](keep-structure-apart-from-styling.md).** A component holds structure; its look comes from stylesheets. When the two are mixed, every change of look means editing the component.
 
 ## Make code read the way it behaves
 
-13. **[Name things for what they do](name-things-for-what-they-do.md).** A name says what the code achieves, and the code does all it promises. A name is a claim about what the code does, read at every place the code is used.
-14. **[Make code do what a reader expects](least-surprise.md)** (least surprise). Behave the way the name and the usual conventions suggest. Following the convention by default, and keeping similar operations alike, means what a reader learns in one place holds everywhere.
+14. **[Name things for what they do](name-things-for-what-they-do.md).** A name says what the code achieves, and the code does all it promises. A name is a claim about what the code does, read at every place the code is used.
+15. **[Make code do what a reader expects](least-surprise.md)** (least surprise). Behave the way the name and the usual conventions suggest. Following the convention by default, and keeping similar operations alike, means what a reader learns in one place holds everywhere.
 
 ## Share only what is truly shared
 
-15. **[Write each fact once](dont-repeat-yourself.md)** (don't repeat yourself). A value that must match everywhere lives in one place from its second copy. Written in two places, it becomes a fact with copies, and copies drift: change one and the others quietly start lying.
-16. **[Share code only once it has appeared three times](recurrence-reveals-reality.md)** (recurrence reveals reality). Code that only looks alike stays apart. Each new copy rules out some of the possible shapes until the right one becomes visible.
-17. **[Find the shared shape by removing the smallest difference first](flocking.md)** (flocking). Make the two most alike pieces identical, one small change at a time. Small changes mean the error messages point at the one line that caused them.
+16. **[Write each fact once](dont-repeat-yourself.md)** (don't repeat yourself). A value that must match everywhere lives in one place from its second copy. Written in two places, it becomes a fact with copies, and copies drift: change one and the others quietly start lying.
+17. **[Share code only once it has appeared three times](recurrence-reveals-reality.md)** (recurrence reveals reality). Code that only looks alike stays apart. Each new copy rules out some of the possible shapes until the right one becomes visible.
+18. **[Find the shared shape by removing the smallest difference first](flocking.md)** (flocking). Make the two most alike pieces identical, one small change at a time. Small changes mean the error messages point at the one line that caused them.
 
 ## Keep each change to one purpose
 
-18. **[Give each commit, pull request and card one purpose](be-atomic.md)** (be atomic). Purpose, not size: a rename across 30 files is one purpose. Shipping things together because it's easier now makes them harder to revert, review and understand later.
-19. **[When a fix needs another fix, stop and find the cause](friction-is-information.md)** (friction is information). Look for the level the problem belongs at instead of adding another workaround. The workaround works today and creates three new problems tomorrow.
+19. **[Give each commit, pull request and card one purpose](be-atomic.md)** (be atomic). Purpose, not size: a rename across 30 files is one purpose. Shipping things together because it's easier now makes them harder to revert, review and understand later.
+20. **[When a fix needs another fix, stop and find the cause](friction-is-information.md)** (friction is information). Look for the level the problem belongs at instead of adding another workaround. The workaround works today and creates three new problems tomorrow.
 
 ## The test
 
