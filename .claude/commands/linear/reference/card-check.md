@@ -114,7 +114,7 @@ Around the shape:
 - **Yes** — apply only the wording the user gives or approves, rewording both halves in the same edit so "The change:" never describes the old behaviour, with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`. Then record the change on the card with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`: which promise changed, from what to what, why, and that the user signed off. Write the comment following [Linear card language](card-language.md). Then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round)
 - **Fix the code instead** — continue from step 2 with the user's direction
 
-<mark>**A card change stops for the user, in unattended mode too, unless it leaves behaviour as it is today and keeps every ask, or settles an edge case of a decision the user has already made.**</mark> Unattended mode fixes code without asking; it never decides what the card should promise.
+<mark>**No card changes silently, in unattended mode too: a change to what the card does waits for the user's yes, and only tidied wording or a settled edge case of the user's own decision gets a comment on the card instead.**</mark> Unattended mode fixes code without asking; it never decides what the card should promise.
 
 ## 3. Record the result in the pull request
 

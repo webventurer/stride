@@ -48,7 +48,7 @@ AI coding agents are improving fast, and the structure-vs-speed trade-off compou
 - [ ] Every commit on a stride-managed branch does one job, with no monolithic commits, and its message explains why
 - [ ] What ships is the simplest thing that works: before you review a change, a reviewer who never saw the reasoning names what to delete
 - [ ] What merges does what its card promised: before merge, a reviewer who never saw the reasoning checks it, and any gap is fixed
-- [ ] A card is never quietly rewritten: a revision needs your sign-off, or a note when it keeps behaviour and every ask, or your decision's intent
+- [ ] No card changes silently: a change to what it does needs your yes; tidied wording or a settled edge case gets a card comment
 - [ ] Every case in a stride skill points at the artifact made for that case, such as the story template, never a generic fallback
 - [ ] Stride's command files stay scannable as they grow, so a reader finds a step, rule or flag in seconds, not minutes
 - [ ] Every `/linear:*` command shows what its own spec documents, so each column, sort and field holds real data, never a silent blank or arbitrary order
