@@ -4,6 +4,14 @@
 
 A stop is only worth it if the user can decide in seconds.
 
+## An edge case of a decision you've already made
+
+An edge case of a decision the user has already made keeps their intent, so it is not a question for them. The coordinator settles it, records it in the run's decisions, and lists it in the final report, including any rewording of the user's decision on the card.
+
+A job that meets one asks its coordinator, not the user. A card run on its own, with no coordinator, settles it itself and names it in its summary.
+
+For example, the user decided a change shows up "within a minute", and a sync finishes in the middle of copying. Letting the sync wait for the round to end keeps their minute, so it is settled, not asked.
+
 ## The four parts
 
 A question has four labelled parts, in this order and nothing more:
