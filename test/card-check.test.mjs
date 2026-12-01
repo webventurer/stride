@@ -78,7 +78,7 @@ describe("card check", () => {
     ok(check.includes("Never edit the card to make a verdict pass"));
     ok(
       check.includes(
-        "A card change stops for the user, in unattended mode too, unless it leaves behaviour as it is today and keeps every ask",
+        "No card changes silently, in unattended mode too: a change to what the card does waits for the user's yes",
       ),
     );
     ok(check.includes("that the user signed off"));
