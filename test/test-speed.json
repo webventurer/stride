@@ -1,0 +1,6 @@
+{
+  "budget_seconds": { "mac": 30, "github": 60 },
+  "slow_files": [
+    ".claude/skills/parallel-sessions/scripts/tests/test_launch_jobs.py"
+  ]
+}

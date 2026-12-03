@@ -29,6 +29,10 @@ The `github` limit applies when the `CI` environment variable is set, and the `m
 
 pytest, `node --test`, vitest and jest. Any other runner is reported to you and the project is left unchanged.
 
+## Stride's own tests
+
+Stride runs the skill on itself. `pnpm test` is the everyday run with the limit over the Node and Python tests together, and `pnpm test:all` runs every test. The speed file is `test/test-speed.json`.
+
 ## When NOT to use
 
 - The tests already finish well inside the limit. There is nothing to speed up.
