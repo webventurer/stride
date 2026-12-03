@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+<testsuite name="orders" time="2.6" tests="2" failures="0">
+	<testcase name="adds up a total" time="0.003" classname="test"/>
+	<testcase name="syncs the share" time="2.553" classname="test"/>
+</testsuite>
+</testsuites>
