@@ -30,6 +30,8 @@ Everything installs as plain text into your `.claude/` directory — markdown sk
 
 **`/parallel-sessions`** — Runs independent jobs, such as several Linear cards, as parallel Claude Code sessions, a set number at a time. Each session works in its own worktree and commits only its own work; the coordinator checks each branch against `main` before merging it, and brings you only the decisions that are yours to make. While they build, you can keep making quick changes to your app in your own session; [foreground loop, background structure](https://webventurer.github.io/stride/patterns/foreground-loop-background-structure) sets out the two lanes.
 
+**`/fast-tests`** — Keeps a project's everyday test run under 30 seconds. It times every test, names why each slow one is slow, speeds it up or sets it aside, turns on running tests side by side, and fails the everyday run when it passes the limit: 30 seconds on your Mac and 60 on GitHub. One extra command still runs every test.
+
 ## The principle
 
 **Speed up whenever you can, but never at the cost of quality. Scheduling is stride's job, not yours. Every finished card teaches the next ones.**

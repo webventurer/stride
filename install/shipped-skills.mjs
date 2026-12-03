@@ -29,6 +29,11 @@ export const SHIPPED_SKILLS = [
     blurb: "parallel card sessions skill",
     usage: "run independent cards as parallel sessions",
   },
+  {
+    name: "fast-tests",
+    blurb: "fast everyday test run skill",
+    usage: "keep the everyday test run under 30 seconds",
+  },
 ];
 
 export const SKILL_NAMES = SHIPPED_SKILLS.map((skill) => skill.name);

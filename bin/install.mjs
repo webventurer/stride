@@ -306,7 +306,7 @@ function logCopiedFiles(totals) {
   console.log("  hooks/              (commit hook scripts)");
   console.log("  stride/docs/        (principles, patterns, concepts)");
   console.log(
-    "  tools/              (Linear API client + cross-model feedback script)",
+    "  tools/              (Linear API client, cross-model feedback, fast_tests.py test timing)",
   );
 }
 

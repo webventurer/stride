@@ -1,0 +1,1 @@
+{"numTotalTests":2,"testResults":[{"name":"/app/src/orders.test.ts","status":"passed","assertionResults":[{"fullName":"orders adds up a total","status":"passed","duration":1.4},{"fullName":"orders syncs the share","status":"passed","duration":1830.2}]}]}

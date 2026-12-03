@@ -11,9 +11,11 @@
     "format": "biome format --write .",
     "lint": "biome lint .",
     "tidy": "pnpm fix && uvx ruff format .claude && uvx ruff check --fix .claude",
-    "test": "pnpm test:node && pnpm test:py",
-    "test:node": "node --test test/*.test.mjs",
-    "test:py": "uv run --with pytest --with click --with python-dotenv --with requests --with diskcache pytest .claude/tools/tests/ .claude/skills/parallel-sessions/scripts/tests/"
+    "test": "python3 .claude/tools/fast_tests.py run --speed-file test/test-speed.json --command \"node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination={report} \\$(pnpm -s test:node:files)\" --command \"pnpm -s test:py --junitxml={report}\"",
+    "test:all": "FAST_TESTS_ALL=1 pnpm -s test:node && FAST_TESTS_ALL=1 pnpm -s test:py",
+    "test:node": "node --test $(pnpm -s test:node:files)",
+    "test:node:files": "python3 .claude/tools/fast_tests.py files --speed-file test/test-speed.json 'test/*.test.mjs'",
+    "test:py": "uv run --with pytest --with pytest-xdist --with click --with python-dotenv --with requests --with diskcache pytest -n auto .claude/tools/tests/ .claude/skills/parallel-sessions/scripts/tests/"
   },
   "bin": {
     "stride": "./bin/install.mjs",
