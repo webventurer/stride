@@ -125,9 +125,10 @@ This removes all copied directories, the example file, and strips the stride hoo
 ├── skills/craft/        # CRAFT prompt skill
 ├── skills/clear-speak/  # plain-language rewrite skill
 ├── skills/parallel-sessions/  # parallel card sessions skill
+├── skills/fast-tests/   # fast everyday test run skill
 ├── commands/linear/     # 10 commands + reference docs
 ├── hooks/               # commit wrapper + bare-commit blocker
-├── tools/               # cross-model feedback script
+├── tools/               # cross-model feedback and fast_tests.py test timing
 └── stride/docs/         # supporting patterns and concepts
 ```
 

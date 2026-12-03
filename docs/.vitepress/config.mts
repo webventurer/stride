@@ -16,6 +16,7 @@ export default defineConfig({
         { text: '/craft', link: '/skills/craft' },
         { text: '/clear-speak', link: '/skills/clear-speak' },
         { text: '/parallel-sessions', link: '/skills/parallel-sessions' },
+        { text: '/fast-tests', link: '/skills/fast-tests' },
       ]},
       { text: 'GitHub', link: 'https://github.com/webventurer/stride' },
     ],
@@ -41,6 +42,7 @@ export default defineConfig({
           { text: '/craft — Prompt generation', link: '/skills/craft' },
           { text: '/clear-speak — Plain language', link: '/skills/clear-speak' },
           { text: '/parallel-sessions — Cards at once', link: '/skills/parallel-sessions' },
+          { text: '/fast-tests — Fast test runs', link: '/skills/fast-tests' },
         ],
       },
       {
