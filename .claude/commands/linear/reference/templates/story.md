@@ -21,6 +21,7 @@
 | | *a horizontal rule, then* **For the builder** | Written for the AI that builds it |
 | 6 | What we'll do | What's the plan? |
 | 7 | What we won't do | Where's the boundary? |
+| | Vision change (optional) | Which Vision line does this card add? |
 | 8 | Expected outcome | How do we know it's done? |
 | 9 | How to test it | How do we verify? |
 | 10 | Live check | What is run by hand, and by whom? |
@@ -171,6 +172,13 @@ files is not an explanation of the solution.
 
 ### What we won't do
 (Only if genuinely useful — omit if nothing meaningful)
+
+### Vision change
+(Only when "Serves:" quotes a line `VISION.md` on `main` doesn't
+hold yet — omit otherwise.)
+The exact line, word for word, and whether it adds, rewords or
+folds. For a reword or fold, the line or lines it replaces, word
+for word.
 
 ### Expected outcome
 Observable results that prove it's done (2–3 bullets). These

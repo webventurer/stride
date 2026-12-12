@@ -41,16 +41,17 @@ When a line would record something the work taught, judge it with [moves the nee
 
 ### The agent owns this upkeep, and needs no sign-off
 
-Tending the Vision is part of the work, in interactive and unattended mode alike. Change `VISION.md` yourself, then tell the user what you changed and why in one plain sentence, and carry on. Don't stop to ask whether the new line is wanted, and don't hand the edit back to the user.
+Tending the Vision is part of the work, in interactive and unattended mode alike. Make the change yourself ([Where the change goes](#where-the-change-goes) says when it is written), then tell the user what you changed and why in one plain sentence, and carry on. Don't stop to ask whether the new line is wanted, and don't hand the edit back to the user.
 
 ## Where the change goes
 
-- Edit `VISION.md` on the branch that revealed the gap, and commit the Vision change on its own with `/commit`, so the history shows when the Vision moved and why.
+- **A change found while planning is worded but not written.** Hand the exact line, whether it adds, rewords or folds, and any line it replaces to the card. `/linear:plan-work` puts it under `### Vision change`, and the card's branch makes it, so the Vision moves only when the card merges.
+- Otherwise, edit `VISION.md` on the branch that revealed the gap, and commit the Vision change on its own with `/commit`, so the history shows when the Vision moved and why.
 - Re-run the check that fired, such as the trace in `/linear:finish` or `/linear:quick`. It should now pass against the changed line, and the work carries on from there.
 
 ## Copy the change to Linear
 
-Once `VISION.md` is saved, copy it to the Linear project page with [`/linear:update-vision`](../../commands/linear/update-vision.md). Don't ask the user to confirm the difference first: the Vision was changed by the work, and the copy simply follows it. When the repo has no `.stride.json`, or the Linear write fails, keep the saved `VISION.md` and say the Linear copy was skipped.
+A run that edited `VISION.md` copies it to the Linear project page with [`/linear:update-vision`](../../commands/linear/update-vision.md). Don't ask the user to confirm the difference first: the Vision was changed by the work, and the copy simply follows it. When the repo has no `.stride.json`, or the Linear write fails, keep the saved `VISION.md` and say the Linear copy was skipped.
 
 ## When NOT to use
 

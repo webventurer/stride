@@ -20,6 +20,8 @@ Do **not** apply this rule for execution commands (`/linear:start`, `/linear:fix
 
 2. **For each candidate item, infer which Success criterion it advances.** Use the issue body's "Why this matters" section — `/linear:plan-work` enforces that newly drafted issues name the outcome they serve. For an issue without an explicit reference, reason from title and description about which criterion the work most plausibly advances. If the connection is genuinely unclear, treat the item as serving no specific criterion.
 
+   A card whose "Serves:" line is the line in its own `### Vision change` section serves that line, although `VISION.md` doesn't hold it yet. Count it as a criterion with no progress yet, never as tracing to nothing. The list commands don't return a card's body, so read it with `uv run .claude/tools/linear_cli.py issue get <id>` before saying a card traces to nothing.
+
 3. **Order by least-progressed first.** Among candidates, surface those advancing the **least-progressed** Success criteria higher. "Least-progressed" is a judgment based on what's visible in the project state:
 
    - Count of Done issues that referenced this criterion (fewer = less progressed)

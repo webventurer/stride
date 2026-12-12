@@ -24,6 +24,7 @@
 | 8 | Expected vs actual | What's the gap? |
 | 9 | Suspected causes | What might be wrong? |
 | 10 | What we won't do | Where's the boundary? |
+| | Vision change (optional) | Which Vision line does this card add? |
 | 11 | Acceptance | How do we know it's fixed? |
 | 12 | Regression test | What would have caught this? |
 | 13 | Live check | What is run by hand, and by whom? |
@@ -197,6 +198,13 @@ not a commitment to a fix.
 (Only if genuinely useful — omit if nothing meaningful.)
 Scope exclusions — e.g. "not refactoring the surrounding
 module while we're in there".
+
+### Vision change
+(Only when "Serves:" quotes a line `VISION.md` on `main` doesn't
+hold yet — omit otherwise.)
+The exact line, word for word, and whether it adds, rewords or
+folds. For a reword or fold, the line or lines it replaces, word
+for word.
 
 ### Acceptance
 Where a proof needs files, use test files the repo holds or its
