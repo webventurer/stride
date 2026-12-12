@@ -18,13 +18,15 @@ These guidelines are what the principle usually asks for. When a case fits none 
 - **Work that fits no line means the Vision has grown.** Grow it honestly. Squeezing the work into a line that doesn't cover it leaves a trace that says the work was verified when it wasn't.
 - **Lines that overlap become one stronger line.** Two lines that say nearly the same thing leave nobody sure which one a card serves.
 - **A line written only to justify one card isn't useful.** It should name the lasting outcome the work reveals, so a later card with nothing to do with this one could still be filed against it.
-- **The agent owns this upkeep, and needs no sign-off.** That holds in interactive and unattended mode alike. The agent changes `VISION.md`, tells you what it changed, and carries on.
+- **The agent owns this upkeep, and needs no sign-off.** That holds in interactive and unattended mode alike. The agent makes the change, tells you what it changed, and carries on.
 
 ## Where the change goes
 
-The Vision change is committed on its own, on the branch that revealed the gap, so the history shows when the Vision moved and why. The check that fired is run again and now passes.
+A change found while planning is worded but not written: the card carries the exact line, and the card's branch adds it, so `VISION.md` and Linear change only when the card merges.
 
-Once `VISION.md` is saved, the agent copies it to the Linear project page with [`/linear:update-vision`](/skills/linear#linearupdate-vision), without asking you to confirm the difference. When the repo has no `.stride.json`, or the Linear write fails, `VISION.md` stays saved and the agent says the Linear copy was skipped.
+Otherwise the Vision change is committed on its own, on the branch that revealed the gap, so the history shows when the Vision moved and why. The check that fired is run again and now passes.
+
+A run that edited `VISION.md` also copies it to the Linear project page with [`/linear:update-vision`](/skills/linear#linearupdate-vision), without asking you to confirm the difference. When the repo has no `.stride.json`, or the Linear write fails, `VISION.md` stays saved and the agent says the Linear copy was skipped.
 
 ## When NOT to use
 

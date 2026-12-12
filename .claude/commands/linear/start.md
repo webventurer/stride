@@ -105,6 +105,12 @@ Then, from the issue body's "Why this matters" section (loaded in step 1), surfa
 This work serves: <outcome line from VISION.md>
 ```
 
+When the card has a `### Vision change` section whose line `VISION.md` doesn't hold yet, that line is the outcome. Show it as:
+
+```
+This work serves: <line>, which this card adds
+```
+
 If the issue has no "Why this matters" section, decide whether it qualifies for the legacy soft path. **The legacy path is bounded** — it's only valid for issues created before `VISION.md` existed in the repo. Compare the issue's Linear `createdAt` timestamp against the file's first-commit date (`git log --diff-filter=A --follow --format=%aI -- VISION.md | tail -1`).
 
 - **Legacy issue** (created before `VISION.md` existed): surface a soft warning and proceed:
@@ -299,6 +305,10 @@ details.
 - Write the failing tests first and run them before writing any code, noting how many fail, then write the code that makes them pass. The count goes in the pull request's test plan (step 17), and [`/linear:finish`](finish.md) step 4 won't merge a card with a "How to test it" section without it
 
 Keep the Vision outcome from step 2 in mind throughout. When choosing between approaches of roughly equal value, prefer the one that more directly serves the named outcome.
+
+#### Make the card's Vision change first
+
+When the card has a `### Vision change` section and its line isn't already on `main` word for word, the builder's first commit makes that change exactly as the section words it, on its own, with a message that says why. It adds the line at the end of the Success criteria list, or puts it in place of the line it replaces or the lines it folds, removing them. Two cards carrying the same change then make the same edit: git keeps one copy or raises a clash, and whoever resolves a clash keeps one copy. Don't rerun `/vision-evolve` or update Linear: `/linear:finish` copies the merged Vision.
 
 #### YAGNI gate
 

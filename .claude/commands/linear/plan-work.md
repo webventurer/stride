@@ -27,7 +27,7 @@ past duplicate, scope, project, or Vision ambiguity.
 
 ### Anchoring
 
-- **Vision is the anchor** (within-project mode): every issue must trace back to a Vision outcome. The draft's reader's half must name which Vision outcome the issue serves on its "Serves:" line. If it can't, ask the user to choose: **grow the Vision, or drop the issue as out of scope**. Growing the Vision is [`/vision-evolve`](../../skills/vision-evolve/SKILL.md)'s job. Before either path, see [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) — a strained trace is itself a signal that often resolves with a revision rather than a Vision evolution. Don't draft past this prompt. Without `VISION.md` at the repo root, the command stops and suggests `/vision` (see step 1). **Cross-project mode** (`--project` flag) skips this rule entirely — the current repo's Vision doesn't apply to another project's work; full Vision anchoring happens later when the target project's `/linear:start` picks up the issue.
+- **Vision is the anchor** (within-project mode): every issue must trace back to a Vision outcome. The draft's reader's half must name which Vision outcome the issue serves on its "Serves:" line. If it can't, ask the user to choose: **grow the Vision, or drop the issue as out of scope**. Growing the Vision is [`/vision-evolve`](../../skills/vision-evolve/SKILL.md)'s job: it words the change here and writes it nowhere, and the card carries it (step 10). Before either path, see [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) — a strained trace is itself a signal that often resolves with a revision rather than a Vision evolution. Don't draft past this prompt. Without `VISION.md` at the repo root, the command stops and suggests `/vision` (see step 1). **Cross-project mode** (`--project` flag) skips this rule entirely — the current repo's Vision doesn't apply to another project's work; full Vision anchoring happens later when the target project's `/linear:start` picks up the issue.
 - One issue = one deliverable. If the description contains "and" connecting unrelated outcomes, split. When new work surfaces during an in-flight issue, see [*new issue, not new scope*](https://github.com/webventurer/stride/blob/main/docs/patterns/new-issue-not-new-scope.md) — file the new work separately rather than expanding the current issue's scope.
 - Default to the smallest issue that moves something forward. If the user's description is broad, propose a focused first issue plus follow-ups.
 - **When proposing multiple follow-ups, order them by Vision alignment** — see [reference/align-to-vision.md](reference/align-to-vision.md). The follow-up advancing the least-progressed Success criterion sits first.
@@ -239,6 +239,7 @@ If no signals fire, skip silently and continue to step 7 — feature-shaped is t
    - **The person's words,** quoted exactly
    - **The decisions agreed** in the conversation
    - **What is ruled out**
+   - **The Vision change,** when the card needs one: the exact new line, whether it adds, rewords or folds, and the line or lines it replaces
    - **Facts and evidence the code doesn't show,** such as something seen in another project, or a run, recording or results file, each with its path or link
    - **How the run was called:** the project, whether it is cross-project, the card's shape and size, the flags, whether CRAFT was chosen, the similar cards step 3 found, and the parent epic when there is one
 
@@ -261,7 +262,7 @@ If no signals fire, skip silently and continue to step 7 — feature-shaped is t
 
    In cross-project mode, tell it that this repo's Vision doesn't apply, and where the target project's repo is, so it reads that code with `git -C <target-repo>` on `origin/main`, or that it isn't on this machine.
 
-   A Vision changed for this card isn't on GitHub yet. When this checkout's `VISION.md` holds a change `origin/main` doesn't, written by `/vision` or `/vision-evolve` just before or during this run, add to the drafter's prompt, and to each reviewer's in step 12: `The Vision has just changed: read VISION.md from the working tree, not from origin/main.`
+   A first Vision isn't on GitHub yet. When this checkout's `VISION.md` was written by `/vision` and `origin/main` doesn't hold it, add to the drafter's prompt, and to each reviewer's in step 12: `The Vision has just changed: read VISION.md from the working tree, not from origin/main.` A change this run's card needs is written to no file, so for a card with a `### Vision change` section add to each reviewer's prompt in step 12: `This card adds the Vision line in its Vision change section, so VISION.md doesn't hold it yet.`
 
 5. **Act on the drafter's notes** as steps 8 and 10 say: a fix the code rules out, a thin case or work that fits no Vision criterion is the session's to put to the person, or to stop on. When the person's answer changes what the card should say, add the answer to the brief, fetch `main` again as item 3 does, and have a drafter draft it again.
 
@@ -349,12 +350,14 @@ sub-issue drafts.
 
 > "I can't trace this work back to a Vision outcome. The Vision says: [list relevant outcomes]. Two paths:
 >
-> 1. **Grow the Vision** — I'll tend it with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md), then draft the issue against the changed Vision.
+> 1. **Grow the Vision** — I'll word the change with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md) and put it on the card. `VISION.md` changes when the card is built.
 > 2. **Drop the issue as out of scope** — the work doesn't belong in this project right now.
 >
 > Which one?"
 
 Don't draft past the user's answer. The Vision is the project's stated purpose; an issue that doesn't serve it is either out of scope or a sign the Vision needs updating.
+
+**A card that needs a Vision change carries it.** Edit no `VISION.md` and copy nothing to Linear. "Serves:" quotes the brief's new line word for word, and the template's `### Vision change` section repeats it, with the line or lines it replaces. An epic carries the section, and so does every story under it that serves the line, as does any other card planned in this run that needs the same line.
 
 **Cross-project mode** (`--project` flag was passed): the current repo's Vision doesn't apply. Replace the *"Serves:" → Vision criterion* requirement with a single line, which becomes the card's "Serves:" line:
 
@@ -401,7 +404,7 @@ Every draft, a story, a bug or an epic's parent, gets the [card start check](ref
 
    > Read `.claude/commands/linear/reference/card-start-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is a draft not yet filed: `<title>`. Read its exact description from `<card-folder>/description.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Write your findings as JSONL to `<output-path>`.
 
-   Leave out the epic sentence for a card with no parent epic, and add step 7's sentence about a changed Vision when it applies. In cross-project mode add `It is for another project, whose repository is at <path>.`, or `It is for another project whose code is not on this machine.` A reviewer that leaves no findings file is run once more; if it leaves none again, file nothing for that draft, in both modes, and say which lens didn't report.
+   Leave out the epic sentence for a card with no parent epic, and add step 7's sentences about a first Vision or a card's Vision change when they apply. In cross-project mode add `It is for another project, whose repository is at <path>.`, or `It is for another project whose code is not on this machine.` A reviewer that leaves no findings file is run once more; if it leaves none again, file nothing for that draft, in both modes, and say which lens didn't report.
 
 2. **Already done** — when all three files hold a `done` finding, file nothing, and tell the person what already keeps each promise, from the findings' evidence. A `done` finding from fewer than all three is set aside.
 

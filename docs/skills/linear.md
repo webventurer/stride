@@ -108,6 +108,8 @@ For each open PR, checks GitHub for `CHANGES_REQUESTED` reviews and unresolved c
 
 **What the brief holds.** Your words quoted exactly, the decisions you agreed in the conversation, what you ruled out, any fact the code doesn't show, and how the command was called. The drafter gets nothing else from the conversation, so it reads the card's subject the way a later builder will.
 
+**A new Vision line travels with its card.** When a card needs a line the Vision lacks, the line is worded but not written: the card carries it, the card's branch adds it, and `VISION.md` and Linear change only when the card merges.
+
 Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). Every draft's "Why this matters" section explicitly traces back to a Vision outcome, and the agent pushes back if the user's request can't be tied to one. When a broad description splits into multiple follow-ups, the follow-ups are ordered by Vision alignment — the one advancing the least-progressed Success criterion sits first.
 
 In `--research` mode, also explores Linear and the project's documents, then adds code examples (showing how similar patterns are already implemented) and acceptance criteria (observable outcomes, not implementation steps).
@@ -164,7 +166,7 @@ The merge fires *only* on an explicit ship phrase — the agent never decides on
 
 **Start work on a Linear issue.** One headless flow: move the issue to Doing, check that the card's promises can be tested and still hold, create or switch to the feature branch, inspect the current repository, surface a concrete implementation checklist, work through it visibly, validate (build + tests), **check the change against its card**, **auto-squash similar commits**, push, open a PR with the card check's verdicts, move to In Review, then show the full diff for terminal review.
 
-Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). The command surfaces the outcome the issue serves (extracted from its "Why this matters" section) and carries it as context throughout implementation.
+Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). The command surfaces the outcome the issue serves (extracted from its "Why this matters" section) and carries it as context throughout implementation. A line planning worded but not written is added by the card's branch, in its first commit.
 
 **The check at the start looks only at what is new.** A card that has passed a check carries a comment saying so. If nothing has reached `main` since, nobody has commented on the card or its siblings, and the card reads the same, the start check is skipped and says why. If something has, the reviewers look only at what changed. A card with no such comment, or reworded since, is checked in full.
 

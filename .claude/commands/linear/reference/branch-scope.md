@@ -24,7 +24,7 @@ git log origin/main..HEAD --format='%h %s'
 
 Read each commit's subject and diff (`git show <sha>`). A commit belongs when removing it would leave the purpose incomplete. That is the [coherence test](../../../skills/commit/SKILL.md#the-coherence-test) applied to the branch instead of the commit.
 
-These do not make a commit belong: sharing a file or directory with the work, being made in the same session, or fixing something noticed while doing the work. A `VISION.md` commit made by the command's own Vision trace step does belong; that step puts it on the branch deliberately.
+These do not make a commit belong: sharing a file or directory with the work, being made in the same session, or fixing something noticed while doing the work. A `VISION.md` commit made by the command's own Vision trace step does belong; that step puts it on the branch deliberately. So does the builder's commit that makes the card's own `### Vision change`, removing any line it replaces or folds.
 
 **Example.** A branch whose purpose is "list the skill's sources in one file and reconcile the Activity Log" carries `docs: Run Premium Alerts in its own environment`. Removing it leaves the sources list and the reconciliation complete, so it does not belong.
 

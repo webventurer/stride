@@ -61,6 +61,7 @@ describe("a card drafted from a brief", () => {
 
   it("reads a Vision changed in this checkout, for drafter and reviewers", () => {
     ok(drafting.includes("and to each reviewer's in step 12"));
+    ok(!drafting.includes("`/vision-evolve` just before or during this run"));
     ok(
       read(".claude/commands/linear/reference/card-start-review.md").includes(
         "read `VISION.md` from the working tree instead",

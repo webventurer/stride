@@ -22,6 +22,7 @@
 | 6 | What success looks like | What does this epic deliver as an outcome? |
 | 7 | What we agreed | What's already been decided before opening sub-issues? |
 | 8 | What we won't touch | What does this epic deliberately leave out? |
+| | Vision change (optional) | Which Vision line does this epic add? |
 
 The reader's half holds the five labelled lines in order. "Today:", "The problem:", "The change:" and "Example:" are one or two sentences each; "Serves:" is whatever length the Vision line is. Outside the "Serves:" quote it names no file and shows no command in backticks, and a stride term it has to use is explained in the same sentence. It promises nothing the builder's half doesn't also promise: "The change:" and "Example:" are the lines that promise, and the start check stops a card whose promise has nothing behind it in the builder's half. Whoever rewords one half rewords the other in the same edit.
 
@@ -158,6 +159,13 @@ discarded, any constraints that shape sub-issue drafting.
 ### What we won't touch
 - The epic's deliberate edges
 - Each bullet is a boundary, not a non-feature wishlist
+
+### Vision change
+(Only when "Serves:" quotes a line `VISION.md` on `main` doesn't
+hold yet — omit otherwise.)
+The exact line, word for word, and whether it adds, rewords or
+folds. For a reword or fold, the line or lines it replaces, word
+for word.
 
 TARGET AUDIENCE:
 Developers about to pick up sub-issues under this epic, and
