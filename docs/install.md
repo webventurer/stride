@@ -196,7 +196,7 @@ The commit safety hook (`block_bare_git_commit.sh`) is a shell script that calls
 
 ### Settings merge strategy
 
-Hook config is written to `.claude/settings.local.json` (gitignored), not `settings.json`. This keeps your committed settings untouched — see [decision 001](decisions/001-hooks-in-settings-local.md) for rationale.
+Hook config is written to `.claude/settings.local.json` (gitignored), not `settings.json`. This keeps your committed settings untouched, so installing stride adds no diff to files your team shares.
 
 The merge uses a deep strategy on `settings.local.json`:
 
