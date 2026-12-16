@@ -264,7 +264,7 @@ If no signals fire, skip silently and continue to step 7 — feature-shaped is t
 
    A first Vision isn't on GitHub yet. When this checkout's `VISION.md` was written by `/vision` and `origin/main` doesn't hold it, add to the drafter's prompt, and to each reviewer's in step 12: `The Vision has just changed: read VISION.md from the working tree, not from origin/main.` A change this run's card needs is written to no file, so for a card with a `### Vision change` section add to each reviewer's prompt in step 12: `This card adds the Vision line in its Vision change section, so VISION.md doesn't hold it yet.`
 
-5. **Act on the drafter's notes** as steps 8 and 10 say: a fix the code rules out, a thin case or work that fits no Vision criterion is the session's to put to the person, or to stop on. When the person's answer changes what the card should say, add the answer to the brief, fetch `main` again as item 3 does, and have a drafter draft it again.
+5. **Act on the drafter's notes** as steps 8 and 10 say: a fix the code rules out, a thin case, a quick-sized case or work that fits no Vision criterion is the session's to put to the person, or to stop on. When the person's answer changes what the card should say, add the answer to the brief, fetch `main` again as item 3 does, and have a drafter draft it again.
 
 ### 8. Check the code (all modes)
 
@@ -289,10 +289,32 @@ When the check contradicts the description, correct the draft and tell the user 
 
 Every card is a claim on the attention of the person running stride, so a card is drafted only when there is evidence it will matter. Read [moves the needle](reference/moves-the-needle.md), then answer three questions from what the code check and any recording or results file showed: how often has this happened, what does it cost, and what happens if nothing is done? The check also runs in cross-project mode, and on the epic-sized path it runs for the parent epic and for each story.
 
-- **When the case is made:** continue to step 9. The answers go in the draft's reader's half, under "The problem:" (step 10).
+- **When the case is made:** continue to the quick-sized check below, then step 9. The answers go in the draft's reader's half, under "The problem:" (step 10).
 - **When the case is thin:** say so, with the reason, and recommend not filing. In interactive mode the person can overrule the recommendation, and the draft then records that they did. In unattended mode, file nothing and report the reason.
 - **An explicit request is the case:** when the person's own words ask for this specific piece of work, that counts as the case, and the draft records that they asked. A follow-up an agent found while doing other work is not an explicit request, even when the person told the agent to file follow-ups.
 - **Several follow-ups in one run** (a focused first issue plus its follow-ups, or an epic's stories): judge each one. File the ones that make the case and print one line above step 15's receipt that names each one left out, with its reason. Follow-ups filed by separate runs are each judged by their own run.
+
+#### Is it quick-sized?
+
+A card earns its place for a big chunk of work. A change that takes a few minutes is faster in the conversation, with [`/linear:quick`](quick.md#good-candidates-for-the-fast-loop). Size shows only once the code is read: a rename that looked like 3,000 lines turned out to be one word in two files. The check runs for each story and bug card, including each story on the epic-sized path, and not for the epic parent, which is bigger than a quick change by definition.
+
+Work is quick-sized when it fits what `/linear:quick` takes: the shape is obvious from the description, the diff fits in one terminal scroll, and none of that file's "when not to reach for `/linear:quick`" cases hold. Its lists stay the one source, so this step links to them and copies none. The same small edit made in a few files, with no code depending on the difference between them, is not a non-trivial crossing. A bug fix counts the same way: quick-sized when its fix meets the same test. Any doubt counts as card-sized, and so does work in a repo whose code can't be read (a cross-project target that isn't on this machine). Work that is both thin and quick-sized gets the thin verdict, since nothing should be built at all; when the person overrules that verdict, the quick-sized recommendation below follows.
+
+| Work | Route |
+| -- | -- |
+| Change one word in one document and one skill line | Quick: two files, obvious shape, no contract |
+| Change a threshold in one config file | Quick: a config tweak |
+| Rename a setting used by code, tests and docs across many files | Card: crosses files, and the scope is uncertain |
+| Change how every card is filed | Card: shared contract |
+
+When the work is quick-sized, the card is not filed:
+
+- **Interactive mode:** say which kind of quick change it is and why, recommend `/linear:quick`, and file nothing until the person chooses. This is an open decision in step 13. When they choose a card anyway, add the choice to the brief and have a drafter draft again, and the draft records that they chose it against the recommendation, in the reader's half under "The problem:", as it does for a thin case.
+- **Unattended mode:** file nothing, and report the reason and the recommended route, as for a thin case. To get the card anyway, the person runs `/linear:plan-work` again with "file it as a card anyway" in the description. That counts as choosing it: put the choice in the brief and leave the phrase out of the described work.
+- **Cross-project mode (`--project`):** `/linear:quick` ships from the repo it runs in, so name the target project and say to run `/linear:quick` from that project's repo.
+- **Several cards in one run** (an epic's stories, or a first issue with follow-ups): judge each on its own, as the several-follow-ups rule above does. Interactive mode treats each quick-sized card as an open decision like a single card, and files a card for any the person chooses to file anyway. Unattended mode names the quick-sized ones in one line each and files nothing for them. When every story under a new epic is quick-sized, say so and recommend cancelling the epic parent; the parent is already filed, so skip its positioning.
+
+The drafter writes the recommendation and its reasons to its notes file and no description, so steps 12 and 14 are skipped for that card unless the person chooses a card. Step 13 shows the recommendation and its reasons in place of a draft, and step 15's closing line names each card left unfiled and the recommended route in place of an identifier. The quick route files its own Done card after the merge, so this command files none.
 
 ### 9. Test consideration
 
@@ -428,6 +450,7 @@ On the story and bug path, the draft is not shown. Something is **open** only wh
 
 - a near-duplicate, a Vision ambiguity, or an epic-shaped or bug-shaped description that step 5 or 6 raised as a question (an explicit `--epic` or `--bug` flag skips that question, so it isn't open) (steps 1, 3, 5, 6, 10)
 - a case that doesn't move the needle (step 8)
+- a quick-sized case (step 8)
 - a requested fix the code check rules out (step 8)
 - a review stop whose fix would change what the card is for (step 12)
 - a project name that doesn't match exactly one project, which step 0 stops on before any draft exists, so it asks about the name rather than showing a draft
@@ -437,7 +460,7 @@ A point the builder can settle is **not open**, even when the code check couldn'
 What each mode does:
 
 - **Nothing open, or only builder points:** step 14 creates the card without showing the draft, in both modes. The config setting is the persistent approval for routine issue creation.
-- **Something open, interactive mode:** show the full draft to the user and ask for explicit approval before creating.
+- **Something open, interactive mode:** show the full draft to the user and ask for explicit approval before creating. For a quick-sized case there is no draft: show the recommendation and its reasons, and ask which route they choose.
 - **Something open, unattended mode:** stop and name the reason without showing a draft.
 
 <mark>**Present the draft as the final text output of the turn, and ask for approval in plain prose.**</mark> Never pair the draft with a tool-based approval dialog in the same turn — the dialog can suppress the text above it, and the user ends up approving a card they never saw. End the turn on the draft + prose question; the user's reply is the gate.
@@ -483,7 +506,7 @@ Post none for a cross-project card, or for a draft that changed after its review
 
 ### 15. Confirm creation
 
-Never print the draft. On the epic-sized path, display the identifier, URL and branch name after the summary in [epic flow](reference/epic-flow.md), as before; the rest of this step is for story and bug cards. First print only the lines other steps require, when they apply: what the code check corrected in the description (step 8), similar issues found (step 3), the cross-project note (step 1), and the one line naming each follow-up left out (step 8).
+Never print the draft. On the epic-sized path, display the identifier, URL and branch name after the summary in [epic flow](reference/epic-flow.md), as before; the rest of this step is for story and bug cards. First print only the lines other steps require, when they apply: what the code check corrected in the description (step 8), similar issues found (step 3), the cross-project note (step 1), and the one line naming each follow-up left out (step 8). A run that filed no card ends with that line, naming each card left unfiled and its route, in place of the receipt.
 
 Then end the run with the receipt as one line:
 

@@ -83,6 +83,7 @@ AI coding agents are improving fast, and the structure-vs-speed trade-off compou
 - [ ] Each release runs an end-to-end onboarding test in a clean container, and a run over 90 seconds blocks the release until the cause is found
 - [ ] Install is tested on macOS (Apple Silicon), Ubuntu LTS and Windows via WSL2, each without compiling dependencies from source
 - [ ] The prerequisite check names every missing tool or permission with the exact fix: a command, a Linear docs link, or a message for your admin
+- [ ] Whatever stride writes into your project is named in one consistent way, so you never rename or tidy it by hand
 - [ ] Each AI session in a run uses the cheapest settings that keep the quality, and a usage report shows what it used
 
 ## What can't change
