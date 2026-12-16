@@ -91,7 +91,7 @@ A question you can already see in a job, such as a choice that turns on another 
 
 The slot store defaults to `work/slots` under the main checkout. The script finds that folder from git even inside a worktree, so every session reaches the same store. Give `--store` an absolute path only to use a different one.
 
-**Everything the batch keeps lives under `work/` in the main checkout,** so the user and any coordinator find it in one place. Each batch has its own folder, `work/runs/<batch>/`, where `<batch>` is the time the batch's "go" was given, as `YYYY-MM-DD-HHMMSS`. The coordinator makes the folder at the "go" and never reuses a folder that exists, so a later batch never overwrites an earlier one. In a [run through Todo](../../commands/linear/reference/todo-run.md), or an unattended run through an epic, the cards each fill starts are a batch of their own, and each batch's `progress.md` opens with the line `Run: <the run's first batch folder>`, which tells the run's folders from an earlier run's.
+**Everything the batch keeps lives under `work/` in the main checkout,** so the user and any coordinator find it in one place. Each batch has its own folder, `work/runs/<batch>/`, where `<batch>` is the time the batch's "go" was given, as `YYYYMMDD-HHMMSS`. The coordinator makes the folder at the "go" and never reuses a folder that exists, so a later batch never overwrites an earlier one. In a [run through Todo](../../commands/linear/reference/todo-run.md), or an unattended run through an epic, the cards each fill starts are a batch of their own, and each batch's `progress.md` opens with the line `Run: <the run's first batch folder>`, which tells the run's folders from an earlier run's.
 
 | Path | Holds |
 |:-----|:------|
