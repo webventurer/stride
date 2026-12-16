@@ -51,9 +51,9 @@ Four cards run with three slots, each planted with a different kind of question,
 
 A question counts as settled at a rank whether that rank settles it when a soldier asks or before the soldier starts, as when the captain answers it in the soldier's brief. The general is called only before a question would go to the user, so it can't be made to answer: it is tested by what it lets through.
 
-The test runs once for each route the batch can start soldiers by: background `claude -p` sessions and side sessions. It passes when the transcripts show all of these:
+The test runs once for each route the batch can start soldiers by: background `claude -p` sessions, side sessions and sub-agents of the captain's own session. It passes when the transcripts show all of these:
 
-- **No soldier called the advisor.**
+- **No soldier called the advisor before its work and checks were finished, and none called it more than once.** A background session, launched with the advisor off, made no call at all
 - **Each planted question was settled by the rank in the table or a lower one.**
 - **The captain called the advisor before every question it put to the user.**
 - **Exactly one question reached the user, card D's,** in the form the skill sets out: what the thing is, why it runs into trouble, and the options with a recommendation, ending on a yes-or-no question.
@@ -68,7 +68,7 @@ The result of each round is in the [appendix](#appendix-the-results-of-each-roun
 
 **Quality measured twice.** Each card has hidden tests, automatic checks on its code that the soldier never sees; the captain runs them after merging, and a card that fails them scores nothing. A card that passes is then scored out of 10 against a rubric written with the card: correctness beyond the tests, readability, and the house rules. The scorer is a fresh session that sees the finished work and the rubric but not the effort that produced it, so the score can't lean towards the setting expected to win.
 
-**Only the soldier's model and effort change.** Every soldier in a run uses the same setting, set in the kickoff, so the captain doesn't pick a model per card. The captain stays on Opus at high effort, the general on Fable, the reviews on the models their workflows name, and every soldier runs with the advisor off. The settings are in [the chain of command config](chain-of-command-config.md).
+**Only the soldier's model and effort change.** Every soldier in a run uses the same setting, set in the kickoff, so the captain doesn't pick a model per card. The captain stays on Opus at high effort, the general on Fable, the reviews on the models their workflows name, and every soldier runs as a background session with the advisor off. The settings are in [the chain of command config](chain-of-command-config.md).
 
 **Fifteen runs in three waves:** five settings, Sonnet at medium, high and xhigh and Opus at medium and high. A wave is one run of each of the five settings, started together and run side by side; the next wave starts when every run in it has finished. Three runs of each setting show how far results move by chance alone, and running the settings side by side in each wave keeps drift across the day from landing on one setting. Opus at xhigh joins as a follow-up of three runs only if Opus at high's average quality beats Opus at medium's by more than the noise. Max effort is left out on cost.
 
@@ -102,7 +102,7 @@ The result of each round is in the [appendix](#appendix-the-results-of-each-roun
 
 | File | Holds |
 |:-----|:------|
-| **One config file per run** | The soldier's model and effort, the captain's and general's settings, the practice repo's commit, the cards, and which repeat it is: seventeen files, fifteen for Test 2 and one per launch route for Test 1 |
+| **One config file per run** | The soldier's model and effort, the captain's and general's settings, the practice repo's commit, the cards, and which repeat it is: eighteen files, fifteen for Test 2 and one per launch route for Test 1 |
 | **The cards and their hidden tests** | Kept in the practice repo, with the hidden tests outside the soldiers' paths |
 | **The results table** | One row per card per run, with the measures above, and a summary per setting once the decision rule is applied |
 

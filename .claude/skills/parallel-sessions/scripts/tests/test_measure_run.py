@@ -17,6 +17,14 @@ from pathlib import Path
 from click.testing import CliRunner
 from measure_run import SessionLog, main, session_logs, use_report
 
+BRIEF = (
+    "You are one job in a batch of parallel sessions.\n\n**Holder name:** {}"
+)
+REVIEWER_PROMPT = (
+    "Read `.claude/commands/linear/reference/card-start-review.md`"
+)
+TIMES = ("2026-11-06T10:00:00Z", "2026-11-06T10:01:00Z")
+
 SONNET = "claude-sonnet-5-5"
 OPUS = "claude-opus-5-5"
 FABLE = "claude-fable-5-1"
@@ -32,16 +40,39 @@ def usage(cost: float, output_tokens: int = 100) -> dict:
     }
 
 
-def write_log(path: Path, session_id: str, turns: list[dict], span: tuple):
+def write_log(
+    path: Path,
+    session_id: str,
+    turns: list[dict],
+    span: tuple,
+    replies: list[dict] = (),
+):
     events = [
         {"type": "system", "subtype": "hook_started"},
         {"type": "system", "subtype": "init", "session_id": session_id},
         {"type": "assistant", "timestamp": span[0], "message": {"id": "m1"}},
+        *replies,
         *[{"type": "result", "modelUsage": turn} for turn in turns],
         {"type": "assistant", "timestamp": span[1], "message": {"id": "m2"}},
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(json.dumps(event) for event in events))
+
+
+def reply(message_id: str, model: str, advisors: tuple = (), **event) -> dict:
+    iterations = [{"type": "message"}]
+    iterations += [{"type": "advisor_message", "model": m} for m in advisors]
+    usage = {"iterations": iterations}
+    message = {"id": message_id, "model": model, "usage": usage}
+    return {"type": "assistant", "message": message, **event}
+
+
+def write_subagent_log(path: Path, prompt: str, replies: list[dict]):
+    events = [
+        {"type": "user", "isSidechain": True, "message": {"content": prompt}}
+    ]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(json.dumps(e) for e in [*events, *replies]))
 
 
 class SessionLogsTest(unittest.TestCase):
@@ -172,6 +203,155 @@ class UseReportTest(unittest.TestCase):
         self.assertEqual(report["total_use"], 3.0)
 
 
+class AdvisorCallsTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+        self.run_dir = self.root / "run"
+        self.logs_dir = self.run_dir / "logs"
+        self.session = self.root / "coordinator.jsonl"
+        self.subagents = self.root / "coordinator" / "subagents"
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def write_soldier(self, holder: str, replies: list[dict]):
+        path = self.logs_dir / f"{holder}.jsonl"
+        write_log(path, holder, [{SONNET: usage(1.0)}], TIMES, replies)
+
+    def test_use_report_counts_each_soldiers_advisor_calls(self):
+        self.write_soldier("card-a", [reply("a1", SONNET)])
+        self.write_soldier("card-b", [reply("b1", SONNET, (FABLE,))])
+        self.write_soldier(
+            "card-c",
+            [
+                reply("c1", SONNET, (FABLE, FABLE)),
+                reply("c2", SONNET, (FABLE,)),
+            ],
+        )
+
+        soldiers = use_report(self.run_dir)["soldiers"]
+
+        counts = {name: s["advisor_calls"] for name, s in soldiers.items()}
+        self.assertEqual(counts, {"card-a": 0, "card-b": 1, "card-c": 3})
+
+    def test_use_report_shows_the_soldiers_own_model_not_its_advisors(self):
+        self.write_soldier("card-b", [reply("b1", SONNET, (FABLE,))])
+
+        soldiers = use_report(self.run_dir)["soldiers"]
+
+        self.assertEqual(soldiers["card-b"]["model"], SONNET)
+
+    def test_use_report_counts_the_captains_advisor_calls_against_no_soldier(
+        self,
+    ):
+        write_log(
+            self.run_dir / "captain.log",
+            "c",
+            [{OPUS: usage(2.0)}],
+            TIMES,
+            [reply("k1", OPUS, (FABLE, FABLE))],
+        )
+        self.write_soldier("card-a", [reply("a1", SONNET)])
+
+        soldiers = use_report(self.run_dir)["soldiers"]
+
+        self.assertEqual(set(soldiers), {"card-a"})
+        self.assertEqual(soldiers["card-a"]["advisor_calls"], 0)
+
+    def test_use_report_counts_a_repeated_reply_once(self):
+        repeated = reply("b1", SONNET, (FABLE,))
+        self.write_soldier("card-b", [repeated, repeated])
+
+        soldiers = use_report(self.run_dir)["soldiers"]
+
+        self.assertEqual(soldiers["card-b"]["advisor_calls"], 1)
+
+    def test_use_report_leaves_out_a_soldiers_own_sub_agent_replies(self):
+        inner = reply("x1", OPUS, (FABLE,), parent_tool_use_id="toolu_1")
+        self.write_soldier("card-a", [reply("a1", SONNET), inner])
+
+        soldiers = use_report(self.run_dir)["soldiers"]
+
+        self.assertEqual(soldiers["card-a"]["advisor_calls"], 0)
+        self.assertEqual(soldiers["card-a"]["model"], SONNET)
+
+    def test_use_report_finds_a_builder_in_the_coordinators_subagents(self):
+        self.write_soldier("card-a", [reply("a1", SONNET)])
+        write_subagent_log(
+            self.subagents / "agent-1.jsonl",
+            BRIEF.format("card-d"),
+            [reply("d1", SONNET, (FABLE,))],
+        )
+
+        soldiers = use_report(self.run_dir, self.session)["soldiers"]
+
+        self.assertEqual(soldiers["card-d"]["advisor_calls"], 1)
+        self.assertEqual(soldiers["card-d"]["model"], SONNET)
+
+    def test_use_report_finds_a_builder_whose_brief_keeps_its_header(self):
+        header = "# Job brief\n\n> The coordinator fills this in once per job.\n\n---\n\n"
+        write_subagent_log(
+            self.subagents / "agent-1.jsonl",
+            header + BRIEF.format("card-d"),
+            [reply("d1", SONNET)],
+        )
+
+        soldiers = use_report(self.run_dir, self.session)["soldiers"]
+
+        self.assertEqual(set(soldiers), {"card-d"})
+
+    def test_use_report_keeps_builders_apart_when_events_carry_one_session_id(
+        self,
+    ):
+        for number, holder in enumerate(("card-d", "card-e")):
+            replies = [reply(f"r{number}", SONNET, session_id="coordinator")]
+            write_subagent_log(
+                self.subagents / f"agent-{number}.jsonl",
+                BRIEF.format(holder),
+                replies,
+            )
+
+        soldiers = use_report(self.run_dir, self.session)["soldiers"]
+
+        self.assertEqual(set(soldiers), {"card-d", "card-e"})
+
+    def test_use_report_names_a_builder_without_the_briefs_backticks(self):
+        write_subagent_log(
+            self.subagents / "agent-1.jsonl",
+            BRIEF.format("`card-d`"),
+            [reply("d1", SONNET)],
+        )
+
+        soldiers = use_report(self.run_dir, self.session)["soldiers"]
+
+        self.assertEqual(set(soldiers), {"card-d"})
+
+    def test_use_report_ignores_subagent_logs_without_a_session(self):
+        write_subagent_log(
+            self.subagents / "agent-1.jsonl", BRIEF.format("card-d"), []
+        )
+        self.write_soldier("card-a", [reply("a1", SONNET)])
+
+        soldiers = use_report(self.run_dir)["soldiers"]
+
+        self.assertEqual(set(soldiers), {"card-a"})
+
+    def test_use_report_lists_a_reviewers_log_under_no_soldier(self):
+        write_subagent_log(
+            self.subagents / "agent-1.jsonl", BRIEF.format("card-d"), []
+        )
+        write_subagent_log(
+            self.subagents / "agent-2.jsonl",
+            REVIEWER_PROMPT,
+            [reply("r1", SONNET)],
+        )
+
+        soldiers = use_report(self.run_dir, self.session)["soldiers"]
+
+        self.assertEqual(set(soldiers), {"card-d"})
+
+
 class MainTest(unittest.TestCase):
     def test_main_prints_the_report_as_json(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -182,6 +362,25 @@ class MainTest(unittest.TestCase):
             result = CliRunner().invoke(main, [folder])
 
         self.assertEqual(json.loads(result.output)["total_use"], 2.0)
+
+    def test_main_takes_the_coordinators_session_log(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            session = root / "coordinator.jsonl"
+            session.write_text("")
+            write_subagent_log(
+                root / "coordinator/subagents/agent-1.jsonl",
+                BRIEF.format("card-d"),
+                [reply("d1", SONNET, (FABLE,))],
+            )
+            (root / "run").mkdir()
+
+            result = CliRunner().invoke(
+                main, [str(root / "run"), "--session", str(session)]
+            )
+
+        soldiers = json.loads(result.output)["soldiers"]
+        self.assertEqual(soldiers["card-d"]["advisor_calls"], 1)
 
 
 if __name__ == "__main__":
