@@ -35,7 +35,9 @@ Send the coordinator a message with `SendMessage` when:
 
 A question that reaches the user, posted on the card or passed on by the coordinator, carries the four labelled parts in order, as [asking the user](../../commands/linear/reference/asking-the-user.md) sets out.
 
-Bring every other question to the coordinator, not to `/advisor`: the coordinator knows what the other jobs are doing and answers with that in mind.
+Bring every question to the coordinator, not to the advisor: the coordinator knows what the other jobs are doing and answers with that in mind.
+
+**The advisor is for one review at the end.** A background `claude -p` session is launched with the advisor switched off, so it has none to call. A side session or a sub-agent that has the advisor tool (`/advisor`) calls it at most once for the card, after its work and checks are finished and before its ready message. That replaces the advisor tool's own instruction to call before starting and when stuck. Work through the card without calling it, run the checks, make at most one call, act on what it finds or say in the ready message why not, and don't call it again to check the fixes.
 
 The coordinator may send you back to fix what merging your work with the others exposes: claim a slot again, fix it with your commit route, and message again when it's ready.
 

@@ -54,7 +54,7 @@ Before anything starts, settle the six things every batch needs. Take what the u
 | **The items** | The folders or files, one job each |
 | **How many at once** | Suggest 3 |
 | **The mode** | Shared checkout or one worktree per job; suggest one from the table below |
-| **The model** | One per job: Sonnet for focused work where the plan is known, Opus where the plan is worked out during the work, as [the chain of command](reference/chain-of-command.md) sets out; suggest it rather than ask. Its effort and advisor setting come from [the chain of command config](reference/chain-of-command-config.md) |
+| **The model** | One per job: Sonnet for focused work where the plan is known, Opus where the plan is worked out during the work, as [the chain of command](reference/chain-of-command.md) sets out; suggest it rather than ask. Its effort and advisor setting, which differ by how the job is started, come from [the chain of command config](reference/chain-of-command-config.md) |
 
 | Mode | Suggest it when | How the sessions work |
 |:-----|:----------------|:----------------------|
@@ -112,6 +112,10 @@ Start one side session per job, all in the turn the user's "go" begins, each wit
 **A run through Todo, or an unattended run through an epic, starts its cards fill by fill,** as slots free. Its card jobs are background `claude -p` sessions, which can start after the turn the first "go" began has ended. The launcher reads its job list once, so each fill gets its own batch folder and its own launcher, following the steps below, and the shared slot store keeps one limit across the launchers. The store knows a job by its holder name, so each holder name is unique across every fill of the run, such as the card's identifier.
 
 As you start each session, note its name from `ListAgents`, which is how you message it, and ask `SendMessage` for one notice when it next goes idle or exits (`notify_when_idle`), so a session that stops without messaging still reports. Ask again whenever you send a session back or resume it.
+
+#### As a sub-agent of this session
+
+A card job can also run as a sub-agent of this session, started with the Agent tool. Start it on the soldier's model, chosen as for a background session (`sonnet` where the plan is known, `opus` where it is worked out during the work), and ask for high effort. Give it the filled-in [brief](BRIEF.md) as its whole prompt, so it follows the same rules as a side session: it may call the advisor once, after its work and checks are finished and before its ready message, and brings every other question to you. A sub-agent started without a model runs on this session's own model, which is dearer than a soldier's. The usage report shows each soldier's model and advisor calls, sub-agent builders included, when you give it this session's log: `uv run --with click python .claude/skills/parallel-sessions/scripts/measure_run.py work/runs/<batch> --session <this session's log file>`.
 
 #### Without a side-session tool
 
