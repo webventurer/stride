@@ -355,7 +355,8 @@ describe("the coordinator's steps for a batch of stride cards", () => {
 
   it("keeps each batch in its own folder under work/runs", () => {
     ok(skill.includes("`work/runs/<batch>/`"));
-    ok(skill.includes("YYYY-MM-DD-HHMMSS"));
+    ok(skill.includes("YYYYMMDD-HHMMSS"));
+    ok(!skill.includes("YYYY-MM-DD-HHMMSS"));
     ok(skill.includes("never reuses a folder that exists"));
     for (const text of [skill, brief, ...referenceFiles]) {
       ok(!/work\/(logs|briefs)\//.test(text));
