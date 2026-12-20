@@ -8,7 +8,7 @@
 
 ```
 /linear:check               → verify Linear auth + board matches statuses JSON
-/linear:setup               → provision workflow states (non-destructive)
+/linear:setup               → set up an empty team's columns
 /linear:list-projects       → list all projects across workspaces
 /linear:next-steps          → see what needs doing
 ```

@@ -13,7 +13,7 @@ This guide covers how to connect Claude Code to Linear using a per-workspace API
 | Command | What it does |
 |:--------|:-------------|
 | `/linear:check` | Verify auth — confirm each `LINEAR_<WORKSPACE>_API_KEY` resolves, and the board matches `linear_statuses.json` |
-| `/linear:setup` | Provision the workspace's workflow states from `linear_statuses.json` — creates missing columns, reorders to sequence, never deletes |
+| `/linear:setup` | Make an empty team's columns match `linear_statuses.json`; on a team that holds cards, list what to change and change nothing |
 | `/linear:list-projects` | List all projects across connected Linear workspaces |
 | `/linear:next-steps` | Review priorities, surface PRs needing fix, recommend what to work on next |
 
