@@ -87,7 +87,7 @@ All `linear_cli.py` calls below read the bearer token from `.stride.json`'s `api
 | `uv run .claude/tools/linear_cli.py list-by-project-state --project "<project>" --state Done --since -P1W` | Recently completed |
 | `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` | Milestones |
 | `uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "` | Parent-issue epics (matched by title prefix) |
-| `gh pr list --state open number,title,headRefName,author,reviewDecision,reviews,url` | Open PRs |
+| `gh pr list --state open --json number,title,headRefName,author,reviewDecision,reviews,url` | Open PRs |
 
 ### 3. Show current work
 

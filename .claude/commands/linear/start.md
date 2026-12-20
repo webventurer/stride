@@ -466,7 +466,7 @@ If this is a resume run and the branch was already pushed before the squash, use
 
 ### 16. Check for existing PR
 
-Run `gh pr list --head <branch> url,number`.
+Run `gh pr list --head <branch> --json url,number`.
 
 If a PR already exists, show the URL and skip to step 18.
 

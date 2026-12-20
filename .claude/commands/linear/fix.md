@@ -80,7 +80,7 @@ without a named outcome.
 
 ### 3. Find the PR
 
-Run `gh pr list --head <gitBranchName> number,url,title`.
+Run `gh pr list --head <gitBranchName> --json number,url,title`.
 
 If no PR exists, stop — suggest `/start` first.
 
@@ -89,7 +89,7 @@ If no PR exists, stop — suggest `/start` first.
 Fetch the PR reviews and comments:
 
 ```bash
-gh pr view <number> reviews,comments
+gh pr view <number> --json reviews,comments
 gh api repos/{owner}/{repo}/pulls/<number>/comments
 ```
 
