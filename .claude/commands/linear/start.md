@@ -52,11 +52,13 @@ inline only after implementation and validation pass.
 
 ### 1. Read the Linear issue
 
+`<issue-id>` is the card you were given or, when none was, the card `start-choice` named.
+
 Fetch the issue and its comments via `linear_cli.py` *(auth per [reference/workflow.md](reference/workflow.md))*:
 
 ```bash
-uv run .claude/tools/linear_cli.py issue get $ARGUMENTS
-uv run .claude/tools/linear_cli.py comment list $ARGUMENTS
+uv run .claude/tools/linear_cli.py issue get <issue-id>
+uv run .claude/tools/linear_cli.py comment list <issue-id>
 ```
 
 Extract from the issue JSON: identifier, title, description, state, labels, `gitBranchName`, assignee, project, project milestone (if any), parent issue.
@@ -143,7 +145,7 @@ If the issue has no "Why this matters" section, decide whether it qualifies for 
 Only update if the current state is Todo, Backlog, or Backburner:
 
 ```bash
-uv run .claude/tools/linear_cli.py issue update $ARGUMENTS --state Doing
+uv run .claude/tools/linear_cli.py issue update <issue-id> --state Doing
 ```
 
 If already Doing, leave unchanged. Never set any other state in this step.
@@ -516,7 +518,7 @@ gh pr create --title "<title>" --body-file <body-file>
 ### 18. Update Linear status → In Review
 
 ```bash
-uv run .claude/tools/linear_cli.py issue update $ARGUMENTS --state "In Review"
+uv run .claude/tools/linear_cli.py issue update <issue-id> --state "In Review"
 ```
 
 Only after the PR is confirmed created or already exists. Skip if the issue is already In Review. Warn (but proceed) if the issue is Done.
