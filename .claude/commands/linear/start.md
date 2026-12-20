@@ -430,22 +430,27 @@ Iterative refinement during step 8 leaves journey-shaped commits — "first atte
 
    <mark>**When uncertain, leave them separate.** False positives — collapsing real changes into one commit — are worse than false negatives. Conservative grouping is the safer default.</mark>
 
-2. **For each group of 2+ commits, squash and rewrite.** For a group spanning commits `<oldest>..<newest>`:
+2. **Squash and rewrite each group of 2+ commits.** Note the current commit with `git rev-parse HEAD`, then reset once, to the commit before the oldest one in any group. Every change stays in the files, unstaged:
 
    ```bash
-   git reset --soft <commit-before-oldest>
+   git reset <commit-before-oldest>
+   ```
+
+   Then commit each group, oldest first:
+
+   ```bash
    git add <files-in-this-group>
    .claude/hooks/do_commit.sh -F /tmp/squash-msg-<n>.txt
    ```
 
-   Where `/tmp/squash-msg-<n>.txt` contains a fresh message written from the post-implementation understanding. The message describes **what the work is**, not how it got there.
+   When two groups change the same file, stage only this group's lines. Where `/tmp/squash-msg-<n>.txt` contains a fresh message written from the post-implementation understanding. The message describes **what the work is**, not how it got there.
 
    - Use a Conventional Commits prefix (`feat:`, `fix:`, `docs:`, `refactor:`, etc.) and a single sentence subject under 50 characters
    - The body explains *why* the change exists, in present tense, as if the work was right the first time
    - Drop "first attempt", "addressed feedback", "refactor of X", "WIP" — those describe the journey, not where you ended up
    - If the body needs bullets, list the substantive changes — not the iterations
 
-3. **Single-commit groups stay untouched.** A single commit already earns its place; rewriting it is friction with no gain.
+3. **Single-commit groups keep their message.** A single commit already earns its place; rewriting it is friction with no gain. When the reset undid one, commit its files again in its turn with `.claude/hooks/do_commit.sh -C <its old sha>`.
 
 4. **After processing all groups, verify**:
 
