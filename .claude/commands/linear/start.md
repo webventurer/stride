@@ -81,25 +81,9 @@ for another assignee.
 
 ### 2. Vision check, then move the card to Doing
 
-Vision is the guiding light — implementation decisions made without it drift toward whatever feels reasonable. Before implementation begins, check that one exists.
+Vision is the guiding light — implementation decisions made without it drift toward whatever feels reasonable.
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:start needs a Vision to anchor implementation to —
-  without one, design decisions made during implementation
-  drift away from the project's stated purpose.
-
-  Run /vision first, then re-run /linear:start.
-  ```
-
-  Do not start implementation against a project with no anchor.
-
-- **If present**: read the full file and load it as context for the rest of the flow.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:start`, and tell the user why the command needs one. If it's there, load it in full: it guides the design decisions in step 8.
 
 Then, from the issue body's "Why this matters" section (loaded in step 1), surface the Vision outcome the issue serves:
 
@@ -582,7 +566,6 @@ happens first.
 
 - Issue ID unresolvable → stop, ask the user
 - Issue not found in Linear → stop
-- `VISION.md` missing → stop, suggest `/vision`
 - Nothing changed since the card's last check record → skip the start check, say so and continue
 - Card start check raises only notes → post them in the check record and continue, in both modes
 - Card start check raises a stop → reword the card, list the changes in the check record and continue, in both modes; ask only when a fix would change the card's purpose or scope

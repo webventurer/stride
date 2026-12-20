@@ -54,25 +54,9 @@ Use the resolved project name for all Linear API calls in this command.
 
 ### 1. Vision check
 
-Vision is the guiding light for ranking — without it, recommendations drift from the project's stated purpose. Before fetching candidates, check that one exists.
+Vision is the guiding light for ranking — without it, recommendations drift from the project's stated purpose.
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:next-steps needs a Vision to rank candidates against
-  — without one, recommendations drift from the project's
-  stated purpose.
-
-  Run /vision first, then re-run /linear:next-steps.
-  ```
-
-  Do not rank candidates against a project with no anchor.
-
-- **If present**: read the full file and load its Success criteria as context for step 7 (Recommend next actions).
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:next-steps`, and tell the user why the command needs one. If it's there, load it in full: its Success criteria guide the recommendations in step 7.
 
 ### 2. Fetch data (all calls in parallel)
 

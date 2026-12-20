@@ -30,20 +30,7 @@ approval prompt.
 
 ### 1. Vision check
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:update-vision needs VISION.md to push to Linear — it's the
-  source of truth for the project's content.
-
-  Run /vision first to author one, then re-run /linear:update-vision.
-  ```
-
-- **If present**: load the full file contents.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:update-vision`, and tell the user why the command needs one. If it's there, load it in full: it is what this command copies to Linear.
 
 ### 2. Resolve project
 
@@ -142,7 +129,6 @@ End the command — no further status changes, no follow-up commits.
 
 ## Error handling
 
-- `VISION.md` missing → stop, suggest `/vision`
 - `.stride.json` missing → resolve interactively per step 2 (pick existing or create new)
 - Project not found in Linear → stop, ask the user to verify `.stride.json`
 - `uv run .claude/tools/linear_cli.py team list` returns no teams (create-new path) → stop, ask the user to verify Linear access

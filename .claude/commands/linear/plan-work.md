@@ -27,7 +27,7 @@ past duplicate, scope, project, or Vision ambiguity.
 
 ### Anchoring
 
-- **Vision is the anchor** (within-project mode): every issue must trace back to a Vision outcome. The draft's reader's half must name which Vision outcome the issue serves on its "Serves:" line. If it can't, ask the user to choose: **grow the Vision, or drop the issue as out of scope**. Growing the Vision is [`/vision-evolve`](../../skills/vision-evolve/SKILL.md)'s job: it words the change here and writes it nowhere, and the card carries it (step 10). Before either path, see [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) — a strained trace is itself a signal that often resolves with a revision rather than a Vision evolution. Don't draft past this prompt. Without `VISION.md` at the repo root, the command stops and suggests `/vision` (see step 1). **Cross-project mode** (`--project` flag) skips this rule entirely — the current repo's Vision doesn't apply to another project's work; full Vision anchoring happens later when the target project's `/linear:start` picks up the issue.
+- **Vision is the anchor** (within-project mode): every issue must trace back to a Vision outcome. The draft's reader's half must name which Vision outcome the issue serves on its "Serves:" line. If it can't, ask the user to choose: **grow the Vision, or drop the issue as out of scope**. Growing the Vision is [`/vision-evolve`](../../skills/vision-evolve/SKILL.md)'s job: it words the change here and writes it nowhere, and the card carries it (step 10). Before either path, see [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) — a strained trace is itself a signal that often resolves with a revision rather than a Vision evolution. Don't draft past this prompt. **Cross-project mode** (`--project` flag) skips this rule entirely — the current repo's Vision doesn't apply to another project's work; full Vision anchoring happens later when the target project's `/linear:start` picks up the issue.
 - One issue = one deliverable. If the description contains "and" connecting unrelated outcomes, split. When new work surfaces during an in-flight issue, see [*new issue, not new scope*](https://github.com/webventurer/stride/blob/main/docs/patterns/new-issue-not-new-scope.md) — file the new work separately rather than expanding the current issue's scope.
 - Default to the smallest issue that moves something forward. If the user's description is broad, propose a focused first issue plus follow-ups.
 - **When proposing multiple follow-ups, order them by Vision alignment** — see [reference/align-to-vision.md](reference/align-to-vision.md). The follow-up advancing the least-progressed Success criterion sits first.
@@ -102,29 +102,9 @@ First, check `$ARGUMENTS` for the `--project <name>` flag.
 
 > *"Cross-project mode: filing into <project name>. Vision check skipped. Run `/linear:plan-work` from inside <project name>'s repo for full Vision-anchored planning."*
 
-Otherwise (within-project mode), run the Vision check below.
+Otherwise, read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:plan-work`, and tell the user why the command needs one. If it's there, load it in full: the draft's "Serves:" line quotes one of its Success criteria.
 
-Vision is the guiding light — every issue drafted by stride must trace back to a Vision outcome. Before sizing or drafting, check that one exists.
-
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:plan-work needs a Vision to anchor issues to — without
-  one, every issue is drafted in a vacuum and nothing measures
-  whether the work belongs in this project.
-
-  Run /vision first, then re-run /linear:plan-work.
-  ```
-
-  Do not draft an issue against a project with no anchor.
-
-- **If present**: read the full file and load it as context for the rest of the flow. The Success criteria section in particular tells you what outcomes the project is committed to — the draft's "Serves:" line should connect the proposed work to one of them.
-
-<mark>**This is a hard gate, not a warning.**</mark> Stop-and-suggest, don't draft-with-warning. Vision-less drafting produces issues that look fine in isolation but accumulate as drift.
+<mark>**This is a hard gate, not a warning.**</mark> Stop-and-suggest, don't draft-with-warning. Vision-less drafting produces issues that look fine in isolation but accumulate as drift: every issue is drafted in a vacuum and nothing measures whether the work belongs in this project.
 
 ### 2. Parse arguments
 

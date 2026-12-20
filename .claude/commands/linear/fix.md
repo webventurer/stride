@@ -43,25 +43,9 @@ Stop if the issue cannot be found.
 
 ### 2. Vision check
 
-Vision is the guiding light — review feedback applied without it can pull implementation away from the project's stated purpose, even when each individual change looks reasonable. Before applying any feedback, check that one exists.
+Vision is the guiding light — review feedback applied without it can pull implementation away from the project's stated purpose, even when each individual change looks reasonable.
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:fix needs a Vision to anchor changes to — without
-  one, review feedback gets applied detached from the project's
-  stated purpose.
-
-  Run /vision first, then re-run /linear:fix.
-  ```
-
-  Do not apply review feedback against a project with no anchor.
-
-- **If present**: read the full file and load it as context for the rest of the flow.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:fix`, and tell the user why the command needs one. If it's there, load it in full: it guides how you resolve the feedback in step 7.
 
 Then, from the issue body's "Why this matters" section (loaded in step 1), surface the Vision outcome the parent issue serves:
 
@@ -75,8 +59,6 @@ If the issue has no "Why this matters" section or doesn't name a Vision outcome 
 This issue predates Vision-anchored issue drafting — proceeding
 without a named outcome.
 ```
-
-<mark>**The hard gate is on `VISION.md`, not on the issue's outcome reference.**</mark> No Vision = stop. Vision present but the issue doesn't name an outcome = soft warning, continue. Carry the loaded Vision and (when present) the named outcome as context throughout step 7 (Fix) — review feedback should be applied in service of the outcome, not detached from it.
 
 ### 3. Find the PR
 
@@ -177,7 +159,6 @@ Read the output focus and apply this command's format from [reference/output-foc
 
 - Issue ID unresolvable → stop, ask the user
 - Issue not found in Linear → stop
-- `VISION.md` missing → stop, suggest `/vision`
 - No PR found → stop, suggest `/start`
 - No review comments → stop, nothing to fix
 - Uncommitted changes → stop, suggest `/commit`

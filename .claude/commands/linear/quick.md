@@ -55,7 +55,7 @@ Interactive mode merges **only** when you say an explicit ship phrase: **`ship`,
 
 ### 1. Vision check
 
-Read `VISION.md` from the repo root. If missing, stop and suggest `/vision` (same hard gate as the other commands). If present, load the full Success criteria — step 6 traces the change against them.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`. If it's there, load it in full: step 6 traces the change against its Success criteria.
 
 ### 2. Find the change
 
@@ -198,7 +198,6 @@ Display:
 
 ## Error handling
 
-- `VISION.md` missing → stop, suggest `/vision`
 - Uncommitted changes on `main` → branch + `/commit` before shipping (never ship from `main`)
 - Build/tests fail → fix before shipping; never merge red
 - No ship phrase given in interactive mode → never merge; keep iterating. The PR opened at step 5 stays open (reversible) — if the user abandons the flow, the open PR and pushed branch are theirs to close or resume; quick doesn't auto-close them
