@@ -395,9 +395,9 @@ Avoid mixing these concerns in single commits:
 git checkout -b feature/user-authentication
 
 # Make atomic commits on the branch
-git commit -m "Add user registration endpoint"
-git commit -m "Implement password hashing service"
-git commit -m "Add login session management"
+.claude/hooks/do_commit.sh -m "feat: Add user registration endpoint"
+.claude/hooks/do_commit.sh -m "feat: Implement password hashing"
+.claude/hooks/do_commit.sh -m "feat: Add login session management"
 
 # Before merging, ensure each commit is atomic
 git rebase -i main
@@ -578,17 +578,17 @@ Reason: Bug fix, new feature, and refactoring are independent logical changes
 
 **❌ Wrong**:
 ```bash
-git commit -m "Add user validation feature and fix formatting issues"
+.claude/hooks/do_commit.sh -m "feat: Add user validation and fix formatting"
 # Mixes: new functionality + maintenance
 ```
 
 **✅ Right**:
 ```bash
 # First: Clean up formatting
-git commit -m "style: Fix formatting issues across user components"
+.claude/hooks/do_commit.sh -m "style: Fix formatting across user components"
 
 # Then: Add feature
-git commit -m "feat: Add user validation with email and phone checks"
+.claude/hooks/do_commit.sh -m "feat: Add email and phone validation"
 ```
 
 **Why this matters**: You want to be able to revert the feature without losing formatting fixes, or vice versa.
