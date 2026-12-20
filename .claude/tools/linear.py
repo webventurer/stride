@@ -562,7 +562,11 @@ def looks_like_uuid(value: str) -> bool:
 
 # ---- Issue queries (existing /linear:* operations) ----
 
-NODE_FIELDS = "identifier title sortOrder state { name type }"
+NODE_FIELDS = (
+    "identifier title sortOrder state { name type } priority completedAt "
+    "assignee { name } labels { nodes { name } } "
+    "parent { id identifier } projectMilestone { id name }"
+)
 
 
 def issues_query(params: str, filters: str) -> str:

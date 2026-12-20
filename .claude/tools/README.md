@@ -18,7 +18,7 @@ Stride's Linear client is split across two files:
 
 ### What `linear.py` provides
 
-**Issue queries** (return a list of node dicts: `identifier`, `title`, `state`):
+**Issue queries** (return a list of node dicts, holding the fields in `NODE_FIELDS`):
 
 - `search_by_project(project, text)` — text search within a project.
 - `list_by_project_state(project, state, since=None)` — issues in a project in one state; `since` is an ISO8601 duration/datetime (e.g. `-P1W`) filtering on `createdAt`.

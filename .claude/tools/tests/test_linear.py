@@ -138,6 +138,15 @@ def test_issues_query_embeds_params_filters_and_node_fields():
     assert query.startswith("query($x: String!)")
     assert "project: { name: { eq: $x } }" in query
     assert "identifier title sortOrder state { name type }" in query
+    for field in (
+        "priority",
+        "completedAt",
+        "assignee { name }",
+        "labels { nodes { name } }",
+        "parent { id identifier }",
+        "projectMilestone { id name }",
+    ):
+        assert field in query
 
 
 def test_raise_for_http_raises_on_4xx_with_body_snippet():
