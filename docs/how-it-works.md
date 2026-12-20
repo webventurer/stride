@@ -55,12 +55,9 @@ Foundational concepts the agent needs to understand *why* things work a certain 
 
 ### 2. Skills and commands (`.claude/skills/`, `.claude/commands/`)
 
-Executable instructions the agent follows step by step. Each skill has:
+Executable instructions the agent follows step by step. Every skill has a `SKILL.md` with its principles, decision rules and reference material. `/commit` and `/clear-speak` also have a `WORKFLOW.md` with the exact execution sequence.
 
-- **SKILL.md** — the principles, decision rules, and reference material
-- **WORKFLOW.md** — the exact execution sequence
-
-**Skills** live in `.claude/skills/` and are invoked directly (`/commit`, `/craft`, `/clear-speak`). A skill has its own `SKILL.md` (principles and rules) and `WORKFLOW.md` (execution steps) — it's a self-contained methodology the agent internalises.
+**Skills** live in `.claude/skills/` and are invoked directly (`/commit`, `/craft`, `/clear-speak`). A skill is a self-contained methodology the agent internalises.
 
 **Commands** live in `.claude/commands/` and are namespaced (`/linear:start`, `/linear:finish`). Each command is a single markdown file describing one discrete action. Commands are grouped by integration — all ten Linear commands share context but execute independently.
 
