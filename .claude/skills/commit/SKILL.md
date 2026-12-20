@@ -174,9 +174,7 @@ Some pairings look like two commits but are genuinely one atomic change. Splitti
 
 ## Intent before diff
 
-<mark>**"What is the user trying to accomplish?"** — ask this before looking at the diff.</mark>
-
-The diff tells you *what changed*. The user's intent tells you *why*. AI consistently writes commit messages that describe the mechanics of the diff ("fix image paths", "rename directory") rather than the purpose ("add PDF export with embedded images"). The commit log should read like a story of what was accomplished, not a changelog of file operations.
+Ask what the user is trying to accomplish before looking at the diff, as [intent before diff](WORKFLOW.md#intent-before-diff) in WORKFLOW.md sets out.
 
 ## Describe what is, not what was
 

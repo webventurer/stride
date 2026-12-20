@@ -170,7 +170,7 @@ This is a dedicated pass because of [content focus blindness](SKILL.md#content-f
 
 <mark>**Before looking at the diff, ask: "What is the user trying to accomplish?"**</mark>
 
-The diff tells you *what changed*. The user's intent tells you *why*. The commit message should reflect the purpose, not the mechanics.
+The diff tells you *what changed*. The user's intent tells you *why*. The commit message should reflect the purpose, not the mechanics. The commit log should read like a story of what was accomplished, not a changelog of file operations.
 
 | Trap | Example | Fix |
 |:-----|:--------|:----|
