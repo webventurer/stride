@@ -164,7 +164,7 @@ Skip this step when the current branch is already the card's branch, as when res
 
    **In a late round, write the stop rule before the reviewers start.** The run is a late round when the card already holds a `**Card checked**` record and `git log origin/main..<card-branch> --oneline` prints a commit, as on a resumed job. `<card-branch>` is the card's local or remote branch, found as step 6 finds it, whatever is checked out; a card with no branch yet has no late round. Save the `Stop rule:` line to `/tmp/<identifier>/stop-rule.txt`, as [card check](reference/card-check.md#only-a-broken-main-promise-stops-a-late-round) sets out. A card with no "The change:" line has no late rounds.
 
-4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`), one per lens from the brief's [Read through your lens](reference/card-start-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
+4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), one per lens from the brief's [Read through your lens](reference/card-start-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
 
    Save the card and its comments to files first. The card file holds the card's description exactly as the card holds it, so no reviewer reads a copy retyped into a prompt. The comments file holds every comment on the card, as an empty file when it has none, so a decision recorded in a comment reaches the reviewers as it reaches the end check. Both sit outside the worktree and their path holds the card's identifier, so cards running side by side never share them:
 
@@ -176,8 +176,6 @@ Skip this step when the current branch is already the card's branch, as when res
    Then give each reviewer:
 
    > Read `.claude/commands/linear/reference/card-start-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md` and its comments from `/tmp/<identifier>/comments.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Judge what has changed since `<since-time>`. Check only what changed since `<record-time>`. Write your findings as JSONL to `<output-path>`.
-
-   Sonnet at high effort is the setting [chain-of-command config](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot) found as good as every higher setting while using fewer tokens than any of them. It was measured on implementation jobs, not on reviews.
 
    The epic's UUID is the `parent.id` step 1 fetched. Leave out the epic sentence for a card with no parent epic, the `Judge what has changed since` sentence for a card no run has rewritten or when item 3 answers `changes`, and the `Check only what changed since` sentence unless item 3 answered `changes`, where `<record-time>` is its `since`. For a rewritten card `<since-time>` is the time saved in `/tmp/<identifier>/since.txt`, or, in a run that finds the card already rewritten, the `Old description last changed:` time in the rewrite's comment. Read the findings from the JSONL files, not the sub-agents' chat replies. A reviewer that leaves no findings file is run once more; if it leaves none again, stop for the user. Only a file that exists and is empty means that lens found nothing.
 
@@ -339,7 +337,7 @@ Step 8's YAGNI gate and footprint audit are the **forward pass** — prevention,
 
 It runs before the commit and PR so accepted deletions reach the final review.
 
-1. **Spawn the reviewer.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`). Give it **only** the issue's title and file and an output path — never your reasoning, never this conversation.
+1. **Spawn the reviewer.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)). Give it **only** the issue's title and file and an output path — never your reasoning, never this conversation.
 
    Step 3 may have reworded the card, so save it again first, exactly as the card now holds it:
 
@@ -350,8 +348,6 @@ It runs before the commit and PR so accepted deletions reach the final review.
    Then give the reviewer:
 
    > Read `.claude/commands/linear/reference/simplify-review.md` and follow it. Review this branch's change since it left `main`. The issue it must still satisfy is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md`. Write your proposals as JSONL to `<output-path>`.
-
-   Sonnet at high effort is the setting [chain-of-command config](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot) found as good as every higher setting while using fewer tokens than any of them. It was measured on implementation jobs, not on reviews.
 
    Do not paste the diff, your rationale, or the transcript. The reviewer runs `git diff` itself. Its blindness to why each piece felt necessary is the point.
 
