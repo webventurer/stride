@@ -26,7 +26,7 @@ A change found while planning is worded but not written: the card carries the ex
 
 Otherwise the Vision change is committed on its own, on the branch that revealed the gap, so the history shows when the Vision moved and why. The check that fired is run again and now passes.
 
-A run that edited `VISION.md` also copies it to the Linear project page with [`/linear:update-vision`](/skills/linear#linearupdate-vision), without asking you to confirm the difference. When the repo has no `.stride.json`, or the Linear write fails, `VISION.md` stays saved and the agent says the Linear copy was skipped.
+A run that edited `VISION.md` also copies it to the Linear project page with [`/linear:update-vision`](/skills/linear#linear-update-vision), without asking you to confirm the difference. When the repo has no `.stride.json`, or the Linear write fails, `VISION.md` stays saved and the agent says the Linear copy was skipped.
 
 ## When NOT to use
 

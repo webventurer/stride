@@ -2,7 +2,7 @@
 
 Point it at any writing — a doc, a command file, an issue draft, a commit message, a README paragraph — and it replaces the jargon with words a non-engineer can follow on the first read.
 
-`/clear-speak` is also stride's canonical standard for what counts as jargon. [`/linear:plan-work`](/skills/linear#linearplan-work) links to it for issue titles, and [`/linear:finish`](/skills/linear#linearfinish) links to it when explaining a Vision trace in plain English. As a rule it keeps *new* output plain; as a tool it fixes text that has already drifted.
+`/clear-speak` is also stride's canonical standard for what counts as jargon. [`/linear:plan-work`](/skills/linear#linear-plan-work) links to it for issue titles, and [`/linear:finish`](/skills/linear#linear-finish) links to it when explaining a Vision trace in plain English. As a rule it keeps *new* output plain; as a tool it fixes text that has already drifted.
 
 ## The test
 

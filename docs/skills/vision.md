@@ -35,7 +35,7 @@ Pick **short mode** when the work is a small dashboard, a side-tool, or anything
 
 - The project already has a good `VISION.md` and you just want to change it — use [`/vision-evolve`](/skills/vision-evolve)
 - You want per-story scope — that's a Linear issue, not a Vision
-- You want an implementation plan — that's [`/linear:plan-work`](/skills/linear#linearplan-work), not this
+- You want an implementation plan — that's [`/linear:plan-work`](/skills/linear#linear-plan-work), not this
 
 If `/vision`'s framing feels like friction in your context, the [friction Distinction](/concepts/friction-distinction) is the doc to reach for — it helps you decide whether the friction is signal (the work doesn't belong here) or context-mismatch (the gate needs calibrating for your case).
 
@@ -66,7 +66,7 @@ Seven sections is heavier than the standard five-section product vision template
    - **Full** — seven questions, one at a time, pushing back on vagueness; opens with the upfront count + time estimate, prefixes each prompt with `(N/7)`, and accepts `skip` on any question to leave a `_TBD_` placeholder for later
 4. Assembles the draft and shows it for review
 5. Writes `VISION.md` at the repo root only after explicit approval
-6. Offers to sync to Linear (gated) — *"Push this Vision to the Linear project description now?"*. Yes hands off to [`/linear:update-vision`](/skills/linear#linearupdate-vision); no leaves a hint and continues. The gate keeps you in control when iterating without polluting Linear with intermediate writes
+6. Offers to sync to Linear (gated) — *"Push this Vision to the Linear project description now?"*. Yes hands off to [`/linear:update-vision`](/skills/linear#linear-update-vision); no leaves a hint and continues. The gate keeps you in control when iterating without polluting Linear with intermediate writes
 7. Closes with two reminders — the adjective trap, and the "downstream tooling carries this forward" point
 
 If a `VISION.md` already exists, the skill asks before overwriting.
