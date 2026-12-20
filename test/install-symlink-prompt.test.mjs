@@ -72,6 +72,22 @@ function runInstallWithExpectFailure(input) {
   }
 }
 
+describe("install over a dead symlink", () => {
+  after(() => rmSync(fixtureRoot, { recursive: true, force: true }));
+
+  it("replaces the link with stride's files", () => {
+    resetFixture();
+    const symlinkPath = join(fixtureRoot, SKILL_REL);
+    mkdirSync(dirname(symlinkPath), { recursive: true });
+    symlinkSync("/nowhere/that/exists", symlinkPath);
+
+    runInstallWith("n\nn\n");
+
+    strictEqual(lstatSync(symlinkPath).isSymbolicLink(), false);
+    strictEqual(readFixture(SKILL_FILE_REL), readStride(SKILL_FILE_REL));
+  });
+});
+
 describe("install symlink prompt", () => {
   after(() => rmSync(fixtureRoot, { recursive: true, force: true }));
 

@@ -16,7 +16,12 @@ import { dirname, join, sep } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { codex } from "../install/agents/codex/index.mjs";
-import { contentsMatch, copyFile, walkFiles } from "../install/files.mjs";
+import {
+  contentsMatch,
+  copyFile,
+  isDanglingSymlink,
+  walkFiles,
+} from "../install/files.mjs";
 import { buildSection, removeSection } from "../install/gitignore.mjs";
 import { linearCommandLines } from "../install/linear-commands.mjs";
 import { requirePrerequisites } from "../install/prereqs.mjs";
@@ -228,6 +233,7 @@ async function installDir(dir, agents) {
   assertUnderAllowedDir(dir, agents);
   const summary = emptySummary();
   const rootPath = join(destRoot, dir);
+  if (isDanglingSymlink(rootPath)) unlinkSync(rootPath);
   if (isSymlinkedRoot(rootPath)) {
     await resolveSymlinkedRoot(dir, srcDir, rootPath, summary);
     return summary;
