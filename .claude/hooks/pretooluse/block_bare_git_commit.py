@@ -40,17 +40,6 @@ LEADING_WORDS = {
     "sudo",
     "nohup",
 }
-LEADING_WORD_OPTIONS_WITH_VALUE = {
-    "-u",
-    "--unset",
-    "--user",
-    "-g",
-    "--group",
-    "-a",
-    "-C",
-    "-D",
-    "--chdir",
-}
 REDIRECTION = re.compile(r"\d*[<>]")
 BARE_REDIRECTION = re.compile(r"\d*(>>?|<)")
 BARE_COMMIT = re.compile(r"\bgit\s+commit\b")
@@ -247,17 +236,16 @@ def commits_in(statements, start, command, loose):
 
 def command_index(tokens):
     skip_next = False
-    seen_leading_word = False
     for index, token in enumerate(tokens):
         if skip_next:
             skip_next = False
         elif BARE_REDIRECTION.fullmatch(token):
             skip_next = True
-        elif token in LEADING_WORDS:
-            seen_leading_word = True
-        elif seen_leading_word and token.startswith("-"):
-            skip_next = token in LEADING_WORD_OPTIONS_WITH_VALUE
-        elif not (REDIRECTION.match(token) or ASSIGNMENT.match(token)):
+        elif not (
+            REDIRECTION.match(token)
+            or ASSIGNMENT.match(token)
+            or token in LEADING_WORDS
+        ):
             return index
     return None
 
