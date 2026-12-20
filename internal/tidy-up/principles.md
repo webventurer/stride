@@ -28,8 +28,6 @@ Pick one thing, such as the Vision check, and tidy it everywhere it appears befo
 
 When two steps follow the same logic, write the logic once and list only what differs.
 
-**Example.** `/linear:plan-work` asks "story or epic?" and then "feature or bug?" Both look for signals, ask the person when they find some, and carry on when they don't. One step can do both.
-
 ### Shorten long prose
 
 Say it in fewer words, one idea to a sentence. A sentence that holds several conditions is easy to misread, so turn it into a short list.
