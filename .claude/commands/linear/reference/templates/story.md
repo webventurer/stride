@@ -2,7 +2,7 @@
 
 > **What this is**: A CRAFT prompt template used by `plan-work.md` step 4 to turn a vague user description into a precise brief before research and drafting.
 >
-> **Why it exists**: Users often describe work loosely — "add error handling" or "fix the dashboard". Running this through CRAFT produces a structured brief (a plain-English part for the reader, then what we'll do and the expected outcome for the builder) that gives the research step (4) precise targets and the drafting step (6) concrete material to work with.
+> **Why it exists**: Users often describe work loosely — "add error handling" or "fix the dashboard". Running this through CRAFT produces a structured brief (a plain-English part for the reader, then what we'll do and the expected outcome for the builder) that gives the code check (step 8) precise targets and the drafting (step 10) concrete material to work with.
 >
 > **Where it comes from**: The [CRAFT framework](../../../skills/craft/SKILL.md) (Context, Role, Action, Format, Target audience) — a meta-prompting technique for generating structured, high-quality LLM outputs.
 
