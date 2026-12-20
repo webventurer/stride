@@ -19,6 +19,10 @@ commits there and checks their uncommitted changes still apply. It never
 changes the main folder's files, `HEAD`, index or stash.
 """
 
+# /// script
+# dependencies = []
+# ///
+
 import re
 import subprocess
 import sys
