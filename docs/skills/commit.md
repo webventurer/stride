@@ -32,11 +32,12 @@ AI assistants frequently group files into commits based on the wrong criteria:
 
 | Pass | Action | Goal |
 |:-----|:-------|:-----|
-| 0 | **Pre-flight** | Identify atomic changes |
+| 0 | **Pre-flight** | Identify atomic changes, run the tests |
 | 1 | **Content** | Stage selectively, verify one logical change |
 | 2 | **Standards** | Verify message format against checklists |
 | 3 | **Final review** | Sanity check before committing |
 | 4 | **Post-commit** | Verify atomicity after committing |
+| 5 | **Independent review** | A fresh reviewer judges every commit in the run |
 
 ## Pass 0: Pre-flight
 
@@ -45,6 +46,8 @@ AI assistants frequently group files into commits based on the wrong criteria:
 Review what changed with `git status` and `git diff`, then identify the atomic changes.
 
 **Per-file independence gate**: if 2+ files are changed, write one sentence per file describing what it does independently. If a sentence is incomplete without another file, they belong together. If every sentence stands alone, each is a separate commit.
+
+**Tests**: run the repo's test command once, before staging anything. If it fails, the agent stops and shows you the failure.
 
 ## Pass 1: Content
 
@@ -104,6 +107,10 @@ Last sanity check before the commit lands:
 Verify the commit is truly atomic after it lands. All files should serve the single purpose described in the commit message. No hitchhikers (files that could be removed and leave a coherent change), no stowaways (files that serve a different purpose).
 
 If 2+ commits were made in the session, review them as a set — check that files landed in the right commit and the commits tell a clear story reading the log forward. A file that belongs to commit B but ended up in commit A passes individual review but fails the session check.
+
+## Pass 5: Independent review
+
+A fresh reviewer who never saw why the changes were grouped reads each commit's message and diff, and says whether it holds one change, should split, belongs with another commit, or holds a file that belongs elsewhere. If a commit needs regrouping, the agent regroups it and a new reviewer looks again, up to three times.
 
 ## Commit prefixes
 

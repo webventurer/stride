@@ -79,10 +79,12 @@ When you run `/commit`, the agent doesn't just stage and commit. It runs a serie
 
 | Pass | Focus | What it catches |
 |:-----|:------|:----------------|
-| **Pre-flight** | Formatting, change inventory | Files grouped by session instead of by purpose |
+| **Pre-flight** | Change inventory, tests | Files grouped by session instead of by purpose |
 | **Content** | Selective staging, coherence | Hitchhiker files that don't belong to this change |
 | **Standards** | Message format, checklists | Missing prefix, "and" in the subject, wrong mood |
-| **Review** | Sanity check, verification | Last chance to catch anything before it lands |
+| **Final review** | Sanity check | Last chance to catch anything before it lands |
+| **Post-commit** | The commit as it landed | Files that serve a different purpose from the message |
+| **Independent review** | A fresh reviewer who never saw the grouping | A second purpose the author talked themselves past |
 
 The separation matters because of **content focus blindness** — both people and AI consistently miss formatting standards while focused on content logic. Dedicated passes prevent this.
 
