@@ -38,6 +38,7 @@ It ends when no card is running and `start-choice` says `blocked` or `empty`: no
 The run's last message lists the epic's cards that were in Todo when it began:
 
 - **Done:** each card that merged.
+- **Canceled:** each card that ended in Canceled because its work was already done, with the reason its comment gives.
 - **Failed:** each card that failed, with the check that failed or the decision it needs.
 - **Waiting:** each card still in Todo that isn't listed as failed, with the reason `start-choice` gave, and each card still held at merge time, with its pull request and what it waits for.
 
@@ -93,7 +94,7 @@ remain, continue to E4.
 
 ## E4. Epic complete
 
-When every sub-issue is `Done`, report it. Interactive mode suggests moving the
+When every sub-issue is `Done` or `Canceled`, and at least one is `Done`, report it. Interactive mode suggests moving the
 epic itself to Done; unattended mode moves it to Done without prompting:
 
 ```
