@@ -2,6 +2,14 @@
 
 Stride's commands grow as they learn. Each fix adds a sentence, and after enough fixes a command is long, says things twice and costs more to run. A tidy-up brings it back down. These principles are the guiding light for each one. Whenever a tidy-up turns up a good solution or a new principle, add it here.
 
+## Start by checking the command against every principle
+
+Begin each tidy-up with this prompt, naming the command:
+
+> Go through `internal/tidy-up/principles.md` heading by heading. For each principle, say what it finds in `<command file>`, or "nothing". Then rank the findings.
+
+Going heading by heading means no principle is skipped. Saying "nothing" where a principle finds nothing stops the list filling up with weak findings.
+
 ## Every tidy-up
 
 ### Make the commands shorter without changing what they do
