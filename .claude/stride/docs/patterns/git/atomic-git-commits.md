@@ -54,13 +54,13 @@ Using consistent prefixes helps categorize commits and makes git history more sc
 **Feature and development**:
 
 - `feat:` - New features or functionality
-- `build:` - Changes that affect the build system or external dependencies
 
 **Maintenance and fixes**:
 
 - `fix:` - Bug fixes and corrections
 - `perf:` - A code change that improves performance
 - `ci:` - Changes to our CI configuration files and scripts
+- `chore:` - Maintenance tasks
 
 **Code quality**:
 
@@ -315,7 +315,7 @@ a single service improves maintainability and consistency.
 ### Configuration changes
 
 ```bash
-config: Update database connection pool settings
+chore: Update database connection pool settings
 
 Increased concurrent users were causing connection timeouts.
 Tuning pool size and timeout values based on load testing results.
