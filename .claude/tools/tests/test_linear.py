@@ -206,6 +206,32 @@ def test_graphql_sends_query_and_variables_to_linear_endpoint():
     assert kwargs["headers"]["Authorization"] == "lin_test"
 
 
+def test_graphql_reports_a_slow_reply_without_sending_again():
+    with patch(
+        "linear.requests.post", side_effect=linear.requests.ReadTimeout()
+    ) as mock:
+        with pytest.raises(LinearError, match="no reply within 30 seconds"):
+            graphql("lin_test", "mutation { issueCreate { success } }")
+
+    assert mock.call_count == 1
+    assert mock.call_args.kwargs["timeout"] == 30
+
+
+def test_graphql_tries_again_when_the_connection_drops():
+    replies = [
+        linear.requests.ConnectionError(),
+        ok_response({"viewer": {"id": "u1"}}),
+    ]
+    with (
+        patch("linear.requests.post", side_effect=replies) as mock,
+        patch("linear.time.sleep"),
+    ):
+        result = graphql("lin_test", "query { viewer { id } }")
+
+    assert result == {"data": {"viewer": {"id": "u1"}}}
+    assert mock.call_count == 2
+
+
 def test_graphql_data_returns_data_payload_not_full_body():
     with patch.dict("os.environ", {"LINEAR_API_KEY": "lin_test"}, clear=False):
         with patch(
