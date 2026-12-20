@@ -21,7 +21,7 @@
   ... you review the diff in the terminal ...
   ... someone reviews on GitHub ...
 /linear:fix PG-X            → address GitHub review feedback (if any)
-/linear:finish PG-X         → squash merge, clean up, Done
+/linear:finish PG-X         → merge, clean up, Done
 ```
 
 For a change too small to plan up front, skip the card-first cycle:
@@ -140,9 +140,9 @@ Reviewer feedback takes priority over the original issue — plans evolve throug
 
 ### `/linear:finish`
 
-**Finish the issue.** Runs build + tests (stops if they fail), squash merges the PR with a clean commit message, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
+**Finish the issue.** Runs build + tests (stops if they fail), merges the PR with `--merge` so its commits are kept, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
 
-The squash commit message reads as if the work was done right the first time — no mention of rejections, fix cycles, or iterations.
+The merge commit message reads as if the work was done right the first time — no mention of rejections, fix cycles, or iterations.
 
 **Usage**:
 
