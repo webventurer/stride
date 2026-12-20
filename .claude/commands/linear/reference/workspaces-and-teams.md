@@ -7,7 +7,7 @@
 Workspaces come from `LINEAR_*_API_KEY` env vars in `~/.env`:
 
 ```bash
-env | grep -oE '^LINEAR_[A-Z_]+_API_KEY' | sort -u
+env | grep -oE '^LINEAR_[A-Z0-9_]+_API_KEY' | sort -u
 ```
 
 If none are found, add at least one `LINEAR_<WORKSPACE>_API_KEY` — see [reference/setup.md](setup.md).
