@@ -100,7 +100,7 @@ Hand the assembled draft to step 4. The user reviews and edits at the approval g
 
 Open with the upfront disclosure — count, time estimate, skip affordance:
 
-> "I'll ask 7 questions about the project — should take ~5 minutes. Type `skip` on any question to leave it blank for later."
+> "I'll ask 7 questions about the project — should take ~15 minutes. Type `skip` on any question to leave it blank for later."
 
 <mark>**Don't dump all seven questions at once.**</mark> Each answer informs the next prompt's nuance, and a single-shot questionnaire produces shallow answers.
 
