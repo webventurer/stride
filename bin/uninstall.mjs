@@ -5,6 +5,7 @@ import {
   lstatSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmdirSync,
   unlinkSync,
   writeFileSync,
@@ -21,11 +22,6 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const srcRoot = join(__dirname, "..");
 const destRoot = process.cwd();
-
-if (existsSync(join(destRoot, "bin/install.mjs"))) {
-  console.error("Cannot uninstall from the stride repo itself.");
-  process.exit(1);
-}
 
 const DIRS = [
   ...SKILL_NAMES.map((skill) => `.claude/skills/${skill}`),
@@ -85,15 +81,11 @@ function pruneEmptyAncestors(dir) {
   }
 }
 
-function isStrideHook(entry) {
+export function isStrideHook(entry) {
   return HOOK_MATCHERS.some((m) => JSON.stringify(entry).includes(m));
 }
 
-function removeHookConfig() {
-  const settingsPath = join(destRoot, ".claude/settings.local.json");
-  if (!existsSync(settingsPath)) return;
-
-  const settings = JSON.parse(readFileSync(settingsPath, "utf8"));
+export function removeStrideHooks(settings) {
   if (!settings.hooks) return;
 
   for (const event of ["UserPromptSubmit", "PreToolUse", "PostToolUse"]) {
@@ -102,7 +94,14 @@ function removeHookConfig() {
     settings.hooks[event] = hooks.filter((h) => !isStrideHook(h));
     if (settings.hooks[event].length === 0) delete settings.hooks[event];
   }
+}
 
+function cleanSettingsFile() {
+  const settingsPath = join(destRoot, ".claude/settings.local.json");
+  if (!existsSync(settingsPath)) return;
+
+  const settings = JSON.parse(readFileSync(settingsPath, "utf8"));
+  removeStrideHooks(settings);
   writeFileSync(settingsPath, `${JSON.stringify(settings, null, 2)}\n`);
 }
 
@@ -124,12 +123,19 @@ function uninstallAgent(agent) {
   pruneEmptyDirs(join(destRoot, agent.root));
 }
 
+function refuseInStrideRepo() {
+  if (!existsSync(join(destRoot, "bin/install.mjs"))) return;
+  console.error("Cannot uninstall from the stride repo itself.");
+  process.exit(1);
+}
+
 function main() {
+  refuseInStrideRepo();
   console.log("\nstride — uninstalling\n");
 
   DIRS.forEach(removeStrideFiles);
   AGENTS.forEach(uninstallAgent);
-  removeHookConfig();
+  cleanSettingsFile();
   removeGitignoreSection();
 
   console.log("Removed stride files from .claude/:");
@@ -145,4 +151,9 @@ function main() {
   console.log("Done.\n");
 }
 
-main();
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+}
+
+if (isMainModule()) main();

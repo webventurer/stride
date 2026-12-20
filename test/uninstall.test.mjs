@@ -1,29 +1,11 @@
 import { deepStrictEqual, strictEqual } from "node:assert";
 import { describe, it } from "node:test";
+import {
+  isStrideHook,
+  removeStrideHooks as removeHooks,
+} from "../bin/uninstall.mjs";
 
-const HOOK_MATCHERS = [
-  "block_bare_git_commit.sh",
-  "inject_design_principles.sh",
-];
-
-function isStrideHook(entry) {
-  return HOOK_MATCHERS.some((m) => JSON.stringify(entry).includes(m));
-}
-
-function removeHooks(settings) {
-  if (!settings.hooks) return settings;
-
-  for (const event of ["UserPromptSubmit", "PreToolUse", "PostToolUse"]) {
-    const hooks = settings.hooks[event];
-    if (!Array.isArray(hooks)) continue;
-    settings.hooks[event] = hooks.filter((h) => !isStrideHook(h));
-    if (settings.hooks[event].length === 0) delete settings.hooks[event];
-  }
-
-  return settings;
-}
-
-describe("removeHooks", () => {
+describe("removeStrideHooks", () => {
   it("removes stride UserPromptSubmit hook", () => {
     const settings = {
       hooks: {
