@@ -487,7 +487,7 @@ uv run .claude/tools/linear_cli.py issue create \
   --title "<from draft>" \
   --description @<draft-file> \
   --priority <0–4> \
-  --labels "<Bug|Issue>[,suggested,labels]" \
+  --labels "<Bug|Story>[,suggested,labels]" \
  
 ```
 
