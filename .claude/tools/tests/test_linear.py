@@ -307,7 +307,7 @@ def test_list_by_project_state_adds_since_filter_when_given():
         list_by_project_state("Stride", "Done", since="-P1W")
 
     assert sent_variables(mock)["since"] == "-P1W"
-    assert "createdAt: { gt: $since }" in sent_query(mock)
+    assert "completedAt: { gt: $since }" in sent_query(mock)
 
 
 def test_list_by_project_state_omits_since_when_absent():
@@ -316,7 +316,7 @@ def test_list_by_project_state_omits_since_when_absent():
         list_by_project_state("Stride", "Done")
 
     assert "since" not in sent_variables(mock)
-    assert "createdAt" not in sent_query(mock)
+    assert "completedAt: {" not in sent_query(mock)
 
 
 def test_list_by_project_state_type_filters_by_type():

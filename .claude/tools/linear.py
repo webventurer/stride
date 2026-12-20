@@ -597,7 +597,7 @@ def list_by_project_state(
     variables = {"project": project, "state": state}
     if since:
         params += ", $since: DateTimeOrDuration!"
-        filters += " createdAt: { gt: $since }"
+        filters += " completedAt: { gt: $since }"
         variables["since"] = since
     return graphql_data(issues_query(params, filters), variables)["issues"][
         "nodes"

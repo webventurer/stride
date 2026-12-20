@@ -21,7 +21,7 @@ Stride's Linear client is split across two files:
 **Issue queries** (return a list of node dicts, holding the fields in `NODE_FIELDS`):
 
 - `search_by_project(project, text)` — text search within a project.
-- `list_by_project_state(project, state, since=None)` — issues in a project in one state; `since` is an ISO8601 duration/datetime (e.g. `-P1W`) filtering on `createdAt`.
+- `list_by_project_state(project, state, since=None)` — issues in a project in one state; `since` is an ISO8601 duration/datetime (e.g. `-P1W`) filtering on `completedAt`, so it only finds finished cards.
 - `list_by_parent(parent_id)` — sub-issues of a parent (`parent_id` is the parent UUID).
 
 **Milestones**:
