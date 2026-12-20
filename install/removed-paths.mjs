@@ -14,4 +14,7 @@ export const REMOVED_PATHS = [
   ".claude/commands/linear/reference/BUG-TEMPLATE.md",
   ".claude/commands/linear/reference/EPIC-TEMPLATE.md",
   ".claude/commands/linear/reference/ISSUE-TEMPLATE.md",
+  ".claude/commands/linear/recovery/backfill-focus-field.md",
+  ".claude/commands/linear/recovery/backfill-parallel-sessions-field.md",
+  ".claude/commands/linear/recovery/backfill-unattended-field.md",
 ];

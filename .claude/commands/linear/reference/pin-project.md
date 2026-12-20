@@ -21,7 +21,7 @@
    }
    ```
 
-   With `api_key_env` saved, `linear_cli.py` finds the key itself. The other three are the defaults: [`focus`](output-focus.md) sets how much technical detail commands show, [`unattended`](unattended.md) sets whether they stop to ask, and `parallel-sessions` is the most cards stride runs at once.
+   With `api_key_env` saved, `linear_cli.py` finds the key itself. The other three are the defaults: [`focus`](output-focus.md) sets how much technical detail commands show, [`unattended`](unattended.md) sets whether they stop to ask, and [`parallel-sessions`](../recovery/backfill-config-fields.md) is the most cards stride runs at once.
 
 4. If the repo's `.gitignore` doesn't list `.stride.json`, append it.
 5. Set the project's board to Manual ordering, so stride's `sortOrder` pins show from the first card. The call is safe to repeat:
