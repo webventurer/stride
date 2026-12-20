@@ -48,7 +48,7 @@ Do **not** apply this rule for execution commands (`/linear:start`, `/linear:fix
    1. **PR #12** — PRs-needing-fix tier, sits above everything below
    2. **Issue B** — backlog tier; advances *"git log reads as a stakeholder narrative"* (no Done issues against this criterion yet — least progressed)
    3. **Issue A** — backlog tier; advances *"Linear board state matches branch state"* (already several Done issues — more progressed)
-   4. **Issue C** — backlog tier; doesn't cleanly trace to any criterion — flagged for `/vision` review
+   4. **Issue C** — backlog tier; doesn't cleanly trace to any criterion — flagged for `/vision-evolve`
 
    PR #12 stayed on top — alignment didn't move it down even though Issue B serves a less-progressed outcome. The priority ordering put PRs needing fix above the backlog tier, full stop. Within the backlog tier, alignment ordered B before A before C.
 
@@ -65,7 +65,7 @@ Format inside command output:
 If a candidate doesn't cleanly serve any Success criterion, surface that honestly:
 
 ```
-2. **PG-YY — Title** — reason. Doesn't cleanly trace to a Vision outcome — flag as a candidate for /vision review.
+2. **PG-YY — Title** — reason. Doesn't cleanly trace to a Vision outcome — flag as a candidate for /vision-evolve.
 ```
 
 An issue that can't trace to Vision is information: either the work is out of scope, or the Vision needs a new outcome.
