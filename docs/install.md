@@ -113,7 +113,7 @@ Skipping this step means your first `/linear:plan-work` call stops with a hard-g
 npx -p github:webventurer/stride stride-uninstall
 ```
 
-This removes all copied directories, the example file, and strips the stride hook from `.claude/settings.local.json`.
+This removes the files stride installed, including `.codex/` for Codex, strips stride's hooks from `.claude/settings.local.json` and removes stride's section from `.gitignore`.
 
 ## What gets installed
 
