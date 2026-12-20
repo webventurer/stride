@@ -483,6 +483,6 @@ Read the output focus and apply this command's format from [reference/output-foc
 - Fixup rebase conflicts → abort rebase, surface conflict, do not merge
 - Vision has no exact fit → tend the Vision with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md), re-check, then continue
 - A lesson would change the purpose of a card still to come → post the question on that card; interactive mode asks the user there and then, unattended mode finishes the remaining steps and reports the question; a card started by name stops there before the next card starts, and a run through Todo leaves only that card out of its later batches
-- Branch not fully merged → stop, warn (never force-delete)
+- Branch not fully merged → keep it, say so in the summary and carry on (never force-delete)
 - Local branch already deleted → skip silently
 - Remote branch already deleted → skip silently
