@@ -149,9 +149,9 @@ If the project has tests, run them too. Fix any failures.
 
 Re-validate after fixes until the build passes cleanly.
 
-### 9. Push
+### 9. Commit, then push
 
-Run `git push`.
+Commit the changes with `/commit`, then run `git push`.
 
 ### 10. Comment on PR
 
