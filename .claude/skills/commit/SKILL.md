@@ -225,21 +225,9 @@ Both people and AI consistently miss formatting standards while focused on conte
 | `perf:` | Performance improvements |
 | `ci:` | CI configuration changes |
 
-### Subject line rules
+### Subject and body rules
 
-- Standard prefix, lowercase (e.g. `feat:`, `fix:`)
-- Capitalize first word after colon ("Add" not "add")
-- Imperative mood ("Add" not "Added")
-- No period at end
-- 50 characters or fewer in total
-
-### Body rules
-
-- Blank line after subject
-- Wrap at 72 characters
-- Explain WHY, not just what
-- Start with explanatory paragraph before bullets
-- Add warmth — show care for users and future developers
+The [subject line and body checklists](WORKFLOW.md#subject-line-checklist-50-chars-max) in WORKFLOW.md set out every rule.
 
 ### Example
 
