@@ -11,6 +11,8 @@ paths) can't wrap and are exempt, as are subjects git generates
 (Merge, fixup!, squash!).
 """
 
+from __future__ import annotations
+
 import sys
 
 SUBJECT_MAX = 50
