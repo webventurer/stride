@@ -419,11 +419,8 @@ differing fields, and continue without prompting.
 Then:
 
 1. Read `VISION.md` as the merge left it, not from the main checkout, whose copy is older when step 10a left it alone: `mkdir -p /tmp/<identifier> && git -C <main-repo-path> show <merge_commit>:VISION.md > /tmp/<identifier>/VISION.md`.
-2. Resolve the Linear project from `.stride.json`. Get its id, URL, and current subtitle (`description`) from the project list by name — `uv run .claude/tools/linear_cli.py project get` takes an ID, not a name: `uv run .claude/tools/linear_cli.py project list | jq -r --arg name "<project-name>" '.[] | select(.name == $name) | {id, url, description}'`.
-3. Fetch the current project `content` via `linear_cli.py` (the Vision lives in `content`, not the length-limited `description`). The subtitle is VISION.md's opening blockquote — the `>` line under the H1 (read it from the file saved in sub-step 1):
-   ```bash
-   uv run .claude/tools/linear_cli.py get-project-content <project-id>
-   ```
+2. Read the project's name from `.stride.json` and fetch it: `uv run .claude/tools/linear_cli.py project get "<project-name>"`. It returns the project's `id`, `url`, `description` (the current subtitle) and `content` (the Vision, which is too long for `description`).
+3. Read the subtitle to compare: VISION.md's opening blockquote, the `>` line under the H1, from the file saved in sub-step 1.
 4. Compare both fields against `VISION.md` (after trimming surrounding whitespace). Linear normalises markdown on save (e.g. `-` list markers become `*`), so treat normalisation-only differences as in sync. The subtitle is the tagline vs the current `description`; skip the subtitle if VISION.md has no opening blockquote (never blank an existing one).
    - **Both match**: report *"Linear already matches VISION.md (content + subtitle) — no update needed"* and continue to step 16.
    - **Either differs**: show what will change (content diff and/or old→new subtitle). In unattended mode continue to the writes; in interactive mode ask:
