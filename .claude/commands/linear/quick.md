@@ -150,15 +150,10 @@ gh pr merge <number> --merge --subject "Merge branch 'quick/<slug>'" --body ""
 
 ### 7. File the card now, or hold it to bundle
 
-In unattended mode, file the card immediately and clear any pending bundle.
-Do not ask whether to delay.
-
 Before drafting the card title or description in this step, read [Linear card
 language](reference/card-language.md).
 
-The rest of this step is the interactive path.
-
-Ask:
+Unattended mode takes **file** below without asking. Interactive mode asks:
 
 ```
 File the card now, or delay to bundle with more changes? (file / delay)
