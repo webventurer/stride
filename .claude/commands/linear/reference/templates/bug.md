@@ -216,10 +216,9 @@ person's to run after the merge: name the files and the command.
 - [ ] Regression test (below) passes
 
 ### Regression test
-Write the test first — the test that would have caught this
-bug if it had existed. Name the file, describe what it asserts,
-and confirm it fails on the current code and passes after the
-fix.
+Name the test that would have caught this bug if it had
+existed: its file, what it asserts, and that it fails on the
+code as it was before the fix.
 Where a proof needs files, use test files the repo holds or its
 tests make, never a file from outside the repo. A check that needs
 real files from outside goes under "Live check", marked as the

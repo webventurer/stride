@@ -101,7 +101,7 @@ For each open PR, checks GitHub for `CHANGES_REQUESTED` reviews and unresolved c
 
 In `--research` mode, also explores Linear and the project's documents, then adds code examples (showing how similar patterns are already implemented) and acceptance criteria (observable outcomes, not implementation steps).
 
-Also assesses whether tests make sense for the change. If they do, the issue notes that tests should be written first — not strict TDD, but having them in place catches regressions later.
+Also assesses whether tests make sense for the change. If they do, the issue says what to test, and `/linear:start` writes the failing tests before the code.
 
 **Usage**:
 
