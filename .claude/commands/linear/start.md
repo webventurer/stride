@@ -402,9 +402,9 @@ When asked, launch the working tree following [reference/diffity-review.md](refe
 Run these commands to understand what the PR will contain:
 
 ```bash
-git diff --stat main...HEAD
-git diff --name-only main...HEAD
-git log main..HEAD --oneline
+git diff --stat origin/main...HEAD
+git diff --name-only origin/main...HEAD
+git log origin/main..HEAD --oneline
 ```
 
 Warn if no commits ahead of main (stop — nothing to ship). Warn if changed files look unrelated to the issue.
@@ -413,11 +413,11 @@ Warn if no commits ahead of main (stop — nothing to ship). Warn if changed fil
 
 Iterative refinement during step 8 leaves journey-shaped commits — "first attempt", "wait that broke X", "format pass". Before push, group them by purpose and rewrite the messages to describe **where you ended up**, not how you got there. The agent makes the call automatically — the user gates via terminal review (step 19).
 
-**Fast path.** If `git log main..HEAD --oneline` shows a single commit, skip this step entirely.
+**Fast path.** If `git log origin/main..HEAD --oneline` shows a single commit, skip this step entirely.
 
 **Algorithm.** Otherwise, with the diffs from step 13 in context:
 
-1. **Group by purpose.** Walk `git log main..HEAD --oneline` and decide which commits serve the same purpose. Signals that two commits belong together:
+1. **Group by purpose.** Walk `git log origin/main..HEAD --oneline` and decide which commits serve the same purpose. Signals that two commits belong together:
    - They touch the same file(s) for the same reason (e.g. consecutive edits to one skill prompt while iterating on it)
    - One refines what an earlier commit started (e.g. "first attempt" + "address feedback" + "format pass")
    - One is a fixup — typo, formatting, lint repair — for the change just before it
@@ -455,8 +455,8 @@ Iterative refinement during step 8 leaves journey-shaped commits — "first atte
 4. **After processing all groups, verify**:
 
    ```bash
-   git log main..HEAD --oneline
-   git diff main...HEAD --stat
+   git log origin/main..HEAD --oneline
+   git diff origin/main...HEAD --stat
    ```
 
    Confirm the diff stat matches what was there before the squash (file changes preserved) and that the new commit count is ≤ the old count.
@@ -541,7 +541,7 @@ The rest of this step is the interactive path.
 Then show the commit list for the user to review:
 
 ```bash
-git log main..HEAD --oneline
+git log origin/main..HEAD --oneline
 ```
 
 Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).

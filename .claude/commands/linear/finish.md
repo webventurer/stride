@@ -47,7 +47,8 @@ Stop if the issue cannot be found.
 **No commits ahead of `main`?** Nothing has been committed yet, so there's nothing a PR could contain:
 
 ```bash
-git log main..<gitBranchName> --oneline
+git fetch origin main
+git log origin/main..<gitBranchName> --oneline
 ```
 
 If empty, stop:
@@ -95,7 +96,7 @@ Before the merge, scan the branch for `fixup!` commits. These are journey-shaped
 Count them:
 
 ```bash
-pending=$(git log main..HEAD --format=%s | grep -c '^fixup!')
+pending=$(git log origin/main..HEAD --format=%s | grep -c '^fixup!')
 ```
 
 If `pending` is zero, skip silently and continue to step 6.
@@ -120,7 +121,7 @@ Autosquash them now before merging? (y / n / abort)
 - **y** → run the autosquash and force-push:
 
   ```bash
-  base=$(git merge-base main HEAD)
+  base=$(git merge-base origin/main HEAD)
   GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$base"
   git push --force-with-lease
   ```
@@ -131,7 +132,7 @@ Autosquash them now before merging? (y / n / abort)
 
 - **abort** → exit cleanly. Tell the user:
 
-  > *"Autosquash the fixups manually (`GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash main && git push --force-with-lease`), then re-run `/linear:finish`."*
+  > *"Autosquash the fixups manually (`GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$(git merge-base origin/main HEAD)" && git push --force-with-lease`), then re-run `/linear:finish`."*
 
   Do not merge.
 
@@ -160,7 +161,7 @@ language](reference/card-language.md).
 Run a **silent trace check** *before* deciding whether to prompt the user. Inputs (already in context from step 1 and the steps above):
 
 - The criterion the issue's *Why this matters* section claims to advance.
-- The branch's commit subjects: `git log main..HEAD --oneline`.
+- The branch's commit subjects: `git log origin/main..HEAD --oneline`.
 - The full `VISION.md` Success criteria list.
 
 Read the commit subjects against the Success criteria and apply the [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) strain test to the issue's stated trace. <mark>**Don't ask the user whether the trace fits — judge it yourself, then decide whether to interrupt.**</mark> Three outcomes follow.

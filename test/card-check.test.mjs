@@ -400,9 +400,13 @@ describe("a late round", () => {
 
   it("reads the card's branch, not whatever is checked out", () => {
     const start = read(".claude/commands/linear/start.md");
+    const step3 = start.slice(
+      start.indexOf("### 3. Check the card"),
+      start.indexOf("### 4. Load project context"),
+    );
 
-    ok(start.includes("git log origin/main..<card-branch> --oneline"));
-    ok(!start.includes("origin/main..HEAD"));
+    ok(step3.includes("git log origin/main..<card-branch> --oneline"));
+    ok(!step3.includes("origin/main..HEAD"));
     ok(!check.includes("origin/main..HEAD"));
   });
 
@@ -690,7 +694,10 @@ describe("reviewers never change the branch", () => {
     it(`points ${brief}'s reviewer at the read-only base version of a file`, () => {
       const text = read(`.claude/commands/linear/reference/${brief}`);
 
-      ok(text.includes("`git show $(git merge-base main HEAD):<file>`"), brief);
+      ok(
+        text.includes("`git show $(git merge-base origin/main HEAD):<file>`"),
+        brief,
+      );
       ok(text.includes("`git restore`"), brief);
     });
   }
@@ -701,8 +708,8 @@ describe("reviewer diff base", () => {
     for (const brief of ["card-check-review.md", "simplify-review.md"]) {
       const text = read(`.claude/commands/linear/reference/${brief}`);
 
-      ok(text.includes("git diff $(git merge-base main HEAD)"), brief);
-      ok(!text.includes("git diff main\n"), brief);
+      ok(text.includes("git diff $(git merge-base origin/main HEAD)"), brief);
+      ok(!text.includes("merge-base main"), brief);
     }
   });
 });

@@ -59,7 +59,7 @@ Read `VISION.md` from the repo root. If missing, stop and suggest `/vision` (sam
 
 ### 2. Find the change
 
-Run `git status -sb` and `git log main..HEAD --oneline`. On `main`, first run the [clean start](reference/clean-start.md) check: uncommitted changes or unpushed commits that aren't the change you were asked to ship settle on `main` before the branch exists. Then two paths:
+Run `git fetch origin main`, `git status -sb` and `git log origin/main..HEAD --oneline`. On `main`, first run the [clean start](reference/clean-start.md) check: uncommitted changes or unpushed commits that aren't the change you were asked to ship settle on `main` before the branch exists. Then two paths:
 
 - **Retrospective** (you made the change first): the working tree has uncommitted changes, or the current branch already has commits ahead of `main`. Use them. If the changes are uncommitted **on `main`**, create `quick/<slug>` and commit them with `/commit` first (never ship from `main`). If they're already on a feature branch, stay on it.
 - **Describe-then-build** (clean tree, description given): create the branch and implement in step 3.
@@ -89,8 +89,8 @@ Run the project's required checks, build and tests locally. Fix failures and re-
 Show the full diff and the commit log in the terminal:
 
 ```bash
-git diff main...HEAD
-git log main..HEAD --oneline
+git diff origin/main...HEAD
+git log origin/main..HEAD --oneline
 ```
 
 Then push the branch and open the PR **without merging**, so the change is reviewable on GitHub or pulled into an editor — not terminal-only *(auth per [reference/workflow.md](reference/workflow.md))*:
