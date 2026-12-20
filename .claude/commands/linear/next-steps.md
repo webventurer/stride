@@ -72,7 +72,7 @@ Read `VISION.md` from the repo root.
 
   Do not rank candidates against a project with no anchor.
 
-- **If present**: read the full file and load its Success criteria as context for step 6 (Recommend next actions).
+- **If present**: read the full file and load its Success criteria as context for step 7 (Recommend next actions).
 
 ### 2. Fetch data (all calls in parallel)
 
