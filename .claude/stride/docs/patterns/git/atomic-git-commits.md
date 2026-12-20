@@ -54,13 +54,13 @@ Using consistent prefixes helps categorize commits and makes git history more sc
 **Feature and development**:
 
 - `feat:` - New features or functionality
-- `build:` - Changes that affect the build system or external dependencies
 
 **Maintenance and fixes**:
 
 - `fix:` - Bug fixes and corrections
 - `perf:` - A code change that improves performance
 - `ci:` - Changes to our CI configuration files and scripts
+- `chore:` - Maintenance tasks
 
 **Code quality**:
 
@@ -315,7 +315,7 @@ a single service improves maintainability and consistency.
 ### Configuration changes
 
 ```bash
-config: Update database connection pool settings
+chore: Update database connection pool settings
 
 Increased concurrent users were causing connection timeouts.
 Tuning pool size and timeout values based on load testing results.
@@ -395,9 +395,9 @@ Avoid mixing these concerns in single commits:
 git checkout -b feature/user-authentication
 
 # Make atomic commits on the branch
-git commit -m "Add user registration endpoint"
-git commit -m "Implement password hashing service"
-git commit -m "Add login session management"
+.claude/hooks/do_commit.sh -m "feat: Add user registration endpoint"
+.claude/hooks/do_commit.sh -m "feat: Implement password hashing"
+.claude/hooks/do_commit.sh -m "feat: Add login session management"
 
 # Before merging, ensure each commit is atomic
 git rebase -i main
@@ -578,21 +578,21 @@ Reason: Bug fix, new feature, and refactoring are independent logical changes
 
 **❌ Wrong**:
 ```bash
-git commit -m "Add user validation feature and fix formatting issues"
+.claude/hooks/do_commit.sh -m "feat: Add user validation and fix formatting"
 # Mixes: new functionality + maintenance
 ```
 
 **✅ Right**:
 ```bash
 # First: Clean up formatting
-git commit -m "style: Fix formatting issues across user components"
+.claude/hooks/do_commit.sh -m "style: Fix formatting across user components"
 
 # Then: Add feature
-git commit -m "feat: Add user validation with email and phone checks"
+.claude/hooks/do_commit.sh -m "feat: Add email and phone validation"
 ```
 
 **Why this matters**: You want to be able to revert the feature without losing formatting fixes, or vice versa.
 
 ## Appendix: Chris Beams style
 
-See [Chris Beams commit style](../../../../.claude/skills/commit/references/chris-beams-commit-style.md) — the 7 rules and example template that our commit format is built on.
+See [Chris Beams commit style](../../../../skills/commit/references/chris-beams-commit-style.md) — the 7 rules and example template that our commit format is built on.

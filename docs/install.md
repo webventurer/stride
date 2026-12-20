@@ -113,7 +113,7 @@ Skipping this step means your first `/linear:plan-work` call stops with a hard-g
 npx -p github:webventurer/stride stride-uninstall
 ```
 
-This removes all copied directories, the example file, and strips the stride hook from `.claude/settings.local.json`.
+This removes the files stride installed, including `.codex/` for Codex, strips stride's hooks from `.claude/settings.local.json` and removes stride's section from `.gitignore`.
 
 ## What gets installed
 
@@ -190,7 +190,7 @@ npx github:webventurer/stride#<commit-sha>
 
 ### Hook scripts require bash
 
-The commit safety hook (`block_bare_git_commit.sh`) is a shell script that calls a Python script (`block_bare_git_commit.py`). If it fails — wrong shell, missing permissions, Windows without WSL — the enforcement disappears silently. The agent will happily use bare `git commit` without the multi-pass methodology.
+The commit safety hook (`block_bare_git_commit.sh`) is a shell script that calls a Python script (`block_bare_git_commit.py`). If the Python script crashes, the hook refuses the command, and without `python3` it refuses any command that mentions a git commit. The guard is off only when the shell script itself can't run, such as when it isn't executable or on Windows without WSL. The agent can then use bare `git commit` without the multi-pass methodology.
 
 **Check it's working:** if you can run `.claude/hooks/do_commit.sh --help` without errors, you're fine. If not, check that the scripts are executable (`chmod +x .claude/hooks/*.sh`).
 

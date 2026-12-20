@@ -52,11 +52,13 @@ inline only after implementation and validation pass.
 
 ### 1. Read the Linear issue
 
+`<issue-id>` is the card you were given or, when none was, the card `start-choice` named.
+
 Fetch the issue and its comments via `linear_cli.py` *(auth per [reference/workflow.md](reference/workflow.md))*:
 
 ```bash
-uv run .claude/tools/linear_cli.py issue get $ARGUMENTS
-uv run .claude/tools/linear_cli.py comment list $ARGUMENTS
+uv run .claude/tools/linear_cli.py issue get <issue-id>
+uv run .claude/tools/linear_cli.py comment list <issue-id>
 ```
 
 Extract from the issue JSON: identifier, title, description, state, labels, `gitBranchName`, assignee, project, project milestone (if any), parent issue.
@@ -143,7 +145,7 @@ If the issue has no "Why this matters" section, decide whether it qualifies for 
 Only update if the current state is Todo, Backlog, or Backburner:
 
 ```bash
-uv run .claude/tools/linear_cli.py issue update $ARGUMENTS --state Doing
+uv run .claude/tools/linear_cli.py issue update <issue-id> --state Doing
 ```
 
 If already Doing, leave unchanged. Never set any other state in this step.
@@ -402,9 +404,9 @@ When asked, launch the working tree following [reference/diffity-review.md](refe
 Run these commands to understand what the PR will contain:
 
 ```bash
-git diff --stat main...HEAD
-git diff --name-only main...HEAD
-git log main..HEAD --oneline
+git diff --stat origin/main...HEAD
+git diff --name-only origin/main...HEAD
+git log origin/main..HEAD --oneline
 ```
 
 Warn if no commits ahead of main (stop — nothing to ship). Warn if changed files look unrelated to the issue.
@@ -413,11 +415,11 @@ Warn if no commits ahead of main (stop — nothing to ship). Warn if changed fil
 
 Iterative refinement during step 8 leaves journey-shaped commits — "first attempt", "wait that broke X", "format pass". Before push, group them by purpose and rewrite the messages to describe **where you ended up**, not how you got there. The agent makes the call automatically — the user gates via terminal review (step 19).
 
-**Fast path.** If `git log main..HEAD --oneline` shows a single commit, skip this step entirely.
+**Fast path.** If `git log origin/main..HEAD --oneline` shows a single commit, skip this step entirely.
 
 **Algorithm.** Otherwise, with the diffs from step 13 in context:
 
-1. **Group by purpose.** Walk `git log main..HEAD --oneline` and decide which commits serve the same purpose. Signals that two commits belong together:
+1. **Group by purpose.** Walk `git log origin/main..HEAD --oneline` and decide which commits serve the same purpose. Signals that two commits belong together:
    - They touch the same file(s) for the same reason (e.g. consecutive edits to one skill prompt while iterating on it)
    - One refines what an earlier commit started (e.g. "first attempt" + "address feedback" + "format pass")
    - One is a fixup — typo, formatting, lint repair — for the change just before it
@@ -430,28 +432,33 @@ Iterative refinement during step 8 leaves journey-shaped commits — "first atte
 
    <mark>**When uncertain, leave them separate.** False positives — collapsing real changes into one commit — are worse than false negatives. Conservative grouping is the safer default.</mark>
 
-2. **For each group of 2+ commits, squash and rewrite.** For a group spanning commits `<oldest>..<newest>`:
+2. **Squash and rewrite each group of 2+ commits.** Note the current commit with `git rev-parse HEAD`, then reset once, to the commit before the oldest one in any group. Every change stays in the files, unstaged:
 
    ```bash
-   git reset --soft <commit-before-oldest>
+   git reset <commit-before-oldest>
+   ```
+
+   Then commit each group, oldest first:
+
+   ```bash
    git add <files-in-this-group>
    .claude/hooks/do_commit.sh -F /tmp/squash-msg-<n>.txt
    ```
 
-   Where `/tmp/squash-msg-<n>.txt` contains a fresh message written from the post-implementation understanding. The message describes **what the work is**, not how it got there.
+   When two groups change the same file, stage only this group's lines. Where `/tmp/squash-msg-<n>.txt` contains a fresh message written from the post-implementation understanding. The message describes **what the work is**, not how it got there.
 
-   - Use a Conventional Commits prefix (`feat:`, `fix:`, `docs:`, `refactor:`, etc.) and a single sentence subject under 50 characters
+   - Use a Conventional Commits prefix (`feat:`, `fix:`, `docs:`, `refactor:`, etc.) and a single sentence subject of 50 characters or fewer
    - The body explains *why* the change exists, in present tense, as if the work was right the first time
    - Drop "first attempt", "addressed feedback", "refactor of X", "WIP" — those describe the journey, not where you ended up
    - If the body needs bullets, list the substantive changes — not the iterations
 
-3. **Single-commit groups stay untouched.** A single commit already earns its place; rewriting it is friction with no gain.
+3. **Single-commit groups keep their message.** A single commit already earns its place; rewriting it is friction with no gain. When the reset undid one, commit its files again in its turn with `.claude/hooks/do_commit.sh -C <its old sha>`.
 
 4. **After processing all groups, verify**:
 
    ```bash
-   git log main..HEAD --oneline
-   git diff main...HEAD --stat
+   git log origin/main..HEAD --oneline
+   git diff origin/main...HEAD --stat
    ```
 
    Confirm the diff stat matches what was there before the squash (file changes preserved) and that the new commit count is ≤ the old count.
@@ -466,7 +473,7 @@ If this is a resume run and the branch was already pushed before the squash, use
 
 ### 16. Check for existing PR
 
-Run `gh pr list --head <branch> url,number`.
+Run `gh pr list --head <branch> --json url,number`.
 
 If a PR already exists, show the URL and skip to step 18.
 
@@ -511,7 +518,7 @@ gh pr create --title "<title>" --body-file <body-file>
 ### 18. Update Linear status → In Review
 
 ```bash
-uv run .claude/tools/linear_cli.py issue update $ARGUMENTS --state "In Review"
+uv run .claude/tools/linear_cli.py issue update <issue-id> --state "In Review"
 ```
 
 Only after the PR is confirmed created or already exists. Skip if the issue is already In Review. Warn (but proceed) if the issue is Done.
@@ -536,7 +543,7 @@ The rest of this step is the interactive path.
 Then show the commit list for the user to review:
 
 ```bash
-git log main..HEAD --oneline
+git log origin/main..HEAD --oneline
 ```
 
 Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).

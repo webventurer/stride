@@ -6,7 +6,7 @@ network access. Live behaviour is exercised by driving a real /linear:*
 cycle, not from here.
 
 Run with:
-    python -m pytest .claude/tools/tests/test_linear_cli.py
+    pnpm test:py
 """
 
 import io
@@ -138,6 +138,15 @@ def test_issues_query_embeds_params_filters_and_node_fields():
     assert query.startswith("query($x: String!)")
     assert "project: { name: { eq: $x } }" in query
     assert "identifier title sortOrder state { name type }" in query
+    for field in (
+        "priority",
+        "completedAt",
+        "assignee { name }",
+        "labels { nodes { name } }",
+        "parent { id identifier }",
+        "projectMilestone { id name }",
+    ):
+        assert field in query
 
 
 def test_raise_for_http_raises_on_4xx_with_body_snippet():
@@ -206,6 +215,32 @@ def test_graphql_sends_query_and_variables_to_linear_endpoint():
     assert kwargs["headers"]["Authorization"] == "lin_test"
 
 
+def test_graphql_reports_a_slow_reply_without_sending_again():
+    with patch(
+        "linear.requests.post", side_effect=linear.requests.ReadTimeout()
+    ) as mock:
+        with pytest.raises(LinearError, match="no reply within 30 seconds"):
+            graphql("lin_test", "mutation { issueCreate { success } }")
+
+    assert mock.call_count == 1
+    assert mock.call_args.kwargs["timeout"] == 30
+
+
+def test_graphql_tries_again_when_the_connection_drops():
+    replies = [
+        linear.requests.ConnectionError(),
+        ok_response({"viewer": {"id": "u1"}}),
+    ]
+    with (
+        patch("linear.requests.post", side_effect=replies) as mock,
+        patch("linear.time.sleep"),
+    ):
+        result = graphql("lin_test", "query { viewer { id } }")
+
+    assert result == {"data": {"viewer": {"id": "u1"}}}
+    assert mock.call_count == 2
+
+
 def test_graphql_data_returns_data_payload_not_full_body():
     with patch.dict("os.environ", {"LINEAR_API_KEY": "lin_test"}, clear=False):
         with patch(
@@ -272,7 +307,7 @@ def test_list_by_project_state_adds_since_filter_when_given():
         list_by_project_state("Stride", "Done", since="-P1W")
 
     assert sent_variables(mock)["since"] == "-P1W"
-    assert "createdAt: { gt: $since }" in sent_query(mock)
+    assert "completedAt: { gt: $since }" in sent_query(mock)
 
 
 def test_list_by_project_state_omits_since_when_absent():
@@ -281,7 +316,7 @@ def test_list_by_project_state_omits_since_when_absent():
         list_by_project_state("Stride", "Done")
 
     assert "since" not in sent_variables(mock)
-    assert "createdAt" not in sent_query(mock)
+    assert "completedAt: {" not in sent_query(mock)
 
 
 def test_list_by_project_state_type_filters_by_type():
@@ -2001,6 +2036,18 @@ def test_start_choice_asks_when_the_branch_card_is_not_in_linear():
     assert json.loads(result.output) == {"action": "ask"}
 
 
+def test_start_choice_reports_linear_out_of_reach():
+    failure = LinearError("connection failed after 3 attempts")
+    with patch("linear_cli.get_issue", side_effect=failure):
+        result = CliRunner().invoke(
+            linear_cli.cli,
+            ["start-choice", "--project", "Stride", "--branch", "me/wb-7-x"],
+        )
+
+    assert result.exit_code == 1
+    assert "connection failed" in result.output
+
+
 def test_start_choice_resumes_the_first_branch_card_linear_knows():
     def issue(_token: str, identifier: str) -> dict:
         if identifier == "UTF-8":
@@ -2337,6 +2384,26 @@ def run_issue_archive(lookup: dict, archive: dict):
             linear_cli.cli, ["issue", "archive", "WB-1"]
         )
     return result, mock
+
+
+def test_milestone_id_for_create_takes_a_uuid():
+    uuid = "12345678-1234-1234-1234-123456789abc"
+
+    assert linear_cli.milestone_id_for_create("key", "project", uuid) == uuid
+
+
+def test_milestone_id_for_create_needs_a_project_for_a_name():
+    with pytest.raises(linear_cli.click.ClickException, match="--project"):
+        linear_cli.milestone_id_for_create("key", None, "Foo")
+
+
+def test_cli_reports_a_linear_failure_in_one_line():
+    failure = LinearError("No Linear credentials")
+    with patch("linear_cli.bearer_token", side_effect=failure):
+        result = CliRunner().invoke(linear_cli.cli, ["whoami"])
+
+    assert result.exit_code == 1
+    assert result.output == "Error: No Linear credentials\n"
 
 
 def test_issue_archive_archives_the_card_by_uuid():

@@ -22,6 +22,7 @@ sys.path.insert(0, str(TOOLS_DIR))
 import fast_tests  # noqa: E402
 
 SAMPLES = TOOLS_DIR.parent.parent / "test" / "fixtures" / "fast-tests"
+SYSTEM_PYTHON = Path("/usr/bin/python3")
 RUNS = 2
 HAS_XDIST = importlib.util.find_spec("xdist") is not None
 
@@ -118,6 +119,16 @@ def test_a_report_it_cannot_read_says_so_and_changes_nothing(capsys):
     assert "is not a report this script reads" in capsys.readouterr().err
 
 
+def test_it_says_so_when_the_command_wrote_no_report(tmp_path, capsys):
+    speed_file = tmp_path / "speed.json"
+    speed_file.write_text("{}")
+
+    status = fast_tests.main(["run", "--speed-file", str(speed_file), "--command", "true"])
+
+    assert status == fast_tests.UNSUPPORTED_STATUS
+    assert "wrote no report" in capsys.readouterr().err
+
+
 def test_the_github_limit_applies_when_ci_is_set_and_the_mac_limit_when_it_is_not():
     assert fast_tests.budget_for(SPEED, {"CI": "true"}) == 60
     assert fast_tests.budget_for(SPEED, {}) == 30
@@ -131,6 +142,32 @@ def test_the_slow_files_are_left_out_of_the_everyday_run_and_back_in_the_full_on
 
     assert everyday == ["edition/test_orders.py"]
     assert full == ["edition/test_orders.py", "edition/test_share_sync.py"]
+
+
+@pytest.mark.skipif(not SYSTEM_PYTHON.exists(), reason="no system Python")
+def test_the_files_command_runs_on_the_system_python(tmp_path):
+    write_tests(tmp_path / "edition", test_orders="")
+    (tmp_path / "speed.json").write_text("{}")
+    script = TOOLS_DIR / "fast_tests.py"
+
+    arguments = ["--speed-file", "speed.json", "edition/test_*.py"]
+    result = subprocess.run(
+        [SYSTEM_PYTHON, script, "files", *arguments],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.stdout.split() == ["edition/test_orders.py"], result.stderr
+
+
+def test_the_files_command_leaves_hidden_folders_alone(tmp_path):
+    write_tests(tmp_path / "edition", test_orders="")
+    write_tests(tmp_path / ".venv" / "foo", test_bar="")
+
+    files = fast_tests.select_files(["**/test_*.py"], SPEED, tmp_path, {})
+
+    assert files == ["edition/test_orders.py"]
 
 
 def test_a_run_past_the_limit_fails_names_the_ten_slowest_and_the_skill(tmp_path, capsys):

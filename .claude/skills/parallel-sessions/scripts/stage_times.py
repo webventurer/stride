@@ -12,6 +12,7 @@ card belong to the stride commands, which a missing log never stops.
 """
 
 # /// script
+# requires-python = ">=3.11"
 # dependencies = ["click", "diskcache"]
 # ///
 

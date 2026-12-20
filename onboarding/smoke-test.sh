@@ -80,7 +80,8 @@ time_onboarding() {
     [[ -f .claude/commands/linear/start.md && -x .claude/hooks/do_commit.sh ]] \
         || { echo "install incomplete: missing skill or hook" >&2; exit 1; }
     uv run --with click --with requests .claude/tools/linear_cli.py whoami \
-        | jq -e '.authenticated == true' >/dev/null
+        | jq -e '.authenticated == true' >/dev/null \
+        || { echo "whoami failed" >&2; exit 1; }
     end=$(date +%s)
     echo "STRIDE_ELAPSED=$((end - start))"
 }

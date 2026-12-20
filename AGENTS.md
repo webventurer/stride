@@ -10,7 +10,7 @@ The Success criteria section names the outcomes the project is committed to — 
 
 ## Critical rules
 
-- **Use `/commit`, never bare `git commit`.** A pre-tool-use hook blocks bare commits. The `/commit` skill runs four atomic-commit passes; bypassing it produces commits that don't earn their place.
+- **Use `/commit`, never bare `git commit`.** A pre-tool-use hook blocks bare commits. The `/commit` skill runs a multi-pass atomic-commit workflow; bypassing it produces commits that don't earn their place.
 - **Atomic commits.** One purpose per commit. If the message needs "and" to join unrelated ideas, split.
-- **Markdown only.** Stride installs as plain markdown into `.Codex/`. The install footprint has no runtime, no build step, no compiled binaries.
+- **Markdown only.** Stride installs as plain markdown into `.claude/`. The install footprint has no runtime, no build step, no compiled binaries.
 - **Don't commit unless asked.** Wait for an explicit `/commit` or commit instruction.

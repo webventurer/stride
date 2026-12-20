@@ -8,7 +8,7 @@ Merge an approved PR, clean up branches, and mark the issue Done.
 
 Accepts a Linear issue ID as argument: `/linear:finish PG-205`
 
-If no argument is given, infer the issue ID from the current branch name (extract the `[A-Z]+-\d+` pattern, e.g. `PG-205`). If neither works, ask the user. The resolved value is `<issue-id>` — every Linear call below uses it, not the raw `$ARGUMENTS` token (which is empty on the no-argument path).
+If no argument is given, infer the issue ID from the current branch name (the card ID in either case, e.g. `pg-205` or `PG-205`). If neither works, ask the user. The resolved value is `<issue-id>` — every Linear call below uses it, not the raw `$ARGUMENTS` token (which is empty on the no-argument path).
 
 Workflow: `/linear:plan-work` → `/linear:start` (includes terminal review) → `/linear:fix` (if GitHub review feedback) → **`/linear:finish`**
 
@@ -47,7 +47,8 @@ Stop if the issue cannot be found.
 **No commits ahead of `main`?** Nothing has been committed yet, so there's nothing a PR could contain:
 
 ```bash
-git log main..<gitBranchName> --oneline
+git fetch origin main
+git log origin/main..<gitBranchName> --oneline
 ```
 
 If empty, stop:
@@ -95,7 +96,7 @@ Before the merge, scan the branch for `fixup!` commits. These are journey-shaped
 Count them:
 
 ```bash
-pending=$(git log main..HEAD --format=%s | grep -c '^fixup!')
+pending=$(git log origin/main..HEAD --format=%s | grep -c '^fixup!')
 ```
 
 If `pending` is zero, skip silently and continue to step 6.
@@ -120,7 +121,7 @@ Autosquash them now before merging? (y / n / abort)
 - **y** → run the autosquash and force-push:
 
   ```bash
-  base=$(git merge-base main HEAD)
+  base=$(git merge-base origin/main HEAD)
   GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$base"
   git push --force-with-lease
   ```
@@ -131,7 +132,7 @@ Autosquash them now before merging? (y / n / abort)
 
 - **abort** → exit cleanly. Tell the user:
 
-  > *"Autosquash the fixups manually (`GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash main && git push --force-with-lease`), then re-run `/linear:finish`."*
+  > *"Autosquash the fixups manually (`GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$(git merge-base origin/main HEAD)" && git push --force-with-lease`), then re-run `/linear:finish`."*
 
   Do not merge.
 
@@ -160,7 +161,7 @@ language](reference/card-language.md).
 Run a **silent trace check** *before* deciding whether to prompt the user. Inputs (already in context from step 1 and the steps above):
 
 - The criterion the issue's *Why this matters* section claims to advance.
-- The branch's commit subjects: `git log main..HEAD --oneline`.
+- The branch's commit subjects: `git log origin/main..HEAD --oneline`.
 - The full `VISION.md` Success criteria list.
 
 Read the commit subjects against the Success criteria and apply the [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) strain test to the issue's stated trace. <mark>**Don't ask the user whether the trace fits — judge it yourself, then decide whether to interrupt.**</mark> Three outcomes follow.
@@ -227,7 +228,7 @@ in interactive and unattended mode alike. It changes `VISION.md` itself and
 needs no sign-off. Post a one-line comment on the issue naming the gap, then
 continue once the trace plainly fits the changed Vision.
 
-#### When in doubt, ask
+#### When in doubt, treat it as no exact fit
 
 If the agent is genuinely uncertain whether any criterion plainly fits, fall
 back to **No exact fit** rather than auto-confirming. <mark>**A false silent
@@ -418,13 +419,10 @@ differing fields, and continue without prompting.
 Then:
 
 1. Read `VISION.md` as the merge left it, not from the main checkout, whose copy is older when step 10a left it alone: `mkdir -p /tmp/<identifier> && git -C <main-repo-path> show <merge_commit>:VISION.md > /tmp/<identifier>/VISION.md`.
-2. Resolve the Linear project from `.stride.json`. Get its id, URL, and current subtitle (`description`) from the project list by name — `uv run .claude/tools/linear_cli.py project get` takes an ID, not a name: `uv run .claude/tools/linear_cli.py project list | jq -r --arg name "<project-name>" '.[] | select(.name == $name) | {id, url, description}'`.
-3. Fetch the current project `content` via `linear_cli.py` (the Vision lives in `content`, not the length-limited `description`). The subtitle is VISION.md's opening blockquote — the `>` line under the H1 (read it from the file saved in sub-step 1):
-   ```bash
-   uv run .claude/tools/linear_cli.py get-project-content <project-id>
-   ```
+2. Read the project's name from `.stride.json` and fetch it: `uv run .claude/tools/linear_cli.py project get "<project-name>"`. It returns the project's `id`, `url`, `description` (the current subtitle) and `content` (the Vision, which is too long for `description`).
+3. Read the subtitle to compare: VISION.md's opening blockquote, the `>` line under the H1, from the file saved in sub-step 1.
 4. Compare both fields against `VISION.md` (after trimming surrounding whitespace). Linear normalises markdown on save (e.g. `-` list markers become `*`), so treat normalisation-only differences as in sync. The subtitle is the tagline vs the current `description`; skip the subtitle if VISION.md has no opening blockquote (never blank an existing one).
-   - **Both match**: report *"Linear already matches VISION.md (content + subtitle) — no update needed"* and continue to step 17.
+   - **Both match**: report *"Linear already matches VISION.md (content + subtitle) — no update needed"* and continue to step 16.
    - **Either differs**: show what will change (content diff and/or old→new subtitle). In unattended mode continue to the writes; in interactive mode ask:
 
      ```
@@ -436,9 +434,9 @@ Then:
    uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @/tmp/<identifier>/VISION.md
    uv run .claude/tools/linear_cli.py project update <project-id> --description "<tagline-from-step-3>"
    ```
-   On `n`: skip the writes and continue to step 17.
+   On `n`: skip the writes and continue to step 16.
 
-If any step in the sync flow fails (`.stride.json` missing, project not found, `update-project-content` / `project update` errors), surface the failure clearly and continue to step 17. The issue is already Done from step 11 — sync failure is non-fatal and recoverable via the standalone `/linear:update-vision` command later.
+If any step in the sync flow fails (`.stride.json` missing, project not found, `update-project-content` / `project update` errors), surface the failure clearly and continue to step 16. The issue is already Done from step 11 — sync failure is non-fatal and recoverable via the standalone `/linear:update-vision` command later.
 
 Track the outcome for the summary in step 17:
 
@@ -482,6 +480,6 @@ Read the output focus and apply this command's format from [reference/output-foc
 - Fixup rebase conflicts → abort rebase, surface conflict, do not merge
 - Vision has no exact fit → tend the Vision with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md), re-check, then continue
 - A lesson would change the purpose of a card still to come → post the question on that card; interactive mode asks the user there and then, unattended mode finishes the remaining steps and reports the question; a card started by name stops there before the next card starts, and a run through Todo leaves only that card out of its later batches
-- Branch not fully merged → stop, warn (never force-delete)
+- Branch not fully merged → keep it, say so in the summary and carry on (never force-delete)
 - Local branch already deleted → skip silently
 - Remote branch already deleted → skip silently

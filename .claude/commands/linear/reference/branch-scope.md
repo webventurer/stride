@@ -8,7 +8,7 @@
 
 | Command | The branch's purpose comes from |
 |:--|:--|
-| `/linear:finish` | The card's title and its *What we'll do* section |
+| `/linear:finish` | The card's title and its *What we'll do* section, or for a bug its *Symptoms* and *Acceptance* sections |
 | `/linear:quick` | The change description and the PR's summary |
 
 ## Judge each commit
@@ -34,15 +34,25 @@ When every commit belongs, report nothing and continue.
 
 The destination follows [PR vs direct commit](pr-vs-direct-commit.md): documentation or configuration whose intent is obvious from the diff goes straight to `main`; anything else gets its own branch and PR.
 
-1. Copy it to its destination:
+1. Copy it to its destination, without checking out `main`, which a worktree can't do while the main checkout has it. Straight to `main`:
 
    ```bash
-   git switch main && git pull --ff-only
-   git cherry-pick <sha> && git push              # straight to main
-   # already on local main but unpushed: skip the cherry-pick, just git push
-   # or: git switch -c <type>/<slug> && git cherry-pick <sha> && git push -u origin <type>/<slug>
+   git switch --detach origin/main
+   git cherry-pick <sha>
+   git push origin HEAD:main
    git switch <branch>
    ```
+
+   To its own branch and PR:
+
+   ```bash
+   git switch -c <type>/<slug> origin/main
+   git cherry-pick <sha>
+   git push -u origin <type>/<slug>
+   git switch <branch>
+   ```
+
+   A commit that is already on local `main` but unpushed needs no copy: run `git push origin main`.
 
 2. Drop it from the branch, without an editor:
 

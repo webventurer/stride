@@ -28,6 +28,8 @@ Standard locations for project documentation in consuming repos. Check for these
 
 ## May also be available
 
+| Document | File |
+|:---------|:-----|
 | Roadmap | `roadmap.md` |
 | Principles | `principles.md` |
 

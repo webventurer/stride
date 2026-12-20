@@ -1,6 +1,11 @@
-import { existsSync, lstatSync, rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { contentsMatch, copyFile, walkFiles } from "../../files.mjs";
+import {
+  contentsMatch,
+  copyFile,
+  isDanglingSymlink,
+  walkFiles,
+} from "../../files.mjs";
 import { HOOKS_FILE, writeCodexHooks } from "./hooks.mjs";
 import { COMMANDS_ROOT, renderCodexSkills, SKILLS_ROOT } from "./skills.mjs";
 
@@ -38,17 +43,6 @@ function copySkill(srcRoot, destRoot, name) {
     const destFile = join(destRoot, SKILLS_ROOT, name, rel);
     if (existsSync(destFile) && contentsMatch(srcFile, destFile)) continue;
     copyFile(srcFile, destFile);
-  }
-}
-
-// A skill path left as a symlink to a directory that has since moved would
-// make mkdir throw ENOENT part-way through the install. Stride owns these
-// names, so a dead link is replaced with the real files.
-function isDanglingSymlink(path) {
-  try {
-    return lstatSync(path).isSymbolicLink() && !existsSync(path);
-  } catch {
-    return false;
   }
 }
 

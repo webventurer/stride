@@ -67,9 +67,9 @@ Some promises can't be proved by reading the diff, such as "the syntax tree of e
 
 A check is read-only when it only reads: the branch's files, `git show`, `git diff`, `git log`, or a short command that parses or compares what they print. Don't run a check that writes or changes files, installs packages, or reaches the network. That includes the project's build and tests, and anything run through `uv run --with`, `npx` or a package install. Judge such a promise like any other without proof: `kept-unproven` when you can name the failure that would go unseen, with the check as what is missing, and `kept` when you can't.
 
-Never change the branch to run a check: no `git checkout`, `git switch`, `git stash` or `git reset`. Read the base version of a file with `git show $(git merge-base main HEAD):<file>` instead.
+Never change the branch to run a check: no `git checkout`, `git switch`, `git stash` or `git reset`. Read the base version of a file with `git show $(git merge-base origin/main HEAD):<file>` instead.
 
-Example: the card promises "the syntax tree of every changed file is the same before and after" for a pure rename. For each changed file, compare `ast.dump` of `git show $(git merge-base main HEAD):<file>` with `ast.dump` of the branch's file. When the comparison prints `same` for every file, the verdict is `kept`, with evidence "compared `ast.dump` of each changed file from `git show <base>:<file>` with the branch's file; the comparison printed `same` for every file".
+Example: the card promises "the syntax tree of every changed file is the same before and after" for a pure rename. For each changed file, compare `ast.dump` of `git show $(git merge-base origin/main HEAD):<file>` with `ast.dump` of the branch's file. When the comparison prints `same` for every file, the verdict is `kept`, with evidence "compared `ast.dump` of each changed file from `git show <base>:<file>` with the branch's file; the comparison printed `same` for every file".
 
 ---
 
@@ -100,7 +100,7 @@ Example: given a card promising "a failing test anywhere fails `make test`", Try
 1. **Read the change.**
 
    ```bash
-   git diff $(git merge-base main HEAD)
+   git diff $(git merge-base origin/main HEAD)
    git status --porcelain
    ```
 

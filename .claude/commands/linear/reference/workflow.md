@@ -8,7 +8,7 @@
 
 ```
 /linear:check               → verify Linear auth + board matches statuses JSON
-/linear:setup               → provision workflow states (non-destructive)
+/linear:setup               → set up an empty team's columns
 /linear:list-projects       → list all projects across workspaces
 /linear:next-steps          → see what needs doing
 ```
@@ -21,7 +21,7 @@
   ... you review the diff in the terminal ...
   ... someone reviews on GitHub ...
 /linear:fix PG-X            → address GitHub review feedback (if any)
-/linear:finish PG-X         → squash merge, clean up, Done
+/linear:finish PG-X         → merge, clean up, Done
 ```
 
 For a change too small to plan up front, skip the card-first cycle:
@@ -81,7 +81,7 @@ stride sequences your work by setting each issue's position on the board — `/l
 
 If the view is sorted by **Priority**, **Created**, or **Updated** instead, Linear ignores the manual positions entirely, and stride's execution order looks scrambled — cards group by priority or date rather than the sequence you set. The fix is one setting: open the view's sort menu and choose **Manual**.
 
-Board sort is a per-view setting in Linear's UI, so stride can't set it for you — hence this note rather than an automated step.
+Stride sets a project's board to Manual itself. A team's board view has to be set by hand, because Linear's API can't set it.
 
 ## Commands
 
@@ -101,7 +101,7 @@ For each open PR, checks GitHub for `CHANGES_REQUESTED` reviews and unresolved c
 
 In `--research` mode, also explores Linear and the project's documents, then adds code examples (showing how similar patterns are already implemented) and acceptance criteria (observable outcomes, not implementation steps).
 
-Also assesses whether tests make sense for the change. If they do, the issue notes that tests should be written first — not strict TDD, but having them in place catches regressions later.
+Also assesses whether tests make sense for the change. If they do, the issue says what to test, and `/linear:start` writes the failing tests before the code.
 
 **Usage**:
 
@@ -140,9 +140,9 @@ Reviewer feedback takes priority over the original issue — plans evolve throug
 
 ### `/linear:finish`
 
-**Finish the issue.** Runs build + tests (stops if they fail), squash merges the PR with a clean commit message, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
+**Finish the issue.** Runs build + tests (stops if they fail), merges the PR with `--merge` so its commits are kept, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
 
-The squash commit message reads as if the work was done right the first time — no mention of rejections, fix cycles, or iterations.
+The merge commit message reads as if the work was done right the first time — no mention of rejections, fix cycles, or iterations.
 
 **Usage**:
 

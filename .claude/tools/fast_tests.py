@@ -46,6 +46,11 @@ class UnsupportedReport(Exception):
 
 
 def parse_report(path):
+    if not Path(path).exists():
+        raise UnsupportedReport(
+            "The test command wrote no report. "
+            "Check that it ran and that it contains {report}."
+        )
     text = Path(path).read_text()
     start = text.lstrip()[:1]
     try:
@@ -128,7 +133,12 @@ def slow_paths(speed, root):
 
 
 def select_files(patterns, speed, root, env=os.environ):
-    files = {name for pattern in patterns for name in glob.glob(pattern, root_dir=root, recursive=True)}
+    inside_root = os.path.join(glob.escape(str(root)), "")
+    files = {
+        os.path.relpath(path, root)
+        for pattern in patterns
+        for path in glob.glob(inside_root + pattern, recursive=True)
+    }
     if not env.get(ALL_ENV):
         slow = slow_paths(speed, root)
         files = {name for name in files if (Path(root) / name).resolve() not in slow}

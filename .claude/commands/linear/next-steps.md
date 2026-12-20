@@ -29,7 +29,7 @@ nothing else.
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it (`project` field in JSON)
-- If **not found**: list available projects (`uv run .claude/tools/linear_cli.py project list` — auth per [reference/workflow.md](reference/workflow.md)), ask the user to choose, then ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates that workspace. Save all five fields as `.stride.json`:
+- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, list its projects (`LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list` — auth per [reference/workflow.md](reference/workflow.md)) and ask the user to choose. Save all five fields as `.stride.json`:
 
   ```json
   {
@@ -72,7 +72,7 @@ Read `VISION.md` from the repo root.
 
   Do not rank candidates against a project with no anchor.
 
-- **If present**: read the full file and load its Success criteria as context for step 6 (Recommend next actions).
+- **If present**: read the full file and load its Success criteria as context for step 7 (Recommend next actions).
 
 ### 2. Fetch data (all calls in parallel)
 
@@ -87,7 +87,7 @@ All `linear_cli.py` calls below read the bearer token from `.stride.json`'s `api
 | `uv run .claude/tools/linear_cli.py list-by-project-state --project "<project>" --state Done --since -P1W` | Recently completed |
 | `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` | Milestones |
 | `uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "` | Parent-issue epics (matched by title prefix) |
-| `gh pr list --state open number,title,headRefName,author,reviewDecision,reviews,url` | Open PRs |
+| `gh pr list --state open --json number,title,headRefName,author,reviewDecision,reviews,url` | Open PRs |
 
 ### 3. Show current work
 
@@ -105,16 +105,17 @@ If there are open PRs, show them:
 | PR | Title | Branch | Review | Action |
 |:---|:------|:-------|:-------|:-------|
 
-For each PR, check for unaddressed review feedback:
+For each PR, count the review threads nobody has resolved:
 
 ```bash
-gh api repos/{owner}/{repo}/pulls/<number>/reviews --jq '[.[] | select(.state == "CHANGES_REQUESTED")] | length'
-gh api repos/{owner}/{repo}/pulls/<number>/comments --jq 'length'
+gh api graphql -F owner='{owner}' -F repo='{repo}' -F number=<number> \
+  -f query='query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) { reviewThreads(first: 100) { nodes { isResolved } } } } }' \
+  --jq '[.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)] | length'
 ```
 
 Classify each PR:
 
-- **Needs fix** — has `CHANGES_REQUESTED` or unresolved review comments → recommend `/fix <issue-id>`
+- **Needs fix** — `reviewDecision` is `CHANGES_REQUESTED`, or a review thread is unresolved → recommend `/fix <issue-id>`
 - **Needs review** — `reviewDecision` is not `APPROVED` and no feedback yet → waiting on reviewers
 - **Approved** — ready to merge → recommend `/finish <issue-id>`
 

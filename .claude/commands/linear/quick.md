@@ -59,7 +59,7 @@ Read `VISION.md` from the repo root. If missing, stop and suggest `/vision` (sam
 
 ### 2. Find the change
 
-Run `git status -sb` and `git log main..HEAD --oneline`. On `main`, first run the [clean start](reference/clean-start.md) check: uncommitted changes or unpushed commits that aren't the change you were asked to ship settle on `main` before the branch exists. Then two paths:
+Run `git fetch origin main`, `git status -sb` and `git log origin/main..HEAD --oneline`. On `main`, first run the [clean start](reference/clean-start.md) check: uncommitted changes or unpushed commits that aren't the change you were asked to ship settle on `main` before the branch exists. Then two paths:
 
 - **Retrospective** (you made the change first): the working tree has uncommitted changes, or the current branch already has commits ahead of `main`. Use them. If the changes are uncommitted **on `main`**, create `quick/<slug>` and commit them with `/commit` first (never ship from `main`). If they're already on a feature branch, stay on it.
 - **Describe-then-build** (clean tree, description given): create the branch and implement in step 3.
@@ -84,13 +84,15 @@ If the change starts crossing files non-trivially or the diff outgrows one termi
 
 Run the project's required checks, build and tests locally. Fix failures and re-run until clean. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
 
+Then commit anything uncommitted with `/commit`.
+
 ### 5. Review — open the PR, then gate
 
 Show the full diff and the commit log in the terminal:
 
 ```bash
-git diff main...HEAD
-git log main..HEAD --oneline
+git diff origin/main...HEAD
+git log origin/main..HEAD --oneline
 ```
 
 Then push the branch and open the PR **without merging**, so the change is reviewable on GitHub or pulled into an editor — not terminal-only *(auth per [reference/workflow.md](reference/workflow.md))*:
@@ -120,7 +122,7 @@ surface. Follow the launch procedure in
 
 Interactive mode then surfaces the URL with the gate prompt: **"PR: \<url\> — ship it? (say `ship` / `ship it` / `quick` / `jfdi` / `go`, or tell me what to change.)"**
 
-If the user requests changes, make them, re-validate (step 4), push to the same PR (`git push`, or `--force-with-lease` after a squash), and show the updated diff. Repeat until they say a ship phrase. <mark>**Opening the PR is reversible; the merge is not. Until a ship phrase, do nothing irreversible — above all, no merge.**</mark>
+If the user requests changes, make them, re-validate and commit (step 4), push to the same PR (`git push`, or `--force-with-lease` after a squash), and show the updated diff. Repeat until they say a ship phrase. <mark>**Opening the PR is reversible; the merge is not. Until a ship phrase, do nothing irreversible — above all, no merge.**</mark>
 
 ### 6. Check scope, trace Vision, then merge
 
@@ -148,15 +150,10 @@ gh pr merge <number> --merge --subject "Merge branch 'quick/<slug>'" --body ""
 
 ### 7. File the card now, or hold it to bundle
 
-In unattended mode, file the card immediately and clear any pending bundle.
-Do not ask whether to delay.
-
 Before drafting the card title or description in this step, read [Linear card
 language](reference/card-language.md).
 
-The rest of this step is the interactive path.
-
-Ask:
+Unattended mode takes **file** below without asking. Interactive mode asks:
 
 ```
 File the card now, or delay to bundle with more changes? (file / delay)

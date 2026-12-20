@@ -37,7 +37,7 @@ your-project/
     │       ├── plan-work.md # Create + refine issues
     │       ├── next-steps.md# Show priorities
     │       └── ...          # Five more, plus reference docs
-    ├── docs/                # Foundational knowledge
+    ├── stride/docs/         # Foundational knowledge
     │   ├── concepts/        # Core ideas (atomicity, SRP)
     │   ├── patterns/        # Reusable approaches (git patterns)
     │   └── principles/      # Guiding rules
@@ -49,18 +49,15 @@ your-project/
 
 ## The three layers
 
-### 1. Knowledge (`.claude/docs/`)
+### 1. Knowledge (`.claude/stride/docs/`)
 
 Foundational concepts the agent needs to understand *why* things work a certain way. The commit skill references `atomic-git-commits.md` as required reading — without it, the agent would follow rules without understanding the reasoning behind them.
 
 ### 2. Skills and commands (`.claude/skills/`, `.claude/commands/`)
 
-Executable instructions the agent follows step by step. Each skill has:
+Executable instructions the agent follows step by step. Every skill has a `SKILL.md` with its principles, decision rules and reference material. `/commit` and `/clear-speak` also have a `WORKFLOW.md` with the exact execution sequence.
 
-- **SKILL.md** — the principles, decision rules, and reference material
-- **WORKFLOW.md** — the exact execution sequence
-
-**Skills** live in `.claude/skills/` and are invoked directly (`/commit`, `/craft`, `/clear-speak`). A skill has its own `SKILL.md` (principles and rules) and `WORKFLOW.md` (execution steps) — it's a self-contained methodology the agent internalises.
+**Skills** live in `.claude/skills/` and are invoked directly (`/commit`, `/craft`, `/clear-speak`). A skill is a self-contained methodology the agent internalises.
 
 **Commands** live in `.claude/commands/` and are namespaced (`/linear:start`, `/linear:finish`). Each command is a single markdown file describing one discrete action. Commands are grouped by integration — all ten Linear commands share context but execute independently.
 
@@ -71,8 +68,8 @@ The distinction: a skill teaches the agent *how to think* about a problem (atomi
 Hooks that enforce discipline at the tool level:
 
 - Block bare `git commit` into your project or its worktrees — forces use of the `/commit` skill. A commit in a repository outside the project, such as a scratch repository a test builds, passes, and so does a command that only mentions the words, such as a search
-- Run security checks on file edits
-- Validate formatting standards
+- Reject a commit message whose subject runs past 50 characters or whose body lines run past 72
+- Send the design principles to the agent with every prompt
 
 **Important:** the hooks are shell scripts. If they fail silently (permissions, wrong shell, Windows without WSL), the safety net disappears — the agent will use bare `git commit` without the multi-pass methodology. See the [install guide's known limitations](/install#hook-scripts-require-bash) for how to verify they're working.
 
@@ -82,10 +79,12 @@ When you run `/commit`, the agent doesn't just stage and commit. It runs a serie
 
 | Pass | Focus | What it catches |
 |:-----|:------|:----------------|
-| **Pre-flight** | Formatting, change inventory | Files grouped by session instead of by purpose |
+| **Pre-flight** | Change inventory, tests | Files grouped by session instead of by purpose |
 | **Content** | Selective staging, coherence | Hitchhiker files that don't belong to this change |
 | **Standards** | Message format, checklists | Missing prefix, "and" in the subject, wrong mood |
-| **Review** | Sanity check, verification | Last chance to catch anything before it lands |
+| **Final review** | Sanity check | Last chance to catch anything before it lands |
+| **Post-commit** | The commit as it landed | Files that serve a different purpose from the message |
+| **Independent review** | A fresh reviewer who never saw the grouping | A second purpose the author talked themselves past |
 
 The separation matters because of **content focus blindness** — both people and AI consistently miss formatting standards while focused on content logic. Dedicated passes prevent this.
 
@@ -160,14 +159,14 @@ This requires an OpenRouter API key. See the [install guide](/install) for setup
 
 When you run `npx github:webventurer/stride`, the script (`bin/install.mjs`) does four things:
 
-1. **Copies files** into your project's `.claude/` directory — skills, commands, hooks, tools, and supporting docs. Never writes outside `.claude/`
-2. **Sets permissions** — makes hook scripts (`do_commit.sh`, `block_bare_git_commit.sh`, `block_bare_git_commit.py`) executable
-3. **Merges settings** — if you already have a `.claude/settings.json`, it asks before merging. If you say no, nothing is touched. If you don't have one, it creates a minimal config with the commit hook wired up
+1. **Copies files** into your project's `.claude/` directory — skills, commands, hooks, tools, and supporting docs. It also adds a stride section to your `.gitignore`, and with `--agent codex` it generates `.codex/`
+2. **Sets permissions** — makes the hook scripts executable
+3. **Merges settings** — if you already have a `.claude/settings.local.json`, it asks before merging. If you say no, the file is not touched. If you don't have one, it creates one that blocks bare `git commit`, sends the design principles with every prompt and denies the Linear MCP tools
 4. **Prints a summary** — shows what was installed and which commands are available
 
 The merge is additive — it adds stride's hooks alongside your existing config using a deep merge with deduplication. It never removes or overwrites your existing settings.
 
-**If something goes wrong:** the script only writes under `.claude/`. Run `stride-uninstall` or delete the installed subdirs to remove everything. There are no global side effects.
+**If something goes wrong:** the script only writes inside your project. Run `stride-uninstall` or delete the installed subdirs to remove everything. There are no global side effects.
 
 ## Customising
 
@@ -178,9 +177,9 @@ The "no lock-in" promise means you can change anything. Here's what's safe to ed
 | Commit prefixes | Yes | Edit `.claude/skills/commit/SKILL.md` — change the prefix table |
 | Commit message rules | Yes | Edit `SKILL.md` and `WORKFLOW.md` — your rules, your standards |
 | Linear command behaviour | Yes | Edit files in `.claude/commands/linear/` — each command is a standalone markdown file |
-| Hook scripts | Yes | Edit or remove scripts in `.claude/hooks/` — update `settings.json` to match |
-| Foundational docs | Yes | Edit `.claude/docs/` — these shape the agent's understanding |
-| Settings deny list | Yes | Add your own deny rules to `.claude/settings.json` |
+| Hook scripts | Yes | Edit or remove scripts in `.claude/hooks/` — update `.claude/settings.local.json` to match |
+| Foundational docs | Yes | Edit `.claude/stride/docs/` — these shape the agent's understanding |
+| Settings deny list | Yes | Add your own deny rules to `.claude/settings.local.json` |
 | Adding new skills | Yes | Create a new directory under `.claude/skills/` with a `SKILL.md` — Claude Code auto-discovers it |
 
 **Pulling upstream updates:** there's no automatic upgrade path. If you want to pick up changes from stride, re-run the install script — it will overwrite files but won't remove your additions. For heavy customisation, fork the repo and maintain your own version.

@@ -13,15 +13,15 @@ Stride's Linear client is split across two files:
 
 ### Requirements
 
-- **Python 3.10+**, **`click`**, **`requests`**, **`python-dotenv`** — auto-installed by `uv run` via the PEP 723 header; no `pip install`.
+- **Python 3.11+**, **`click`**, **`requests`**, **`python-dotenv`** — auto-installed by `uv run` via the PEP 723 header; no `pip install`.
 - **`LINEAR_API_KEY`** in the environment, or `api_key_env` named in `.stride.json`. `linear.py` loads `~/.env` on import, so a key kept there is found without exporting it first; anything already set in the environment wins over the file.
 
 ### What `linear.py` provides
 
-**Issue queries** (return a list of node dicts: `identifier`, `title`, `state`):
+**Issue queries** (return a list of node dicts, holding the fields in `NODE_FIELDS`):
 
 - `search_by_project(project, text)` — text search within a project.
-- `list_by_project_state(project, state, since=None)` — issues in a project in one state; `since` is an ISO8601 duration/datetime (e.g. `-P1W`) filtering on `createdAt`.
+- `list_by_project_state(project, state, since=None)` — issues in a project in one state; `since` is an ISO8601 duration/datetime (e.g. `-P1W`) filtering on `completedAt`, so it only finds finished cards.
 - `list_by_parent(parent_id)` — sub-issues of a parent (`parent_id` is the parent UUID).
 
 **Milestones**:
@@ -107,7 +107,7 @@ All tests are pure-function or `requests.post`-mocked — they run
 without network access:
 
 ```bash
-python -m pytest .claude/tools/tests/test_linear.py
+pnpm test:py
 ```
 
 ## `openrouter_cli.py`

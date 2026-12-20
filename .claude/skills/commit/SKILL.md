@@ -7,14 +7,14 @@ description: Create atomic git commits using a multi-pass methodology — conten
 
 > Create atomic git commits using a multi-pass methodology that separates content decisions from formatting standards.
 
-> 🚨 **Read this first — mandatory.** Before any `git add` or `.claude/hooks/do_commit.sh` in every commit run, including a second or third run in the same session, your **first action must be to Read [WORKFLOW.md](WORKFLOW.md) and [REVIEW.md](REVIEW.md) in full**. <mark>This SKILL.md is injected into context automatically; WORKFLOW.md is not. Having this file in front of you is **not** a substitute for opening the workflow, and neither is having read it earlier in the session — the five passes live there, and running them from memory is exactly how steps drop out while everything still *looks* fine.</mark> Do not stage or commit until you have.
+> 🚨 **Read this first — mandatory.** Before any `git add` or `.claude/hooks/do_commit.sh` in every commit run, including a second or third run in the same session, your **first action must be to Read [WORKFLOW.md](WORKFLOW.md) and [REVIEW.md](REVIEW.md) in full**. <mark>This SKILL.md is injected into context automatically; WORKFLOW.md is not. Having this file in front of you is **not** a substitute for opening the workflow, and neither is having read it earlier in the session — the passes live there, and running them from memory is exactly how steps drop out while everything still *looks* fine.</mark> Do not stage or commit until you have.
 
 ## Skill documents
 
 | File | Purpose |
 |:-----|:--------|
 | [SKILL.md](SKILL.md) | Overview, commit format reference, atomicity rules |
-| [WORKFLOW.md](WORKFLOW.md) | Five-pass execution sequence |
+| [WORKFLOW.md](WORKFLOW.md) | Multi-pass execution sequence |
 | [REVIEW.md](REVIEW.md) | The independent reviewer's brief — over-split, under-split, and misfiled rubric, run by a fresh sub-agent in every Pass 5 |
 | [references/chris-beams-commit-style.md](references/chris-beams-commit-style.md) | The 7 rules our format is built on |
 
@@ -231,7 +231,7 @@ Both people and AI consistently miss formatting standards while focused on conte
 - Capitalize first word after colon ("Add" not "add")
 - Imperative mood ("Add" not "Added")
 - No period at end
-- Under 50 characters total
+- 50 characters or fewer in total
 
 ### Body rules
 

@@ -17,7 +17,7 @@ Everything installs as plain text into your `.claude/` directory — markdown sk
 **`/linear`** — Commands covering the full development cycle. Plan work, create issues, implement on a branch, handle PR feedback, merge and close — all driven from Claude Code, all synced with [Linear](https://linear.app). Issues flow through your board automatically as you work.
 
 ![Kanban board](docs/public/kanban-board.svg)
-*Issues flow from Backlog through In Progress to Done — driven entirely by `/linear` commands.*
+*Issues flow from Backlog through Doing to Done — driven entirely by `/linear` commands.*
 
 **`/commit`** — Multi-pass atomic commits, called by `/linear` at every commit point. The agent stages selectively, checks coherence, verifies formatting, and writes commit messages that explain *why*, not just what. Every commit is one complete logical change, independently revertible.
 

@@ -8,7 +8,7 @@ Address reviewer feedback on an open PR, validate, and push.
 
 Accepts a Linear issue ID as argument: `/fix PG-205`
 
-If no argument is given, infer the issue ID from the current branch name (extract the `[A-Z]+-\d+` pattern, e.g. `PG-205`). If neither works, ask the user.
+If no argument is given, infer the issue ID from the current branch name (the card ID in either case, e.g. `pg-205` or `PG-205`). If neither works, ask the user. The resolved value is `<issue-id>` in every call below, not the raw `$ARGUMENTS`, which is empty when no argument was given.
 
 Workflow: `/plan-work` → `/start` (includes terminal review) → **`/fix`** (if GitHub review feedback) → `/finish`
 
@@ -33,8 +33,8 @@ no routine approval gate, so both modes follow the same feedback flow.
 Fetch the issue via `linear_cli.py` *(auth per [reference/workflow.md](reference/workflow.md))*:
 
 ```bash
-uv run .claude/tools/linear_cli.py issue get $ARGUMENTS
-uv run .claude/tools/linear_cli.py comment list $ARGUMENTS
+uv run .claude/tools/linear_cli.py issue get <issue-id>
+uv run .claude/tools/linear_cli.py comment list <issue-id>
 ```
 
 Extract from the issue JSON: identifier, title, `gitBranchName`.
@@ -80,7 +80,7 @@ without a named outcome.
 
 ### 3. Find the PR
 
-Run `gh pr list --head <gitBranchName> number,url,title`.
+Run `gh pr list --head <gitBranchName> --json number,url,title`.
 
 If no PR exists, stop — suggest `/start` first.
 
@@ -89,7 +89,7 @@ If no PR exists, stop — suggest `/start` first.
 Fetch the PR reviews and comments:
 
 ```bash
-gh pr view <number> reviews,comments
+gh pr view <number> --json reviews,comments
 gh api repos/{owner}/{repo}/pulls/<number>/comments
 ```
 
@@ -149,9 +149,9 @@ If the project has tests, run them too. Fix any failures.
 
 Re-validate after fixes until the build passes cleanly.
 
-### 9. Push
+### 9. Commit, then push
 
-Run `git push`.
+Commit the changes with `/commit`, then run `git push`.
 
 ### 10. Comment on PR
 

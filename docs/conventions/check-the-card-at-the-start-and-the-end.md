@@ -53,8 +53,10 @@ The tempting repair is the dangerous one. When code and card disagree, rewriting
 | **Uncheckable** | A promise has no observable result — "works well", "is robust" | Always |
 | **Contradictory** | Two promises cannot both hold, or the current code already makes one impossible | Always |
 | **Missing** | The current code plainly has an edge case on the card's path that the card does not mention | How the edge case is handled decides whether a stated promise is kept |
-| **Stale** | A promise or its Vision trace no longer fits, given what a sibling card shipped | A promise no longer fits. A Vision trace alone is a note, because `/linear:finish` checks the trace again |
+| **Stale** | A promise or its Vision trace no longer fits what has changed since the card was written: a finished sibling card, a commit on `main` or a comment | A promise no longer fits. A Vision trace alone is a note, because `/linear:finish` checks the trace again |
 | **Mechanism** | A promise is met by making an edit, whether or not the result it serves holds — "move the retry logic into its own file" | The edit is the card's only statement of that result. A card created before 6 October 2026, when card language began asking for behaviour, gets a note |
+| **Done** | Everything the card promises already holds on `main` | Always. When all three reviewers agree, the card is cancelled |
+| **Long** | The description runs past its template's length | Never |
 
 Each finding is a **stop** or a **note**. A stop is a promise the builder would have to guess at, or that the end check couldn't judge; anything else is a note. The check is the agent reviewing its own card, so the agent fixes what it finds and carries on.
 
@@ -84,7 +86,7 @@ The check runs once. The author checks each finding against the branch and fixes
 ### Never quietly rewrite the card
 
 - The agent never edits a card to make a verdict go away. At the start, before any code exists, it rewords weak promises in the open, recorded in a comment on the card; a reworded promise then cannot hide a broken one, because nothing has been built against it yet
-- When the card looks wrong at the end, the run stops and asks the user in a few plain lines: the problem, the rules that matter, one quoted fix and a yes or no question. The user decides whether to fix the code or change the card, in interactive and unattended mode alike
+- When the card looks wrong at the end, the run stops and asks the user in four labelled parts: Context, The gap, The question and My answer. The user decides whether to fix the code or change the card, in interactive and unattended mode alike
 - Two kinds of change go ahead without stopping, with a comment on the card. Tidied wording describes what `main` already does before this card and drops nothing the card asks for. A settled edge case keeps the intent of a decision the user has already made, and the run also lists it in its final report
 - A changed card gets a comment on the card saying what changed, why, and either that the user said yes, that it only tidies the wording, or which of the user's decisions it settles an edge case of. The check then runs again against the new wording, as a [late round](#late-rounds)
 

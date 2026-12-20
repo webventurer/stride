@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # /// script
+# requires-python = ">=3.11"
 # dependencies = ["click"]
 # ///
 """Print the next free TCP port from a base — or launch a dev server on one.

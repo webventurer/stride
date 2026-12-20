@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
+  existsSync,
   lstatSync,
   mkdirSync,
   readdirSync,
@@ -26,6 +27,17 @@ export function walkFiles(root, base = root) {
 export function copyFile(srcFile, destFile) {
   mkdirSync(dirname(destFile), { recursive: true });
   copyFileSync(srcFile, destFile);
+}
+
+// A skill path left as a symlink to a directory that has since moved would
+// make mkdir throw ENOENT part-way through the install. Stride owns these
+// names, so a dead link is replaced with the real files.
+export function isDanglingSymlink(path) {
+  try {
+    return lstatSync(path).isSymbolicLink() && !existsSync(path);
+  } catch {
+    return false;
+  }
 }
 
 export function contentsMatch(srcFile, destFile) {

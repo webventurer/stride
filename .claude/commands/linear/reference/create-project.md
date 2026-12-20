@@ -2,13 +2,13 @@
 
 > **What this is**: the shared flow for creating a new Linear project and pinning the repo to it. Linked from [`/linear:setup`](../setup.md) (when a fresh repo has no `.stride.json`) and [`/linear:update-vision`](../update-vision.md) (when the repo isn't pinned yet). Keeping it in one place means both commands reference the same procedure instead of one reaching into the other.
 
-When creating a new Linear project for a repo:
+When creating a new Linear project for a repo, first settle which `LINEAR_*_API_KEY` variable in `~/.env` authenticates the workspace. `.stride.json` names it only from step 5 on, so steps 2 to 4 pass it themselves.
 
 1. Ask for the project name (default: the repo directory name).
 2. Resolve the Linear team:
 
    ```bash
-   uv run .claude/tools/linear_cli.py team list
+   LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py team list
    ```
 
    - One team → use its `key` (e.g. `WB`).
@@ -17,7 +17,7 @@ When creating a new Linear project for a repo:
 3. Create the project, seeding the subtitle from `VISION.md`'s tagline — its opening blockquote, the `>` line under the H1 (the short `description` field; the full Vision goes into `content` next). Omit `--description` when there's no `VISION.md` or it has no opening blockquote:
 
    ```bash
-   uv run .claude/tools/linear_cli.py project create \
+   LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project create \
      -t <TEAM-KEY> \
      --name "<project-name>" \
      --description "<tagline>"
@@ -27,7 +27,7 @@ When creating a new Linear project for a repo:
 4. If `VISION.md` exists at the repo root, seed it into the project `content`:
 
    ```bash
-   uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @VISION.md
+   LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @VISION.md
    ```
 
    `--content @VISION.md` reads the file directly — markdown newlines and special characters never touch the shell ([why](workflow.md#how-skills-talk-to-linear)).

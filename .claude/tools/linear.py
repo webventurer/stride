@@ -42,6 +42,9 @@ LABELS_PATH = (
 # ---- GraphQL primitives ----
 
 
+TIMEOUT_SECONDS = 30
+
+
 class LinearError(Exception):
     """Raised when a Linear API call fails — HTTP, network, or GraphQL errors."""
 
@@ -55,7 +58,13 @@ def graphql(
     for attempt in range(retries):
         try:
             return post_and_check(api_key, body, query)
-        except (requests.ConnectionError, requests.Timeout) as e:
+        except requests.ReadTimeout as e:
+            raise LinearError(
+                f"no reply within {TIMEOUT_SECONDS} seconds on "
+                f"{operation_name(query)}; a change may still have gone "
+                "through, so check Linear before running it again"
+            ) from e
+        except requests.ConnectionError as e:
             if attempt == retries - 1:
                 raise LinearError(
                     f"connection failed after {retries} attempts on "
@@ -69,6 +78,7 @@ def post_and_check(api_key: str, body: dict, query: str) -> dict:
         API_URL,
         json=body,
         headers={"Authorization": api_key, "Content-Type": "application/json"},
+        timeout=TIMEOUT_SECONDS,
     )
     raise_for_http(resp, query)
     data = resp.json()
@@ -552,7 +562,11 @@ def looks_like_uuid(value: str) -> bool:
 
 # ---- Issue queries (existing /linear:* operations) ----
 
-NODE_FIELDS = "identifier title sortOrder state { name type }"
+NODE_FIELDS = (
+    "identifier title sortOrder state { name type } priority completedAt "
+    "assignee { name } labels { nodes { name } } "
+    "parent { id identifier } projectMilestone { id name }"
+)
 
 
 def issues_query(params: str, filters: str) -> str:
@@ -583,7 +597,7 @@ def list_by_project_state(
     variables = {"project": project, "state": state}
     if since:
         params += ", $since: DateTimeOrDuration!"
-        filters += " createdAt: { gt: $since }"
+        filters += " completedAt: { gt: $since }"
         variables["since"] = since
     return graphql_data(issues_query(params, filters), variables)["issues"][
         "nodes"

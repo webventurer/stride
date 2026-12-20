@@ -50,10 +50,10 @@ Read `VISION.md` from the repo root.
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it and continue to step 3.
-- If **not found**: list available projects *(auth per [reference/workflow.md](reference/workflow.md))*:
+- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, then list its projects *(auth per [reference/workflow.md](reference/workflow.md))*:
 
   ```bash
-  uv run .claude/tools/linear_cli.py project list
+  LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list
   ```
 
   Offer two choices:

@@ -186,7 +186,7 @@ The diff tells you *what changed*. The user's intent tells you *why*. The commit
 - [ ] **Standard prefix used** (feat:, docs:, fix:, refactor:, style:, test:, build:, etc.) — **AI frequently misses this**
 - [ ] **Subject capitalized after colon** ("feat: Add feature" not "feat: add feature")
 - [ ] **Imperative mood** ("Add" not "Added" or "Adds")
-- [ ] **Under 50 characters** total length
+- [ ] **50 characters or fewer** in total
 - [ ] **No period at end** of subject line
 - [ ] **Completes**: "If applied, this commit will [your subject]"
 
@@ -308,7 +308,7 @@ git add <files-for-change-2>
 If a commit has a small error (typo, missed file) that belongs to the same logical change:
 
 ```bash
-git add .
+git add <files-for-this-change>
 .claude/hooks/do_commit.sh --amend --no-edit
 ```
 
