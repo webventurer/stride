@@ -6,8 +6,8 @@ Give it several jobs that don't depend on each other, such as three Linear cards
 
 1. **Settle the batch.** The coordinator, the session you talk to, works out what the batch is for, the job each session runs (such as `/linear:start` on one card), the items, how many run at once, and whether they share one checkout or get a worktree each. It asks only about what your message left out.
 2. **Wait for "go".** It shows the batch, one line per item, and starts nothing until you say go.
-3. **Start every session in one turn.** Each session gets a written brief naming the files it may change. A slot store caps how many run at once, so the rest wait their turn without you starting them.
-4. **Check and merge.** When a session's work is ready, the coordinator checks the commit against the paths its brief named, and that nothing in those paths is left uncommitted. In worktree mode it checks each branch combined with `main` before merging it.
+3. **Start every session in one turn.** Each session gets a written brief naming the files it may change or, for a Linear card, the card itself. A slot store caps how many run at once, so the rest wait their turn without you starting them.
+4. **Check and merge.** When a session's work is ready, the coordinator checks the commit against the paths its brief named, and that nothing in those paths is left uncommitted. For a card, it checks the pull request's files against what the card asks for. In worktree mode it checks each branch combined with `main`, then merges it or tells the card's session to merge.
 
 ## Runs through Todo
 
@@ -22,7 +22,7 @@ While a batch runs, you can keep making quick changes to your app in your own se
 | Mode | Use it when | What happens |
 |:-----|:------------|:-------------|
 | **Shared checkout** | The jobs only create new files, such as transcripts or captures | Every session works in the main checkout |
-| **One worktree per job** | The jobs change existing code, as Linear cards do | Each session works on its own branch in `.claude/worktrees/`, with stride's install linked in, and the coordinator merges each finished branch |
+| **One worktree per job** | The jobs change existing code, as Linear cards do | Each session works on its own branch in `.claude/worktrees/`, with stride's install linked in, and the coordinator merges each finished branch, or tells a card's session to merge its own |
 
 ## Who decides what
 
