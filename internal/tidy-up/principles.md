@@ -44,13 +44,13 @@ When the shared part is only a couple of sentences, don't create a separate file
 
 Each file gets shorter, and a later change is made once. Keep the page about one thing, so the agent reads only what it came for. This saves most when many runs can skip the page altogether.
 
-**Example.** Setting up a project for the first time is written out in three commands, and almost every run skips it.
+**Example.** Connecting a repo to a Linear project has [its own page](../../.claude/commands/linear/reference/pin-project.md). Three commands link to it, and almost every run skips it.
 
 ### Repeated in the same file: delete the second copy
 
 Keep the copy that sits where the agent needs it. Before deleting the other, check each line against the steps. Move any rule that appears nowhere else into the step it belongs to.
 
-**Example.** `/linear:fix` ends with a list of errors that says "No PR found → stop, suggest `/start`". Step 3 already says "If no PR exists, stop — suggest `/start` first", so the list can go.
+**Example.** Step 3 of `/linear:fix` says "If no PR exists, stop — suggest `/start` first". A list of errors at the end of the file that says "No PR found → stop, suggest `/start`" adds nothing, so it goes.
 
 ### Use the flocking rules to find the shared version
 
