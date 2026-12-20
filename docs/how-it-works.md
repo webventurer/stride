@@ -68,8 +68,8 @@ The distinction: a skill teaches the agent *how to think* about a problem (atomi
 Hooks that enforce discipline at the tool level:
 
 - Block bare `git commit` into your project or its worktrees — forces use of the `/commit` skill. A commit in a repository outside the project, such as a scratch repository a test builds, passes, and so does a command that only mentions the words, such as a search
-- Run security checks on file edits
-- Validate formatting standards
+- Reject a commit message whose subject runs past 50 characters or whose body lines run past 72
+- Send the design principles to the agent with every prompt
 
 **Important:** the hooks are shell scripts. If they fail silently (permissions, wrong shell, Windows without WSL), the safety net disappears — the agent will use bare `git commit` without the multi-pass methodology. See the [install guide's known limitations](/install#hook-scripts-require-bash) for how to verify they're working.
 
