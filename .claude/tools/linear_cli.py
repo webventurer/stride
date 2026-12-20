@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # /// script
+# requires-python = ">=3.11"
 # dependencies = ["click", "python-dotenv", "requests"]
 # ///
 """CLI front-end for the Linear GraphQL client in `linear.py`.

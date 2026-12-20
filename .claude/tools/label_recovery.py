@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # /// script
+# requires-python = ">=3.11"
 # dependencies = ["click", "python-dotenv", "requests"]
 # ///
 """Commands for recovering team-scoped labels in a stride workspace.

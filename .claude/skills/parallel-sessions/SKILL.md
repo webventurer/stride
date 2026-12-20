@@ -115,7 +115,7 @@ As you start each session, note its name from `ListAgents`, which is how you mes
 
 #### As a sub-agent of this session
 
-A card job can also run as a sub-agent of this session, started with the Agent tool. Start it on the soldier's model, chosen as for a background session (`sonnet` where the plan is known, `opus` where it is worked out during the work), and ask for high effort. Give it the filled-in [brief](BRIEF.md) as its whole prompt, so it follows the same rules as a side session: it may call the advisor once, after its work and checks are finished and before its ready message, and brings every other question to you. A sub-agent started without a model runs on this session's own model, which is dearer than a soldier's. The usage report shows each soldier's model and advisor calls, sub-agent builders included, when you give it this session's log: `uv run --no-project --with click python .claude/skills/parallel-sessions/scripts/measure_run.py work/runs/<batch> --session <this session's log file>`.
+A card job can also run as a sub-agent of this session, started with the Agent tool. Start it on the soldier's model, chosen as for a background session (`sonnet` where the plan is known, `opus` where it is worked out during the work), and ask for high effort. Give it the filled-in [brief](BRIEF.md) as its whole prompt, so it follows the same rules as a side session: it may call the advisor once, after its work and checks are finished and before its ready message, and brings every other question to you. A sub-agent started without a model runs on this session's own model, which is dearer than a soldier's. The usage report shows each soldier's model and advisor calls, sub-agent builders included, when you give it this session's log: `uv run --no-project --python '>=3.11' --with click python .claude/skills/parallel-sessions/scripts/measure_run.py work/runs/<batch> --session <this session's log file>`.
 
 #### Without a side-session tool
 
@@ -139,7 +139,7 @@ When this session can't start side sessions, start each job as a background `cla
 4. **Start the launcher in the turn the "go" begins,** in the background. Write `work/runs/<batch>/jobs.json` first: a list with one entry per job, in the order they should start, giving the job's `holder` name, `checkout`, `brief`, `model`, `effort`, `log` and `errors` as absolute paths or names. Then run, from the main checkout:
 
    ```bash
-   uv run --no-project --with diskcache --with click \
+   uv run --no-project --python '>=3.11' --with diskcache --with click \
      python .claude/skills/parallel-sessions/scripts/launch_jobs.py \
      --limit <N> --progress work/runs/<batch>/progress.md \
      work/runs/<batch>/jobs.json \
@@ -166,7 +166,7 @@ When this session can't start side sessions, start each job as a background `cla
 While sessions run, `status` shows who holds each slot. Append each reading, with the time you took it, to `work/runs/<batch>/slots.txt`:
 
 ```bash
-uv run --no-project --with diskcache --with click \
+uv run --no-project --python '>=3.11' --with diskcache --with click \
   python .claude/skills/parallel-sessions/scripts/slots.py --limit <N> status
 ```
 

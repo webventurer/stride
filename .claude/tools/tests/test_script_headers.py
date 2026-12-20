@@ -2,7 +2,8 @@
 Check that each script the docs run with uv says what it needs.
 
 Without a header, uv builds whatever project it is run in, and leaves a
-`.venv` and a `uv.lock` in a folder that belongs to the person.
+`.venv` and a `uv.lock` in a folder that belongs to the person. Without a
+Python version, it can pick one too old to load the script.
 """
 
 import re
@@ -36,3 +37,7 @@ def scripts_lacking(line: str) -> list[str]:
 def test_every_script_run_with_uv_has_a_header():
     assert "tools/hand_work.py" in scripts_run_with_uv()
     assert scripts_lacking("# /// script\n") == []
+
+
+def test_every_script_run_with_uv_names_its_python():
+    assert scripts_lacking('# requires-python = ">=3.11"\n') == []

@@ -20,6 +20,7 @@ changes the main folder's files, `HEAD`, index or stash.
 """
 
 # /// script
+# requires-python = ">=3.11"
 # dependencies = []
 # ///
 

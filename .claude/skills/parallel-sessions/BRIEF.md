@@ -63,7 +63,7 @@ If you're told to carry on after your session exited, claim a slot first, as ste
 1. **Claim a slot.** Run:
 
    ```bash
-   uv run --no-project --with diskcache --with click \
+   uv run --no-project --python '>=3.11' --with diskcache --with click \
      python <repo>/.claude/skills/parallel-sessions/scripts/slots.py \
      <slot options> claim <holder>
    ```
