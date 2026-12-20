@@ -29,7 +29,7 @@
 | 12 | Regression test | What would have caught this? |
 | 13 | Live check | What is run by hand, and by whom? |
 
-The reader's half holds the five labelled lines in order. "Today:", "The problem:", "The change:" and "Example:" are one or two sentences each; "Serves:" is whatever length the Vision line is. Outside the "Serves:" quote it names no file and shows no command in backticks, and a stride term it has to use is explained in the same sentence. It promises nothing the builder's half doesn't also promise: "The change:" and "Example:" are the lines that promise, and the start check stops a card whose promise has nothing behind it in the builder's half. Whoever rewords one half rewords the other in the same edit.
+The rules for the reader's half are in [Linear card language](../card-language.md#open-every-card-with-a-part-for-the-reader).
 
 <mark>**The bug template drops "What we'll do" and "Assumptions to confirm".**</mark> The deliverable is implicit — *fix the bug* — and committing to a specific fix before diagnosis is done is premature. Each suspected cause is itself an assumption to test, so a separate Assumptions section duplicates the work.
 

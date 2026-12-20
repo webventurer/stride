@@ -24,7 +24,7 @@
 | 8 | What we won't touch | What does this epic deliberately leave out? |
 | | Vision change (optional) | Which Vision line does this epic add? |
 
-The reader's half holds the five labelled lines in order. "Today:", "The problem:", "The change:" and "Example:" are one or two sentences each; "Serves:" is whatever length the Vision line is. Outside the "Serves:" quote it names no file and shows no command in backticks, and a stride term it has to use is explained in the same sentence. It promises nothing the builder's half doesn't also promise: "The change:" and "Example:" are the lines that promise, and the start check stops a card whose promise has nothing behind it in the builder's half. Whoever rewords one half rewords the other in the same edit.
+The rules for the reader's half are in [Linear card language](../card-language.md#open-every-card-with-a-part-for-the-reader).
 
 <mark>**The epic's builder half has no "What we'll do", "Expected outcome", "How to test it", or "Assumptions to confirm" sections.** Those live on each sub-issue. Putting them on the epic creates two places where the same scope conversation happens — and the sub-issue is the one a developer reads when they pick up work.</mark>
 
