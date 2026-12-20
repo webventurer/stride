@@ -37,18 +37,10 @@ Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it and continue to step 3.
-- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, then list its projects *(auth per [reference/workflow.md](reference/workflow.md))*:
+- If **not found**: list the projects as steps 1 and 2 of [pin the repo to a project](reference/pin-project.md) set out, and offer two choices:
 
-  ```bash
-  LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list
-  ```
-
-  Offer two choices:
-
-  1. **Pick an existing project** — choose from the list. Save the selection to `.stride.json`, then set its board to Manual ordering with `set-project-view-manual <project-id>` (idempotent), so stride's `sortOrder` pins show from the first card.
-  2. **Create a new project** — follow [Create a Linear project](reference/create-project.md). If no team comes back, ask the user to verify Linear access. If the project create or its `update-project-content` write fails, show the error and stop; don't retry silently.
-
-  Once `.stride.json` exists, check the repo's `.gitignore` — if `.stride.json` isn't listed, append it. Then route: path 1 continues to step 3 (fetch the existing project's `content`), path 2 continues to step 6 (confirm — the create-new flow already wrote `content`, so the fetch / diff / write steps are no-ops).
+  1. **Pick an existing project** — finish that page's steps, then continue to step 3.
+  2. **Create a new project** — follow [Create a Linear project](reference/create-project.md), then continue to step 6: it has already written `content`. If no team comes back, ask the user to verify Linear access. If the project create or its `update-project-content` write fails, show the error and stop; don't retry silently.
 
 ### 3. Get the current project state
 

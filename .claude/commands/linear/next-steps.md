@@ -29,26 +29,7 @@ nothing else.
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it (`project` field in JSON)
-- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, list its projects (`LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list` — auth per [reference/workflow.md](reference/workflow.md)) and ask the user to choose. Save all five fields as `.stride.json`:
-
-  ```json
-  {
-    "project": "<chosen-project-name>",
-    "api_key_env": "LINEAR_<WORKSPACE>_API_KEY",
-    "focus": "outcome",
-    "unattended": false,
-    "parallel-sessions": 3
-  }
-  ```
-
-  Then check the repo's `.gitignore` — if `.stride.json` isn't listed, append it. The `focus` field sets the default output abstraction — `"outcome"` is the default; see [reference/output-focus.md](reference/output-focus.md) for the accepted values. The `unattended` field defaults to `false`; see [reference/unattended.md](reference/unattended.md). The `parallel-sessions` field defaults to `3`: the most cards stride runs at once; see [recovery/backfill-parallel-sessions-field.md](recovery/backfill-parallel-sessions-field.md).
-
-  Then set the chosen project's board to Manual ordering, so stride's `sortOrder` pins show from the first card (the call is idempotent):
-
-  ```bash
-  uv run .claude/tools/linear_cli.py project get "<chosen-project-name>"
-  uv run .claude/tools/linear_cli.py set-project-view-manual <project-id>
-  ```
+- If **not found**: [pin the repo to a project](reference/pin-project.md) first
 
 Use the resolved project name for all Linear API calls in this command.
 

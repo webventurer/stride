@@ -76,9 +76,7 @@ describe("unattended Linear flow", () => {
 
   it("materialises the default in new configs", () => {
     for (const path of [
-      ".claude/commands/linear/plan-work.md",
-      ".claude/commands/linear/next-steps.md",
-      ".claude/commands/linear/reference/create-project.md",
+      ".claude/commands/linear/reference/pin-project.md",
       ".claude/commands/linear/reference/setup.md",
     ]) {
       ok(read(path).includes('"unattended": false'), path);
