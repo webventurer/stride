@@ -116,9 +116,9 @@ Without a Vision, everything downstream has to reinvent "what is this project fo
 stride's own `VISION.md` (at the repo root) is a worked example. Read it and notice:
 
 - The **What it delivers** opens with a stakeholder-readable line ("Manage your own dev team on a Kanban board so everything's visible — except the team is AI"), then explains the mechanics
-- **Who it's for** is sharp — "developers using Claude Code who care about codebases that survive past day 30" — and explicitly names who it's *not* for
-- **Success criteria** has six measurable criteria, every one verifiable
-- **What it won't do** lists five hard non-goals, each starting with "Not a..."
+- **Who it's for** is sharp — "Developers driving an AI coding CLI … who care about codebases that survive past day 30" — and explicitly names who it's *not* for
+- **Success criteria** is a list of one-sentence outcomes, each one verifiable
+- **What it won't do** lists five hard non-goals, each starting with "Not"
 
 A Vision the user actually re-reads is worth more than a 2000-word one written once and forgotten. Aim for something that fits on a single screen.
 
