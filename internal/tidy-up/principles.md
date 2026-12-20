@@ -28,7 +28,23 @@ Say it in fewer words, one idea to a sentence. A sentence that holds several con
 
 ## Repeated text
 
-There are three ways to deal with it:
+### Look for three or more copies
+
+Search for the biggest chunks that appear at least three times, and start there. Text that only looks alike stays as it is.
+
+**Example.** The rules for the reader's half of a card were in the card language page and all three card templates. The page keeps them and the templates link to it.
+
+### Prove each cut
+
+Put the words being removed beside the words that stay, and check that the same reader still meets them at the moment they need them. A fact or reason found in only one copy is added to the copy that stays. With no match, there is no cut.
+
+**Example.** All three reviewers are told not to change the branch. Each reads only their own instructions, so all three copies stay.
+
+### Take out copies, don't reword
+
+Removing a repeat and shortening a sentence are two different operations. The copy that stays keeps its wording, because a fact is easily lost when a sentence is rewritten to be shorter.
+
+### Choose one of three ways to deal with it
 
 - **Short and in several files:** keep a short copy in each, like the Vision check.
 - **Long and in several files:** move it to one page and link to it, like project setup.
