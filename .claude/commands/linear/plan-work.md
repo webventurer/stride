@@ -65,13 +65,13 @@ First, check `$ARGUMENTS` for the `--project <name>` flag.
 
 Otherwise, read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:plan-work`, and tell the user why the command needs one. If it's there, load it in full: the draft's "Serves:" line quotes one of its Success criteria.
 
-<mark>**This is a hard gate, not a warning.**</mark> Stop-and-suggest, don't draft-with-warning. Vision-less drafting produces issues that look fine in isolation but accumulate as drift: every issue is drafted in a vacuum and nothing measures whether the work belongs in this project.
+<mark>**This is a hard gate, not a warning.**</mark> Stop-and-suggest, don't draft-with-warning: without a Vision, nothing measures whether the work belongs in this project.
 
 ### 2. Parse arguments
 
-Extract the description and flags from `$ARGUMENTS`. If there is no description, ask the user for one. Determine if `--research`, `--craft`, `--epic`, and/or `--bug` are present. (`--project` is parsed earlier in step 0 because project resolution and the Vision-check skip both depend on it.)
+Extract the description and flags from `$ARGUMENTS`. If there is no description, ask the user for one. Determine if `--research`, `--craft`, `--epic`, and/or `--bug` are present. (`--project` is parsed in step 0.)
 
-If `--worktree` is passed, it's no longer valid here — error and stop: *"`--worktree` is now part of `/linear:start`. File the issue first, then `/linear:start <id> --worktree` from the new session."*
+`--worktree` belongs to `/linear:start`. If it is passed here, error and stop: *"`--worktree` is part of `/linear:start`. File the issue first, then `/linear:start <id> --worktree` from the new session."*
 
 ### 3. Duplicate check (all modes)
 
@@ -88,16 +88,16 @@ Handle results in two tiers:
 
 ### 4. CRAFT prompt refinement (all modes)
 
-<mark>**When `--craft` is present, always run CRAFT before research. Never skip this step.**</mark> The user passes `--craft` to sharpen their description into a clearer prompt — skipping it means research works from a vaguer input than intended.
+<mark>**When `--craft` is present, always run CRAFT before research. Never skip this step.**</mark> Skipping it means research works from a vaguer input than intended.
 
 Without the flag, unattended mode skips CRAFT and interactive mode asks: "Would you like me to run `/craft` on your description first to sharpen the issue before drafting?"
 
-- If **yes** (or `--craft`): say so in the brief (step 7). The drafter runs it before step 8: it reads [reference/templates/story.md](reference/templates/story.md) for story-sized work, [reference/templates/bug.md](reference/templates/bug.md) for a bug, or [reference/templates/epic.md](reference/templates/epic.md) for the parent issue on the epic-sized path, substitutes `[user's description]` with the person's words from the brief **and** `[VISION]` with the full contents of `VISION.md`, runs `/craft` with the populated prompt, then drafts from the refined output. Substituting the entire Vision into the prompt is what lets the agent — or any model the prompt is sent to — anchor the draft on real criteria, real constraints, and real non-goals rather than guessing.
+- If **yes** (or `--craft`): say so in the brief (step 7). The drafter runs it before step 8: it reads [reference/templates/story.md](reference/templates/story.md) for story-sized work, [reference/templates/bug.md](reference/templates/bug.md) for a bug, or [reference/templates/epic.md](reference/templates/epic.md) for the parent issue on the epic-sized path, substitutes `[user's description]` with the person's words from the brief **and** `[VISION]` with the full contents of `VISION.md`, runs `/craft` with the populated prompt, then drafts from the refined output. The whole Vision is what lets the draft anchor on real criteria, constraints and non-goals rather than guesses.
 - If **no**: continue with the original description
 
 ### 5. Size — story by default, epic when warranted
 
-Story is the default. Most descriptions are story-sized — one deliverable that ships as one PR — and asking every invocation imposes epic-shaped overhead on the common case. Skip this step and continue to step 7 unless one of the following triggers fires.
+Story is the default: most descriptions are story-sized — one deliverable that ships as one PR. Skip this step and continue to step 7 unless one of the following triggers fires.
 
 **Trigger 1 — `--epic` flag.** If `--epic` was parsed in step 2, skip size-sensing entirely and follow the **epic-sized path** below.
 
@@ -120,11 +120,11 @@ Three paths:
 - **Narrow to story** → ask which slice to file as the first story; defer the rest. Continue to step 7 with the narrowed description as story-sized.
 - **No, it's one story** → continue to step 7 as story-sized.
 
-If no signals fire, skip silently and continue to step 7 as story-sized. The common path stays frictionless.
+If no signals fire, skip silently and continue to step 7 as story-sized.
 
-<mark>**Size-sensing offers, doesn't force.**</mark> When signals are detected, the agent asks; the user always has final say. Auto-flipping silently would be a worse failure mode than the old forced ask.
+<mark>**Size-sensing offers, doesn't force.**</mark> When signals are detected, the agent asks; the user always has final say. Auto-flipping silently would be worse than asking.
 
-**Story-sized path** (default / "no, it's one story" / "narrow to story") — continue to step 7 as normal. At step 14 (create issue), also search for parent-issue epics in the project (`uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "`): if any exist, ask "Link this story to an existing epic?" and if yes, set the parent after creation via `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. Legacy milestones — boards may still have them from before stride moved to parent-issue epics; if `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` returns any, offer them as a secondary option and use the `--project-milestone "<name>"` flag on `uv run .claude/tools/linear_cli.py issue create` instead.
+**Story-sized path** (default / "no, it's one story" / "narrow to story") — continue to step 7 as normal. At step 14 (create issue), also search for parent-issue epics in the project (`uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "`): if any exist, ask "Link this story to an existing epic?" and if yes, set the parent after creation via `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` returns any legacy milestones, offer them as a secondary option and use the `--project-milestone "<name>"` flag on `uv run .claude/tools/linear_cli.py issue create` instead.
 
 In unattended mode, create the story without a parent or legacy milestone. Linkage requires an explicit ID or a later deliberate update; never infer it from a fuzzy search result.
 
@@ -132,7 +132,7 @@ In unattended mode, create the story without a parent or legacy milestone. Linka
 
 ### 6. Shape — feature by default, bug when warranted
 
-Feature is the default. Most descriptions are feature-shaped — *"add / build / ship / replace X"* — and asking every invocation imposes bug-shaped overhead on the common case. Skip this step and continue to step 7 unless one of the following triggers fires.
+Feature is the default: most descriptions are feature-shaped — *"add / build / ship / replace X"*. Skip this step and continue to step 7 unless one of the following triggers fires.
 
 **Trigger 1 — `--bug` flag.** If `--bug` was parsed in step 2, skip shape-sensing entirely and mark the draft as bug-shaped — step 10 will route to [bug.md](reference/templates/bug.md).
 
@@ -155,9 +155,9 @@ Two paths:
 
 If no signals fire, skip silently and continue to step 7 — feature-shaped is the default.
 
-<mark>**Shape-sensing offers, doesn't force.**</mark> Same pattern as size-sensing — the agent asks when signals fire; the user always has final say. Auto-flipping silently would be a worse failure mode than the old forced ask.
+<mark>**Shape-sensing offers, doesn't force.**</mark> Same pattern as size-sensing — the agent asks when signals fire; the user always has final say.
 
-**Shape and size are independent.** A feature can be story- or epic-sized, and so can a bug. When both the epic-sized path (step 5) and bug-shaped marker are active, the parent issue uses epic.md and sub-issues use bug.md. No `epic-bug` template exists — bug at epic scale is rare enough that the two-template composition handles it.
+**Shape and size are independent.** A feature can be story- or epic-sized, and so can a bug. When both the epic-sized path (step 5) and bug-shaped marker are active, the parent issue uses epic.md and sub-issues use bug.md. No `epic-bug` template exists.
 
 ### 7. Write the brief and hand it to a fresh drafter (all modes)
 
@@ -197,7 +197,10 @@ If no signals fire, skip silently and continue to step 7 — feature-shaped is t
 
    In cross-project mode, tell it that this repo's Vision doesn't apply, and where the target project's repo is, so it reads that code with `git -C <target-repo>` on `origin/main`, or that it isn't on this machine.
 
-   A first Vision isn't on GitHub yet. When this checkout's `VISION.md` was written by `/vision` and `origin/main` doesn't hold it, add to the drafter's prompt, and to each reviewer's in step 12: `The Vision has just changed: read VISION.md from the working tree, not from origin/main.` A change this run's card needs is written to no file, so for a card with a `### Vision change` section add to each reviewer's prompt in step 12: `This card adds the Vision line in its Vision change section, so VISION.md doesn't hold it yet.`
+   Add these sentences when they apply:
+
+   - **A first Vision, not on GitHub yet:** when this checkout's `VISION.md` was written by `/vision` and `origin/main` doesn't hold it, add to the drafter's prompt, and to each reviewer's in step 12: `The Vision has just changed: read VISION.md from the working tree, not from origin/main.`
+   - **A card with a `### Vision change` section:** the change is written to no file, so add to each reviewer's prompt in step 12: `This card adds the Vision line in its Vision change section, so VISION.md doesn't hold it yet.`
 
 5. **Act on the drafter's notes** as steps 8 and 10 say: a fix the code rules out, a thin case, a quick-sized case or work that fits no Vision criterion is the session's to put to the person, or to stop on. When the person's answer changes what the card should say, add the answer to the brief, fetch `main` again as item 3 does, and have a drafter draft it again.
 
@@ -233,7 +236,13 @@ Every card is a claim on the attention of the person running stride, so a card i
 
 A card earns its place for a big chunk of work. A change that takes a few minutes is faster in the conversation, with [`/linear:quick`](quick.md#good-candidates-for-the-fast-loop). Size shows only once the code is read: a rename that looked like 3,000 lines turned out to be one word in two files. The check runs for each story and bug card, including each story on the epic-sized path, and not for the epic parent, which is bigger than a quick change by definition.
 
-Work is quick-sized when it fits what `/linear:quick` takes: the shape is obvious from the description, the diff fits in one terminal scroll, and none of that file's "when not to reach for `/linear:quick`" cases hold. Its lists stay the one source, so this step links to them and copies none. The same small edit made in a few files, with no code depending on the difference between them, is not a non-trivial crossing. A bug fix counts the same way: quick-sized when its fix meets the same test. Any doubt counts as card-sized, and so does work in a repo whose code can't be read (a cross-project target that isn't on this machine). Work that is both thin and quick-sized gets the thin verdict, since nothing should be built at all; when the person overrules that verdict, the quick-sized recommendation below follows.
+Work is quick-sized when it fits what `/linear:quick` takes:
+
+- the shape is obvious from the description
+- the diff fits in one terminal scroll
+- none of that file's "when not to reach for `/linear:quick`" cases hold
+
+The same small edit made in a few files, with no code depending on the difference between them, is not a non-trivial crossing. A bug fix counts the same way: quick-sized when its fix meets the same test. Any doubt counts as card-sized, and so does work in a repo whose code can't be read (a cross-project target that isn't on this machine). Work that is both thin and quick-sized gets the thin verdict, since nothing should be built at all; when the person overrules that verdict, the quick-sized recommendation below follows.
 
 | Work | Route |
 | -- | -- |
@@ -273,7 +282,7 @@ A card's job, its sub-agents included, works inside the repo it is built in, so 
 
 - **No expected outcome, acceptance line or test scenario needs a file from outside the repo for its proof.** Where a proof needs files, it uses test files the repo holds or its tests make. A proof that needs no files, such as a stated line or a read-only check, stays allowed, and a card that needs no tests still needs none
 - **A bug first seen on real files from another project** is reproduced on made-up files in the repo that show the same fault
-- **A check only real files from outside can show** goes under `### Live check`, marked as the person's to run after the merge: name the files and the command, and say the person posts the result on the card. The job doesn't run it. It goes there because the [end check](reference/card-check-review.md#find-the-promises) reads "Live check" as context, not a promise; written as an expected outcome, its proof would be owed on the card by a job that can't run it
+- **A check only real files from outside can show** goes under `### Live check`, marked as the person's to run after the merge: name the files and the command, and say the person posts the result on the card. The job doesn't run it. It goes there because the [end check](reference/card-check-review.md#find-the-promises) reads "Live check" as context, not a promise
 - **Any other run the card asks of the job** stays inside the repo too
 
 Example: "the export finds 40 slides in the keynote video" is not written as an expected outcome. The card writes "on made-up frames saved in the repo's test folder, the export finds one slide per change of slide", and adds under "Live check": "after the merge, the person runs the export command on the keynote video and posts the slide count on the card".
@@ -336,7 +345,7 @@ After drafting the issue, **Claude presents the draft** with its own assessment 
 
 **Round N:**
 
-1. **Send to ChatGPT** — send the current draft (including Claude's assessment) to ChatGPT. The helper's default reviewer model is OpenRouter's `~openai/gpt-latest` alias, which auto-refreshes server-side as OpenAI ships new top-tier models. Override with `-m <other-model>` only when a different reviewer voice is wanted.
+1. **Send to ChatGPT** — send the current draft (including Claude's assessment) to ChatGPT. The helper defaults to OpenRouter's `~openai/gpt-latest` alias; override with `-m <other-model>` only when a different reviewer voice is wanted.
 
 ```bash
 uv run .claude/tools/openrouter_cli.py "<full draft text + Claude assessment>" -s "You are reviewing a Linear issue draft and a first review from Claude. Give specific, actionable feedback on the reader's half (what it serves, today, the problem, the change, an example), what we'll do, and expected outcome. Point out gaps, assumptions, or scope creep. Agree or disagree with the first review. Be direct."
@@ -349,8 +358,6 @@ uv run .claude/tools/openrouter_cli.py "<full draft text + Claude assessment>" -
 4. **User decides** — ask: **"Send to ChatGPT again or save the issue on Linear?"**
    - If **again** — repeat from step 1 with the revised draft
    - If **save** — write the draft as saved to `<card-folder>/title.txt` and `<card-folder>/description.md`, then continue to step 12, so the review reads it. On the story and bug path the user has seen the draft, so saving counts as the approval; the epic-sized path still asks for its approval at step 13
-
-Each round has three voices: Claude proposes and synthesises, ChatGPT challenges, the user steers. The loop sharpens the issue through cross-model perspectives — like a design review but for issue planning.
 
 ### 12. Check the draft before filing (all modes)
 
@@ -434,7 +441,7 @@ Post none for a cross-project card, or for a draft that changed after its review
 
 ### 15. Confirm creation
 
-Never print the draft. On the epic-sized path, display the identifier, URL and branch name after the summary in [epic flow](reference/epic-flow.md), as before; the rest of this step is for story and bug cards. First print only the lines other steps require, when they apply: what the code check corrected in the description (step 8), similar issues found (step 3), the cross-project note (step 1), and the one line naming each follow-up left out (step 8). A run that filed no card ends with that line, naming each card left unfiled and its route, in place of the receipt.
+Never print the draft. On the epic-sized path, display the identifier, URL and branch name after the summary in [epic flow](reference/epic-flow.md); the rest of this step is for story and bug cards. First print only the lines other steps require, when they apply: what the code check corrected in the description (step 8), similar issues found (step 3), the cross-project note (step 1), and the one line naming each follow-up left out (step 8). A run that filed no card ends with that line, naming each card left unfiled and its route, in place of the receipt.
 
 Then end the run with the receipt as one line:
 
