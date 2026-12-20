@@ -8,7 +8,7 @@
 
 | Command | The branch's purpose comes from |
 |:--|:--|
-| `/linear:finish` | The card's title and its *What we'll do* section |
+| `/linear:finish` | The card's title and its *What we'll do* section, or for a bug its *Symptoms* and *Acceptance* sections |
 | `/linear:quick` | The change description and the PR's summary |
 
 ## Judge each commit
