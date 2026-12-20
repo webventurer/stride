@@ -2365,6 +2365,15 @@ def run_issue_archive(lookup: dict, archive: dict):
     return result, mock
 
 
+def test_cli_reports_a_linear_failure_in_one_line():
+    failure = LinearError("No Linear credentials")
+    with patch("linear_cli.bearer_token", side_effect=failure):
+        result = CliRunner().invoke(linear_cli.cli, ["whoami"])
+
+    assert result.exit_code == 1
+    assert result.output == "Error: No Linear credentials\n"
+
+
 def test_issue_archive_archives_the_card_by_uuid():
     result, mock = run_issue_archive(
         {"return_value": {"id": "issue-uuid"}}, {"return_value": True}

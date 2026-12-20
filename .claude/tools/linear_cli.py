@@ -5,7 +5,7 @@
 # ///
 """CLI front-end for the Linear GraphQL client in `linear.py`.
 
-Every command outputs JSON. stride's slash commands parse JSON; ad-hoc
+Every command outputs JSON, and a failure as one line on stderr. stride's slash commands parse JSON; ad-hoc
 terminal use pipes through `| jq`. The library lives in `linear.py`;
 this file is click wiring + a handful of name → UUID resolvers.
 
@@ -100,7 +100,17 @@ from todo_order import (  # noqa: E402
 )
 
 
-@click.group()
+class LinearGroup(click.Group):
+    """The commands, with any Linear failure reported in one line."""
+
+    def invoke(self, ctx: click.Context):
+        try:
+            return super().invoke(ctx)
+        except LinearError as error:
+            raise click.ClickException(str(error)) from error
+
+
+@click.group(cls=LinearGroup)
 def cli():
     """Linear GraphQL client + the operations the /linear:* skills need."""
 
@@ -229,13 +239,6 @@ def next_batch_cmd(project: str, epic: str | None):
     echo_json([considered_line(c) for c in considered])
 
 
-def batch_size() -> int:
-    try:
-        return parallel_session_limit()
-    except LinearError as error:
-        raise click.ClickException(str(error)) from error
-
-
 def considered_line(card: dict) -> dict:
     return {
         "identifier": card["identifier"],
@@ -247,10 +250,7 @@ def considered_line(card: dict) -> dict:
 
 @cli.command("screenshot-tool")
 def screenshot_tool_cmd():
-    try:
-        echo_json({"screenshot-tool": screenshot_tool()})
-    except LinearError as error:
-        raise click.ClickException(str(error)) from error
+    echo_json({"screenshot-tool": screenshot_tool()})
 
 
 @cli.command("start-choice")
@@ -291,7 +291,7 @@ def card_exists(identifier: str) -> bool:
 def list_considered_todo_cards(
     project: str, epic: str | None, started: tuple[str, ...]
 ) -> list[dict]:
-    size = batch_size()
+    size = parallel_session_limit()
     ordered = cards_in_work_order(list_todo_cards(project))
     if epic:
         ordered = cards_of_epic(ordered, epic.upper())
