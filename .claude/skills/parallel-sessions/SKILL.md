@@ -167,10 +167,12 @@ While sessions run, `status` shows who holds each slot. Append each reading, wit
 
 ```bash
 uv run --no-project --with diskcache --with click \
-  python .claude/skills/parallel-sessions/scripts/slots.py --limit 3 status
+  python .claude/skills/parallel-sessions/scripts/slots.py --limit <N> status
 ```
 
-The launcher frees the slot of each `claude -p` session it started when that session exits. When a side session, or a `claude -p` session you resumed, exits holding a slot, release its slot at once with `slots.py release <holder>`, before anything else, so the next waiting job can claim it. An idle notice releases nothing: a job that is only idle is still waiting for its go and keeps its slot. Whether or not it still held a slot, when a job's session exits before its card has merged, set the job's row in `work/runs/<batch>/progress.md` to "exited, waiting to be resumed"; a job already marked merged, failed or canceled keeps that state, as does a held card marked "waiting on the user". A session cut off by a connection error is the launcher's to resume, so leave its row alone: the launcher marks it failed once it has run out of tries.
+Give every `slots.py` command the batch's own `--limit`, as here: with a lower one it can't see or free the slots above it.
+
+The launcher frees the slot of each `claude -p` session it started when that session exits. When a side session, or a `claude -p` session you resumed, exits holding a slot, release its slot at once with `slots.py --limit <N> release <holder>`, before anything else, so the next waiting job can claim it. An idle notice releases nothing: a job that is only idle is still waiting for its go and keeps its slot. Whether or not it still held a slot, when a job's session exits before its card has merged, set the job's row in `work/runs/<batch>/progress.md` to "exited, waiting to be resumed"; a job already marked merged, failed or canceled keeps that state, as does a held card marked "waiting on the user". A session cut off by a connection error is the launcher's to resume, so leave its row alone: the launcher marks it failed once it has run out of tries.
 
 When a stall notice arrives, the launcher has already stopped the command. Message that job's session: name the command, say it was stopped after running past the stall limit, and tell it to do that step again with a time limit, or another way. Then set the job's row back to working.
 
