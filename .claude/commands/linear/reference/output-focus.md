@@ -105,7 +105,7 @@ Checks: passed
 PR: <url>
 Diffity: <url>
 Linear: In Review
-[Squashed N commits into M — if step 12 grouped commits]
+[Squashed N commits into M — if step 14 grouped commits]
 
 Does this look right?
 ```
