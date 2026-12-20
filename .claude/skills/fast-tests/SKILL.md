@@ -58,7 +58,7 @@ testPathIgnorePatterns: ["/node_modules/", ...slowFiles(new URL("./test-speed.js
 
 ### Turn on running tests side by side
 
-Write it once into the project's own test setup, so the person, CI and stride all get it. For pytest that is `pytest-xdist` with `-n auto`. Before it goes on, find the tests that share state, such as a fixed temporary folder, a port, an environment variable or a shared database:
+Write it once into the project's own test setup, so the person, CI and stride all get it. For pytest that is `pytest-xdist` with `-n auto`. Before it goes on, copy [`fast_tests.py`](../../tools/fast_tests.py) into the tests folder, then use it to find the tests that share state, such as a fixed temporary folder, a port, an environment variable or a shared database:
 
 ```bash
 python3 tests/fast_tests.py shared-state --serial "<runner command> --junitxml={report}" --parallel "<runner command> -n auto --junitxml={report}" --runs 3
@@ -81,7 +81,7 @@ The speed file sits beside the tests and holds the limit and the slow files. The
 
 ### Fail the everyday run when it passes its limit
 
-Copy `fast_tests.py` into the tests folder, so CI runs the limit without stride installed, and make the everyday test command go through it:
+Make the everyday test command go through the copy of `fast_tests.py` in the tests folder, so CI runs the limit without stride installed:
 
 ```bash
 python3 tests/fast_tests.py run --speed-file tests/test-speed.json --command "<runner command> <report flag>"
