@@ -18,6 +18,7 @@ import {
   SKILL_NAMES,
   skillFootprintLines,
 } from "../install/shipped-skills.mjs";
+import { STRIDE_SETTINGS } from "./install.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const srcRoot = join(__dirname, "..");
@@ -96,12 +97,32 @@ export function removeStrideHooks(settings) {
   }
 }
 
+function removeStrideDenials(settings) {
+  const denied = settings.permissions?.deny;
+  if (!Array.isArray(denied)) return;
+  settings.permissions.deny = denied.filter(
+    (rule) => !STRIDE_SETTINGS.permissions.deny.includes(rule),
+  );
+  dropIfEmpty(settings.permissions, "deny");
+  dropIfEmpty(settings, "permissions");
+}
+
+function dropIfEmpty(parent, key) {
+  if (parent[key] && Object.keys(parent[key]).length === 0) delete parent[key];
+}
+
+export function removeStrideSettings(settings) {
+  removeStrideHooks(settings);
+  dropIfEmpty(settings, "hooks");
+  removeStrideDenials(settings);
+}
+
 function cleanSettingsFile() {
   const settingsPath = join(destRoot, ".claude/settings.local.json");
   if (!existsSync(settingsPath)) return;
 
   const settings = JSON.parse(readFileSync(settingsPath, "utf8"));
-  removeStrideHooks(settings);
+  removeStrideSettings(settings);
   writeFileSync(settingsPath, `${JSON.stringify(settings, null, 2)}\n`);
 }
 

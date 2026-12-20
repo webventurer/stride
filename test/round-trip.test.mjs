@@ -1,13 +1,33 @@
 import { deepStrictEqual, strictEqual } from "node:assert";
 import { describe, it } from "node:test";
 import { deepMerge, STRIDE_SETTINGS } from "../bin/install.mjs";
-import { removeStrideHooks as removeHooks } from "../bin/uninstall.mjs";
+import {
+  removeStrideHooks as removeHooks,
+  removeStrideSettings,
+} from "../bin/uninstall.mjs";
 
 function cloneConfig() {
   return structuredClone(STRIDE_SETTINGS);
 }
 
 describe("install → uninstall round-trip", () => {
+  it("leaves nothing of stride's in settings it created", () => {
+    const settings = deepMerge({}, cloneConfig());
+
+    removeStrideSettings(settings);
+
+    deepStrictEqual(settings, {});
+  });
+
+  it("keeps the person's own deny rules", () => {
+    const own = { permissions: { deny: ["Bash(rm -rf :*)"] } };
+    const settings = deepMerge(structuredClone(own), cloneConfig());
+
+    removeStrideSettings(settings);
+
+    deepStrictEqual(settings, own);
+  });
+
   it("fresh install then uninstall leaves empty hooks", () => {
     const settings = {};
 
