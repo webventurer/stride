@@ -283,7 +283,9 @@ def known_card_choice(branch: str, choice: dict) -> dict:
 def card_exists(identifier: str) -> bool:
     try:
         get_issue(bearer_token(), identifier)
-    except LinearError:
+    except LinearError as error:
+        if "not found" not in str(error).lower():
+            raise
         return False
     return True
 

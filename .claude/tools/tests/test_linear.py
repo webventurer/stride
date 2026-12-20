@@ -2027,6 +2027,18 @@ def test_start_choice_asks_when_the_branch_card_is_not_in_linear():
     assert json.loads(result.output) == {"action": "ask"}
 
 
+def test_start_choice_reports_linear_out_of_reach():
+    failure = LinearError("connection failed after 3 attempts")
+    with patch("linear_cli.get_issue", side_effect=failure):
+        result = CliRunner().invoke(
+            linear_cli.cli,
+            ["start-choice", "--project", "Stride", "--branch", "me/wb-7-x"],
+        )
+
+    assert result.exit_code == 1
+    assert "connection failed" in result.output
+
+
 def test_start_choice_resumes_the_first_branch_card_linear_knows():
     def issue(_token: str, identifier: str) -> dict:
         if identifier == "UTF-8":
