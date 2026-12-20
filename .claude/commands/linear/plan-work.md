@@ -6,9 +6,7 @@ description: Draft a Linear story, epic, or bug anchored to a Vision outcome, be
 
 Accepts a description and optional flags: `/plan-work --research --craft --epic --bug --project <name> "add error handling to API calls"`.
 
-Read [unattended mode](reference/unattended.md) after resolving `.stride.json`.
-Unattended mode skips optional refinement and approval prompts, but never drafts
-past duplicate, scope, project, or Vision ambiguity.
+Read [unattended mode](reference/unattended.md) after resolving `.stride.json`. Unattended mode skips optional refinement and approval prompts, but never drafts past duplicate, scope, project, or Vision ambiguity.
 
 ## Modes
 
@@ -85,18 +83,14 @@ uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --tex
 
 Handle results in two tiers:
 
-- **Exact or near-exact duplicates** (same problem, same scope): show them and
-  stop in unattended mode. Interactive mode warns strongly and asks whether to
-  proceed.
+- **Exact or near-exact duplicates** (same problem, same scope): show them and stop in unattended mode. Interactive mode warns strongly and asks whether to proceed.
 - **Similar or related issues** (overlapping area but different scope/angle): show briefly, continue drafting, and reference them in the draft's "Related issues" section.
 
 ### 4. CRAFT prompt refinement (all modes)
 
 <mark>**When `--craft` is present, always run CRAFT before research. Never skip this step.**</mark> The user passes `--craft` to sharpen their description into a clearer prompt — skipping it means research works from a vaguer input than intended.
 
-Without the flag,
-unattended mode skips CRAFT and interactive mode asks: "Would you like me to
-run `/craft` on your description first to sharpen the issue before drafting?"
+Without the flag, unattended mode skips CRAFT and interactive mode asks: "Would you like me to run `/craft` on your description first to sharpen the issue before drafting?"
 
 - If **yes** (or `--craft`): say so in the brief (step 7). The drafter runs it before step 8: it reads [reference/templates/story.md](reference/templates/story.md) for story-sized work, [reference/templates/bug.md](reference/templates/bug.md) for a bug, or [reference/templates/epic.md](reference/templates/epic.md) for the parent issue on the epic-sized path, substitutes `[user's description]` with the person's words from the brief **and** `[VISION]` with the full contents of `VISION.md`, runs `/craft` with the populated prompt, then drafts from the refined output. Substituting the entire Vision into the prompt is what lets the agent — or any model the prompt is sent to — anchor the draft on real criteria, real constraints, and real non-goals rather than guessing.
 - If **no**: continue with the original description
@@ -116,8 +110,7 @@ Story is the default. Most descriptions are story-sized — one deliverable that
 
 If any signals fire, surface a **soft prompt** — not a forced gate:
 
-In unattended mode, stop and name the signals. Ask the user to re-run with
-`--epic` or a narrower story description; scope shape is not safe to guess.
+In unattended mode, stop and name the signals. Ask the user to re-run with `--epic` or a narrower story description; scope shape is not safe to guess.
 
 > *"This sounds epic-sized — I'm seeing [name the signals: multiple phases / unrelated outcomes / a rollout shape]. Want to break it into stories under an epic, narrow this to one story-sized deliverable, or proceed as one story?"*
 
@@ -133,9 +126,7 @@ If no signals fire, skip silently and continue to step 7 as story-sized. The com
 
 **Story-sized path** (default / "no, it's one story" / "narrow to story") — continue to step 7 as normal. At step 14 (create issue), also search for parent-issue epics in the project (`uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "`): if any exist, ask "Link this story to an existing epic?" and if yes, set the parent after creation via `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. Legacy milestones — boards may still have them from before stride moved to parent-issue epics; if `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` returns any, offer them as a secondary option and use the `--project-milestone "<name>"` flag on `uv run .claude/tools/linear_cli.py issue create` instead.
 
-In unattended mode, create the story without a parent or legacy milestone.
-Linkage requires an explicit ID or a later deliberate update; never infer it
-from a fuzzy search result.
+In unattended mode, create the story without a parent or legacy milestone. Linkage requires an explicit ID or a later deliberate update; never infer it from a fuzzy search result.
 
 **Epic-sized path** (`--epic` / "break into epic") — follow [reference/epic-flow.md](reference/epic-flow.md): search for or create a parent issue, draft 1–3 sub-issues with `parentId` set, and position them on the backlog. <mark>Don't bundle all stories into one issue</mark> — each is its own sub-issue. (That reference also covers the legacy date-bound *milestone* alternative.)
 
@@ -153,8 +144,7 @@ Feature is the default. Most descriptions are feature-shaped — *"add / build /
 
 If any signals fire, surface a **soft prompt** — not a forced gate:
 
-In unattended mode, stop and name the signals. Ask the user to re-run with
-`--bug` or confirm a feature description; issue shape is not safe to guess.
+In unattended mode, stop and name the signals. Ask the user to re-run with `--bug` or confirm a feature description; issue shape is not safe to guess.
 
 > *"This sounds bug-shaped — I'm seeing [name the signals: e.g. 'silently' / 'fails to' / verb is 'fix']. Use the bug template (symptoms / repro / expected vs actual / suspected causes), or treat as a feature?"*
 
@@ -301,9 +291,7 @@ Judge each check against what that worktree will hold, wherever you run from.
 
 ### 10. Draft the issue
 
-Before drafting a card title or description in this step, read [Linear card
-language](reference/card-language.md). It applies to story, bug, epic, and
-sub-issue drafts.
+Before drafting a card title or description in this step, read [Linear card language](reference/card-language.md). It applies to story, bug, epic, and sub-issue drafts.
 
 <mark>**Read the linked template before drafting** — its sections are the source of truth, not this step's summary. Don't draft from memory or from the prose around the link; open the file and follow it.</mark>
 
@@ -342,8 +330,7 @@ Apply the priority, labels, and scope guidance from the decision rules above.
 
 ### 11. Cross-model feedback loop (optional)
 
-Skip this step in both modes unless the user explicitly requested
-cross-model feedback in the same invocation.
+Skip this step in both modes unless the user explicitly requested cross-model feedback in the same invocation.
 
 After drafting the issue, **Claude presents the draft** with its own assessment — what's strong, what could be better, any concerns about scope or feasibility. Then run the three-voice feedback loop (Claude → ChatGPT → Claude → User):
 
@@ -417,11 +404,7 @@ What each mode does:
 
 ### 14. Create the issue
 
-Write the drafted description to a file first and pass it with `--description
-@<file>` — the body is multi-line markdown, so it goes through a file, never an
-inline string ([why](reference/workflow.md#how-skills-talk-to-linear)).
-`linear_cli.py` accepts state names directly — no separate ID lookup — and
-accepts the project's name on `--project`:
+Write the drafted description to a file first and pass it with `--description @<file>` — the body is multi-line markdown, so it goes through a file, never an inline string ([why](reference/workflow.md#how-skills-talk-to-linear)). `linear_cli.py` accepts state names directly — no separate ID lookup — and accepts the project's name on `--project`:
 
 **Type label.** Every stride card carries exactly one type label ([`linear_labels.json`](linear_labels.json)) so its shape shows on the board: `Bug` for a bug-shaped draft (the bug-shape branch of step 6), `Story` for a standard story. The label is always first in `--labels`; any optional suggested labels follow it.
 
