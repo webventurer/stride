@@ -487,8 +487,7 @@ uv run .claude/tools/linear_cli.py issue create \
   --title "<from draft>" \
   --description @<draft-file> \
   --priority <0–4> \
-  --labels "<Bug|Story>[,suggested,labels]" \
- 
+  --labels "<Bug|Story>[,suggested,labels]"
 ```
 
 Capture the issue identifier (e.g. `PG-184`) from the JSON output. If the draft is a sub-issue of an existing epic, follow up with `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If sortOrder positioning is required, follow the ordering recipe in [reference/epic-flow.md](reference/epic-flow.md) (step 7).
