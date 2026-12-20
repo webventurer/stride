@@ -6,7 +6,7 @@ This guide covers how to connect Claude Code to Linear using a per-workspace API
 
 ## Quick reference
 
-**Prerequisites**: A Linear workspace and a `LINEAR_<WORKSPACE>_API_KEY` in `~/.env` (see the [install guide](/install)).
+**Prerequisites**: A Linear workspace and a `LINEAR_<WORKSPACE>_API_KEY` in `~/.env` (see the [install guide](https://webventurer.github.io/stride/install)).
 
 **Utility commands:**
 
@@ -39,7 +39,7 @@ stride's `/linear:*` skills reach Linear via the vendored `linear_cli.py` (in `.
 LINEAR_<WORKSPACE>_API_KEY=lin_api_...
 ```
 
-Get a key at [linear.app/settings/api](https://linear.app/settings/api). See the [install guide](/install) for the full prerequisite list.
+Get a key at [linear.app/settings/api](https://linear.app/settings/api). See the [install guide](https://webventurer.github.io/stride/install) for the full prerequisite list.
 
 **How Linear API keys are scoped:** Linear API keys are per workspace (per user, scoped to the workspace), not per team.
 
