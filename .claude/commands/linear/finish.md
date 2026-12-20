@@ -228,7 +228,7 @@ in interactive and unattended mode alike. It changes `VISION.md` itself and
 needs no sign-off. Post a one-line comment on the issue naming the gap, then
 continue once the trace plainly fits the changed Vision.
 
-#### When in doubt, ask
+#### When in doubt, treat it as no exact fit
 
 If the agent is genuinely uncertain whether any criterion plainly fits, fall
 back to **No exact fit** rather than auto-confirming. <mark>**A false silent
