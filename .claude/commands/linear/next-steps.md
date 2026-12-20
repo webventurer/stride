@@ -29,7 +29,7 @@ nothing else.
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it (`project` field in JSON)
-- If **not found**: list available projects (`uv run .claude/tools/linear_cli.py project list` — auth per [reference/workflow.md](reference/workflow.md)), ask the user to choose, then ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates that workspace. Save all five fields as `.stride.json`:
+- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, list its projects (`LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list` — auth per [reference/workflow.md](reference/workflow.md)) and ask the user to choose. Save all five fields as `.stride.json`:
 
   ```json
   {
