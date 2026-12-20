@@ -95,7 +95,7 @@ The slot store defaults to `work/slots` under the main checkout. The script find
 
 | Path | Holds |
 |:-----|:------|
-| `work/runs/<batch>/progress.md` | One row per job: holder name, model, branch, log path and state |
+| `work/runs/<batch>/progress.md` | A markdown table with one row per job: holder name, model, branch, log path and, in the last column, state. The launcher finds a row by its holder name and writes over its last cell |
 | `work/runs/<batch>/briefs/<holder name>.md` | Each job's brief |
 | `work/runs/<batch>/decisions.md` | One line for each decision the coordinator settled, as [step 5](#5-watch-and-check) sets out |
 | `work/runs/<batch>/logs/<holder name>.jsonl` | Each session's log, with its errors in `<holder name>.err` and a resumed session's log in `<holder name>.resume-<n>.jsonl` |
