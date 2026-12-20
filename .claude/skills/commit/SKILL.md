@@ -231,7 +231,7 @@ Both people and AI consistently miss formatting standards while focused on conte
 - Capitalize first word after colon ("Add" not "add")
 - Imperative mood ("Add" not "Added")
 - No period at end
-- Under 50 characters total
+- 50 characters or fewer in total
 
 ### Body rules
 

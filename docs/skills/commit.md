@@ -70,7 +70,7 @@ Draft the commit message and verify formatting.
 - Standard prefix used (`feat:`, `docs:`, `fix:`, `refactor:`, `style:`, `test:`, `build:`, etc.)
 - Subject capitalised after colon ("feat: Add feature" not "feat: add feature")
 - Imperative mood ("Add" not "Added" or "Adds")
-- Under 50 characters total
+- 50 characters or fewer in total
 - No period at end
 - Completes: "If applied, this commit will **[your subject]**"
 

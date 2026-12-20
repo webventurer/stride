@@ -447,7 +447,7 @@ Iterative refinement during step 8 leaves journey-shaped commits — "first atte
 
    When two groups change the same file, stage only this group's lines. Where `/tmp/squash-msg-<n>.txt` contains a fresh message written from the post-implementation understanding. The message describes **what the work is**, not how it got there.
 
-   - Use a Conventional Commits prefix (`feat:`, `fix:`, `docs:`, `refactor:`, etc.) and a single sentence subject under 50 characters
+   - Use a Conventional Commits prefix (`feat:`, `fix:`, `docs:`, `refactor:`, etc.) and a single sentence subject of 50 characters or fewer
    - The body explains *why* the change exists, in present tense, as if the work was right the first time
    - Drop "first attempt", "addressed feedback", "refactor of X", "WIP" — those describe the journey, not where you ended up
    - If the body needs bullets, list the substantive changes — not the iterations
