@@ -152,14 +152,3 @@ gh pr comment <number> --body-file <body-file>
 ### 11. Summary
 
 Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).
-
----
-
-## Error handling
-
-- Issue ID unresolvable → stop, ask the user
-- Issue not found in Linear → stop
-- No PR found → stop, suggest `/start`
-- No review comments → stop, nothing to fix
-- Uncommitted changes → stop, suggest `/commit`
-- Build fails → fix, re-validate, continue

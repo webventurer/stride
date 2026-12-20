@@ -108,7 +108,7 @@ Otherwise, read `VISION.md` from the repo root. If it's missing, stop and sugges
 
 ### 2. Parse arguments
 
-Extract the description and flags from `$ARGUMENTS`. Determine if `--research`, `--craft`, `--epic`, and/or `--bug` are present. (`--project` is parsed earlier in step 0 because project resolution and the Vision-check skip both depend on it.)
+Extract the description and flags from `$ARGUMENTS`. If there is no description, ask the user for one. Determine if `--research`, `--craft`, `--epic`, and/or `--bug` are present. (`--project` is parsed earlier in step 0 because project resolution and the Vision-check skip both depend on it.)
 
 If `--worktree` is passed, it's no longer valid here — error and stop: *"`--worktree` is now part of `/linear:start`. File the issue first, then `/linear:start <id> --worktree` from the new session."*
 
@@ -472,7 +472,7 @@ uv run .claude/tools/linear_cli.py issue create \
   --labels "<Bug|Story>[,suggested,labels]"
 ```
 
-Capture the issue identifier (e.g. `PG-184`) from the JSON output. If the draft is a sub-issue of an existing epic, follow up with `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If sortOrder positioning is required, follow the ordering recipe in [reference/epic-flow.md](reference/epic-flow.md) (step 7).
+If creating the issue fails, show the error and stop. Otherwise capture the issue identifier (e.g. `PG-184`) from the JSON output. If the draft is a sub-issue of an existing epic, follow up with `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If sortOrder positioning is required, follow the ordering recipe in [reference/epic-flow.md](reference/epic-flow.md) (step 7).
 
 Do not assign the issue unless the user explicitly requested it.
 
@@ -494,8 +494,3 @@ Then end the run with the receipt as one line:
 ```
 PG-184 Add a video section — <issue URL> — branch <gitBranchName from Linear>
 ```
-
-## Error handling
-
-- If `$ARGUMENTS` is empty or missing a description, ask the user for one
-- If issue creation fails, show the error and stop

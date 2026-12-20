@@ -77,7 +77,7 @@ If the issue is assigned to someone other than the current user, interactive
 mode warns and asks whether to proceed. Unattended mode stops rather than acting
 for another assignee.
 
-**If the argument is itself an epic** — its title starts `Epic: `, or `uv run .claude/tools/linear_cli.py list-by-parent <issue-UUID>` returns sub-issues — don't treat it as a single story. Follow [reference/epic-iteration.md](reference/epic-iteration.md) instead; on `main` it asks stride for the epic's batch, and on any other branch it drives the numbered steps below once per sub-issue, pausing at each PR.
+**If the argument is itself an epic** — its title starts `Epic: `, or `uv run .claude/tools/linear_cli.py list-by-parent <issue-UUID>` returns sub-issues — don't treat it as a single story. Follow [reference/epic-iteration.md](reference/epic-iteration.md) instead; on `main` it asks stride for the epic's batch, and on any other branch it drives the numbered steps below once per sub-issue, pausing at each PR. An epic with no sub-issues has nothing to work: say so and stop. When every sub-issue is already Done, report the epic is complete and close it as [epic iteration](reference/epic-iteration.md#e4-epic-complete) sets out.
 
 ### 2. Vision check, then move the card to Doing
 
@@ -445,7 +445,7 @@ Iterative refinement during step 8 leaves journey-shaped commits — "first atte
    git diff origin/main...HEAD --stat
    ```
 
-   Confirm the diff stat matches what was there before the squash (file changes preserved) and that the new commit count is ≤ the old count.
+   Confirm the diff stat matches what was there before the squash (file changes preserved) and that the new commit count is ≤ the old count. If it doesn't match, restore the original commits from the reflog and leave them as they are.
 
 **Reflog as recovery.** If anything goes wrong — or the user objects in step 19 — `git reflog` plus `git reset --hard <pre-squash-sha>` returns to the original commits.
 
@@ -559,24 +559,3 @@ If the user objects to a squash from step 14 ("don't squash these"), recover via
 
 The PR is the record. In interactive mode, diffity is where the real review
 happens first.
-
----
-
-## Error handling
-
-- Issue ID unresolvable → stop, ask the user
-- Issue not found in Linear → stop
-- Nothing changed since the card's last check record → skip the start check, say so and continue
-- Card start check raises only notes → post them in the check record and continue, in both modes
-- Card start check raises a stop → reword the card, list the changes in the check record and continue, in both modes; ask only when a fix would change the card's purpose or scope
-- Uncommitted changes → stop, suggest `/commit`
-- On `main` with no issue branch → create branch in step 6
-- No commits ahead of `main` → stop
-- Build fails → fix, re-validate, continue
-- Simplification reviewer proposes nothing → not an error, report and continue
-- Card check finds an unclear promise or nothing checkable → stop for the user, in both modes, unless the fix leaves behaviour as it is today and keeps every ask, or a late round's stop rule makes the unclear promise a note
-- PR already exists → not an error, show URL and continue
-- diffity missing or errors → skip the visual diff silently; the PR on GitHub is the diff surface, never a terminal `git diff`
-- Squash leaves the diff stat changed (file content drift) → abort the squash, restore via reflog, leave commits as-is
-- Epic argument with no sub-issues → tell the user the epic has no stories to iterate; nothing to do
-- Every sub-issue already Done → report the epic is complete, suggest closing it (see [epic-iteration](reference/epic-iteration.md))
