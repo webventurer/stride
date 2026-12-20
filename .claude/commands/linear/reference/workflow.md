@@ -81,7 +81,7 @@ stride sequences your work by setting each issue's position on the board — `/l
 
 If the view is sorted by **Priority**, **Created**, or **Updated** instead, Linear ignores the manual positions entirely, and stride's execution order looks scrambled — cards group by priority or date rather than the sequence you set. The fix is one setting: open the view's sort menu and choose **Manual**.
 
-Board sort is a per-view setting in Linear's UI, so stride can't set it for you — hence this note rather than an automated step.
+Stride sets a project's board to Manual itself. A team's board view has to be set by hand, because Linear's API can't set it.
 
 ## Commands
 
