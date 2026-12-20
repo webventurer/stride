@@ -308,7 +308,7 @@ git add <files-for-change-2>
 If a commit has a small error (typo, missed file) that belongs to the same logical change:
 
 ```bash
-git add .
+git add <files-for-this-change>
 .claude/hooks/do_commit.sh --amend --no-edit
 ```
 
