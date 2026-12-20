@@ -157,14 +157,14 @@ This requires an OpenRouter API key. See the [install guide](/install) for setup
 
 When you run `npx github:webventurer/stride`, the script (`bin/install.mjs`) does four things:
 
-1. **Copies files** into your project's `.claude/` directory — skills, commands, hooks, tools, and supporting docs. Never writes outside `.claude/`
-2. **Sets permissions** — makes hook scripts (`do_commit.sh`, `block_bare_git_commit.sh`, `block_bare_git_commit.py`) executable
-3. **Merges settings** — if you already have a `.claude/settings.json`, it asks before merging. If you say no, nothing is touched. If you don't have one, it creates a minimal config with the commit hook wired up
+1. **Copies files** into your project's `.claude/` directory — skills, commands, hooks, tools, and supporting docs. It also adds a stride section to your `.gitignore`, and with `--agent codex` it generates `.codex/`
+2. **Sets permissions** — makes the hook scripts executable
+3. **Merges settings** — if you already have a `.claude/settings.local.json`, it asks before merging. If you say no, the file is not touched. If you don't have one, it creates one that blocks bare `git commit`, sends the design principles with every prompt and denies the Linear MCP tools
 4. **Prints a summary** — shows what was installed and which commands are available
 
 The merge is additive — it adds stride's hooks alongside your existing config using a deep merge with deduplication. It never removes or overwrites your existing settings.
 
-**If something goes wrong:** the script only writes under `.claude/`. Run `stride-uninstall` or delete the installed subdirs to remove everything. There are no global side effects.
+**If something goes wrong:** the script only writes inside your project. Run `stride-uninstall` or delete the installed subdirs to remove everything. There are no global side effects.
 
 ## Customising
 
@@ -175,9 +175,9 @@ The "no lock-in" promise means you can change anything. Here's what's safe to ed
 | Commit prefixes | Yes | Edit `.claude/skills/commit/SKILL.md` — change the prefix table |
 | Commit message rules | Yes | Edit `SKILL.md` and `WORKFLOW.md` — your rules, your standards |
 | Linear command behaviour | Yes | Edit files in `.claude/commands/linear/` — each command is a standalone markdown file |
-| Hook scripts | Yes | Edit or remove scripts in `.claude/hooks/` — update `settings.json` to match |
+| Hook scripts | Yes | Edit or remove scripts in `.claude/hooks/` — update `.claude/settings.local.json` to match |
 | Foundational docs | Yes | Edit `.claude/stride/docs/` — these shape the agent's understanding |
-| Settings deny list | Yes | Add your own deny rules to `.claude/settings.json` |
+| Settings deny list | Yes | Add your own deny rules to `.claude/settings.local.json` |
 | Adding new skills | Yes | Create a new directory under `.claude/skills/` with a `SKILL.md` — Claude Code auto-discovers it |
 
 **Pulling upstream updates:** there's no automatic upgrade path. If you want to pick up changes from stride, re-run the install script — it will overwrite files but won't remove your additions. For heavy customisation, fork the repo and maintain your own version.
