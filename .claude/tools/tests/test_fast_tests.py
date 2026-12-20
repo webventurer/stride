@@ -22,6 +22,7 @@ sys.path.insert(0, str(TOOLS_DIR))
 import fast_tests  # noqa: E402
 
 SAMPLES = TOOLS_DIR.parent.parent / "test" / "fixtures" / "fast-tests"
+SYSTEM_PYTHON = Path("/usr/bin/python3")
 RUNS = 2
 HAS_XDIST = importlib.util.find_spec("xdist") is not None
 
@@ -131,6 +132,32 @@ def test_the_slow_files_are_left_out_of_the_everyday_run_and_back_in_the_full_on
 
     assert everyday == ["edition/test_orders.py"]
     assert full == ["edition/test_orders.py", "edition/test_share_sync.py"]
+
+
+@pytest.mark.skipif(not SYSTEM_PYTHON.exists(), reason="no system Python")
+def test_the_files_command_runs_on_the_system_python(tmp_path):
+    write_tests(tmp_path / "edition", test_orders="")
+    (tmp_path / "speed.json").write_text("{}")
+    script = TOOLS_DIR / "fast_tests.py"
+
+    arguments = ["--speed-file", "speed.json", "edition/test_*.py"]
+    result = subprocess.run(
+        [SYSTEM_PYTHON, script, "files", *arguments],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.stdout.split() == ["edition/test_orders.py"], result.stderr
+
+
+def test_the_files_command_leaves_hidden_folders_alone(tmp_path):
+    write_tests(tmp_path / "edition", test_orders="")
+    write_tests(tmp_path / ".venv" / "foo", test_bar="")
+
+    files = fast_tests.select_files(["**/test_*.py"], SPEED, tmp_path, {})
+
+    assert files == ["edition/test_orders.py"]
 
 
 def test_a_run_past_the_limit_fails_names_the_ten_slowest_and_the_skill(tmp_path, capsys):
