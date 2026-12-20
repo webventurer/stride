@@ -32,6 +32,18 @@ When two steps follow the same logic, write the logic once and list only what di
 
 Say it in fewer words, one idea to a sentence. A sentence that holds several conditions is easy to misread, so turn it into a short list.
 
+### Move a long part most runs skip to its own page
+
+When a block of a command only matters on some runs, such as an optional mode or a rare branch, move it to its own page. Leave one line in the step that says when to open it. Every run that skips the block then reads less, even when only one command uses it.
+
+It moves only when all three hold:
+
+- **Most runs skip it.** A block every run needs stays, because a link then costs an extra file to open.
+- **It stands on its own.** It makes sense without the steps around it.
+- **It is long.** A paragraph or two stays where it is.
+
+**Example.** Step 11 of `/linear:plan-work`, the ChatGPT review loop, runs only when the person asks for it. Its 330 words belong on their own page, so every other run skips them.
+
 ## Repeated text
 
 ### Look for three or more copies
