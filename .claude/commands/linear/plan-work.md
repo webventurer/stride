@@ -4,7 +4,7 @@ description: Draft a Linear story, epic, or bug anchored to a Vision outcome, be
 
 # Plan work and create a Linear issue
 
-Accepts a description and optional flags: `/plan-work --research --craft --epic --bug --project <name> "add error handling to API calls"`. With `--epic`, it skips size-sensing and goes straight to the parent-issue flow. With `--bug`, it skips shape-sensing and drafts straight to the bug template. With `--project`, it files the issue against a different Linear project and skips the Vision check (for quick adds when the target repo isn't cloned locally).
+Accepts a description and optional flags: `/plan-work --research --craft --epic --bug --project <name> "add error handling to API calls"`.
 
 Read [unattended mode](reference/unattended.md) after resolving `.stride.json`.
 Unattended mode skips optional refinement and approval prompts, but never drafts
@@ -21,38 +21,26 @@ past duplicate, scope, project, or Vision ambiguity.
 - `--craft` — auto-run CRAFT prompt refinement without asking (skips the interactive prompt in step 4)
 - `--epic` — skip size-sensing and go straight to the epic-sized parent-issue flow (see step 5). Pass this when you already know the description is a named initiative with multiple stories.
 - `--bug` — skip shape-sensing and draft straight to the bug template (see step 6). Pass this when you already know the description is a bug report (symptoms + repro + gap), not a feature request.
-- `--project <name>` — file the issue against the named Linear project instead of the current repo's `.stride.json`. Skips the Vision check entirely (the current repo's Vision doesn't apply to another project's work). Use this for quick cross-project adds when the target project's repo isn't cloned locally. The target project must exist in Linear; mistyped names fail fast at step 0.
+- `--project <name>` — file the issue against the named Linear project instead of the current repo's `.stride.json` (step 0), and skip the Vision check (step 1). Use this for quick cross-project adds when the target project's repo isn't cloned locally.
 
 ## Decision rules
 
 ### Anchoring
 
-- **Vision is the anchor** (within-project mode): every issue must trace back to a Vision outcome. The draft's reader's half must name which Vision outcome the issue serves on its "Serves:" line. If it can't, ask the user to choose: **grow the Vision, or drop the issue as out of scope**. Growing the Vision is [`/vision-evolve`](../../skills/vision-evolve/SKILL.md)'s job: it words the change here and writes it nowhere, and the card carries it (step 10). Before either path, see [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) — a strained trace is itself a signal that often resolves with a revision rather than a Vision evolution. Don't draft past this prompt. **Cross-project mode** (`--project` flag) skips this rule entirely — the current repo's Vision doesn't apply to another project's work; full Vision anchoring happens later when the target project's `/linear:start` picks up the issue.
 - One issue = one deliverable. If the description contains "and" connecting unrelated outcomes, split. When new work surfaces during an in-flight issue, see [*new issue, not new scope*](https://github.com/webventurer/stride/blob/main/docs/patterns/new-issue-not-new-scope.md) — file the new work separately rather than expanding the current issue's scope.
 - Default to the smallest issue that moves something forward. If the user's description is broad, propose a focused first issue plus follow-ups.
 - **When proposing multiple follow-ups, order them by Vision alignment** — see [reference/align-to-vision.md](reference/align-to-vision.md). The follow-up advancing the least-progressed Success criterion sits first.
-
-### Defaults & modes
-
-- **Story is the default; epic when warranted**: most descriptions are story-sized (one deliverable, ships as one PR), and stride defaults to that without asking. Epic-sized work (a named initiative with multiple stories) is reached two ways — the `--epic` flag, or size-sensing surfacing a soft prompt when epic-shape signals fire (see step 5). Epic-sized work becomes a parent issue with sub-issues for each story; story-sized work becomes an issue, optionally linked to an existing epic via `parentId`.
-- **Epic title prefix**: epic-sized parent issues use `Epic: <stakeholder outcome>` as their title — the prefix makes the scope visible at a glance on the kanban board, and the post-colon part still follows the stakeholder-outcome rule. Example: `Epic: Bulk/Batch Blog Processing (parallel article pipeline)`.
-- **Feature is the default; bug when warranted**: most descriptions are feature-shaped (*"add / build / ship X"*) and use the story template — that's the default without asking. Bug-shaped work (*"X is broken / fails / silently no-ops"*) is reached two ways — the `--bug` flag, or shape-sensing surfacing a soft prompt when bug-shape signals fire (see step 6). Bug-shaped work uses [bug.md](reference/templates/bug.md) — symptoms / repro / expected vs actual / suspected causes as first-class sections, instead of burying diagnosis under story-shaped sections. Shape and size are independent: a feature can be story- or epic-sized, and so can a bug.
 
 ### Drafting style
 
 - Titles are imperative and start with a verb (Add, Fix, Replace, Remove…). Avoid "Investigate" unless the outcome genuinely is a report, not a code change.
 - Titles describe the outcome a stakeholder would recognise — what changes from their perspective — not the implementation. *"Background jobs run reliably after the first one"*, not *"Reset Tortoise globals between RQ jobs"*. Infrastructure exception: when there's no user-visible outcome, name the *system behaviour* that changes (e.g. "Linter accepts 100-char lines"), not the file that changes. See `docs/reference/issue-template.md` for the canonical rule and examples.
+- **Epic title prefix**: epic-sized parent issues use `Epic: <stakeholder outcome>` as their title — the prefix makes the scope visible at a glance on the kanban board, and the post-colon part still follows the stakeholder-outcome rule. Example: `Epic: Bulk/Batch Blog Processing (parallel article pipeline)`.
 - Card bodies describe the behaviour the user or caller sees, not the internal mechanism — see [Linear card language](reference/card-language.md#explain-the-solution-before-the-implementation). Implementation detail appears only where a constraint forces it.
 - Titles use plain language — no bare jargon or stride-internal vocabulary. The [`/clear-speak` skill](../../skills/clear-speak/SKILL.md) is stride's canonical standard for what counts as jargon and how to replace it.
 - Labels are optional — suggest at most 3, only when clearly relevant. Prefer no labels over speculative ones.
 - Priority defaults to Medium. Only upgrade if the user says it's urgent or the description implies user-facing impact (breakage, a time-sensitive launch, etc.).
 - The code check and research mode exist to improve the draft, not to produce an audit. In the draft, summarise patterns, don't catalogue the repo.
-
-### Process
-
-- Duplicate handling is two-tier: exact/near-exact → interactive mode warns and asks; unattended mode stops. Similar/related → mention briefly and continue.
-- A story or bug card is created as soon as every check passes, without showing the draft; [step 13](#13-show-the-draft-only-when-something-is-open) says when something is open and what each mode does. The epic-sized path keeps its draft and approval.
-- Never assign the issue unless the user explicitly asks.
 
 ## Steps
 
@@ -106,7 +94,7 @@ Handle results in two tiers:
 
 <mark>**When `--craft` is present, always run CRAFT before research. Never skip this step.**</mark> The user passes `--craft` to sharpen their description into a clearer prompt — skipping it means research works from a vaguer input than intended.
 
-If `--craft` flag is present, run CRAFT automatically. Without the flag,
+Without the flag,
 unattended mode skips CRAFT and interactive mode asks: "Would you like me to
 run `/craft` on your description first to sharpen the issue before drafting?"
 
@@ -334,6 +322,8 @@ sub-issue drafts.
 >
 > Which one?"
 
+Before either path, see [*revise, don't stretch*](https://github.com/webventurer/stride/blob/main/docs/patterns/revise-dont-stretch.md) — a strained trace is itself a signal that often resolves with a revision rather than a Vision evolution.
+
 Don't draft past the user's answer. The Vision is the project's stated purpose; an issue that doesn't serve it is either out of scope or a sign the Vision needs updating.
 
 **A card that needs a Vision change carries it.** Edit no `VISION.md` and copy nothing to Linear. "Serves:" quotes the brief's new line word for word, and the template's `### Vision change` section repeats it, with the line or lines it replaces. An epic carries the section, and so does every story under it that serves the line, as does any other card planned in this run that needs the same line.
@@ -427,7 +417,6 @@ What each mode does:
 
 ### 14. Create the issue
 
-Only after every check passes and [step 13](#13-show-the-draft-only-when-something-is-open) leaves nothing open, after interactive approval, or on the epic-sized path after its approval (in unattended mode, after showing it for the record).
 Write the drafted description to a file first and pass it with `--description
 @<file>` — the body is multi-line markdown, so it goes through a file, never an
 inline string ([why](reference/workflow.md#how-skills-talk-to-linear)).
