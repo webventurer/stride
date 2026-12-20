@@ -84,6 +84,8 @@ If the change starts crossing files non-trivially or the diff outgrows one termi
 
 Run the project's required checks, build and tests locally. Fix failures and re-run until clean. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
 
+Then commit anything uncommitted with `/commit`.
+
 ### 5. Review — open the PR, then gate
 
 Show the full diff and the commit log in the terminal:
@@ -120,7 +122,7 @@ surface. Follow the launch procedure in
 
 Interactive mode then surfaces the URL with the gate prompt: **"PR: \<url\> — ship it? (say `ship` / `ship it` / `quick` / `jfdi` / `go`, or tell me what to change.)"**
 
-If the user requests changes, make them, re-validate (step 4), push to the same PR (`git push`, or `--force-with-lease` after a squash), and show the updated diff. Repeat until they say a ship phrase. <mark>**Opening the PR is reversible; the merge is not. Until a ship phrase, do nothing irreversible — above all, no merge.**</mark>
+If the user requests changes, make them, re-validate and commit (step 4), push to the same PR (`git push`, or `--force-with-lease` after a squash), and show the updated diff. Repeat until they say a ship phrase. <mark>**Opening the PR is reversible; the merge is not. Until a ship phrase, do nothing irreversible — above all, no merge.**</mark>
 
 ### 6. Check scope, trace Vision, then merge
 
