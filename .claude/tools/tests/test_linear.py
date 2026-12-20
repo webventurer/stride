@@ -6,7 +6,7 @@ network access. Live behaviour is exercised by driving a real /linear:*
 cycle, not from here.
 
 Run with:
-    python -m pytest .claude/tools/tests/test_linear_cli.py
+    pnpm test:py
 """
 
 import io
