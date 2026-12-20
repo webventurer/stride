@@ -46,6 +46,11 @@ class UnsupportedReport(Exception):
 
 
 def parse_report(path):
+    if not Path(path).exists():
+        raise UnsupportedReport(
+            "The test command wrote no report. "
+            "Check that it ran and that it contains {report}."
+        )
     text = Path(path).read_text()
     start = text.lstrip()[:1]
     try:

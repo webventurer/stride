@@ -119,6 +119,16 @@ def test_a_report_it_cannot_read_says_so_and_changes_nothing(capsys):
     assert "is not a report this script reads" in capsys.readouterr().err
 
 
+def test_it_says_so_when_the_command_wrote_no_report(tmp_path, capsys):
+    speed_file = tmp_path / "speed.json"
+    speed_file.write_text("{}")
+
+    status = fast_tests.main(["run", "--speed-file", str(speed_file), "--command", "true"])
+
+    assert status == fast_tests.UNSUPPORTED_STATUS
+    assert "wrote no report" in capsys.readouterr().err
+
+
 def test_the_github_limit_applies_when_ci_is_set_and_the_mac_limit_when_it_is_not():
     assert fast_tests.budget_for(SPEED, {"CI": "true"}) == 60
     assert fast_tests.budget_for(SPEED, {}) == 30
