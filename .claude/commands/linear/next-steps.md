@@ -105,16 +105,17 @@ If there are open PRs, show them:
 | PR | Title | Branch | Review | Action |
 |:---|:------|:-------|:-------|:-------|
 
-For each PR, check for unaddressed review feedback:
+For each PR, count the review threads nobody has resolved:
 
 ```bash
-gh api repos/{owner}/{repo}/pulls/<number>/reviews --jq '[.[] | select(.state == "CHANGES_REQUESTED")] | length'
-gh api repos/{owner}/{repo}/pulls/<number>/comments --jq 'length'
+gh api graphql -F owner='{owner}' -F repo='{repo}' -F number=<number> \
+  -f query='query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) { reviewThreads(first: 100) { nodes { isResolved } } } } }' \
+  --jq '[.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)] | length'
 ```
 
 Classify each PR:
 
-- **Needs fix** — has `CHANGES_REQUESTED` or unresolved review comments → recommend `/fix <issue-id>`
+- **Needs fix** — `reviewDecision` is `CHANGES_REQUESTED`, or a review thread is unresolved → recommend `/fix <issue-id>`
 - **Needs review** — `reviewDecision` is not `APPROVED` and no feedback yet → waiting on reviewers
 - **Approved** — ready to merge → recommend `/finish <issue-id>`
 
