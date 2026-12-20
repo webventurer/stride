@@ -203,7 +203,7 @@ shape of the work.
 A user running `/linear:plan-work` and answering "epic-sized" gets a parent issue with full body, `Epic: ` prefix in the title, and N sub-issues nested under it on the kanban board.
 
 ### What we agreed
-Use the `Epic: ` title prefix as the single signal for "this is a parent-issue epic" — no Epic label, no extra metadata. Keeps the detection deterministic and the convention visible at a glance.
+Use the `Epic: ` title prefix as the signal commands read for "this is a parent-issue epic". The `Epic` type label only shows its shape on the board. Keeps the detection deterministic and the convention visible at a glance.
 
 ### What we won't touch
 - Migrating existing milestone-based epics — leave them as-is
