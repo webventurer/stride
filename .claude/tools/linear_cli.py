@@ -61,6 +61,7 @@ from linear import (  # noqa: E402
     list_team_states,
     list_teams,
     list_todo_cards,
+    looks_like_uuid,
     milestone_open_issues,
     min_backlog_sort_order,
     parallel_session_limit,
@@ -844,8 +845,10 @@ def milestone_id_for_create(
     project_id: str | None,
     name: str | None,
 ) -> str | None:
-    if not (name and project_id):
-        return None
+    if not name or looks_like_uuid(name):
+        return name
+    if not project_id:
+        raise click.ClickException("--project-milestone needs --project")
     for milestone in list_milestones(project_id):
         if milestone["name"] == name:
             return milestone["id"]

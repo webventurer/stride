@@ -2377,6 +2377,17 @@ def run_issue_archive(lookup: dict, archive: dict):
     return result, mock
 
 
+def test_milestone_id_for_create_takes_a_uuid():
+    uuid = "12345678-1234-1234-1234-123456789abc"
+
+    assert linear_cli.milestone_id_for_create("key", "project", uuid) == uuid
+
+
+def test_milestone_id_for_create_needs_a_project_for_a_name():
+    with pytest.raises(linear_cli.click.ClickException, match="--project"):
+        linear_cli.milestone_id_for_create("key", None, "Foo")
+
+
 def test_cli_reports_a_linear_failure_in_one_line():
     failure = LinearError("No Linear credentials")
     with patch("linear_cli.bearer_token", side_effect=failure):
