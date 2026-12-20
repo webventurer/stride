@@ -37,7 +37,7 @@ your-project/
     │       ├── plan-work.md # Create + refine issues
     │       ├── next-steps.md# Show priorities
     │       └── ...          # Five more, plus reference docs
-    ├── docs/                # Foundational knowledge
+    ├── stride/docs/         # Foundational knowledge
     │   ├── concepts/        # Core ideas (atomicity, SRP)
     │   ├── patterns/        # Reusable approaches (git patterns)
     │   └── principles/      # Guiding rules
@@ -49,7 +49,7 @@ your-project/
 
 ## The three layers
 
-### 1. Knowledge (`.claude/docs/`)
+### 1. Knowledge (`.claude/stride/docs/`)
 
 Foundational concepts the agent needs to understand *why* things work a certain way. The commit skill references `atomic-git-commits.md` as required reading — without it, the agent would follow rules without understanding the reasoning behind them.
 
@@ -179,7 +179,7 @@ The "no lock-in" promise means you can change anything. Here's what's safe to ed
 | Commit message rules | Yes | Edit `SKILL.md` and `WORKFLOW.md` — your rules, your standards |
 | Linear command behaviour | Yes | Edit files in `.claude/commands/linear/` — each command is a standalone markdown file |
 | Hook scripts | Yes | Edit or remove scripts in `.claude/hooks/` — update `settings.json` to match |
-| Foundational docs | Yes | Edit `.claude/docs/` — these shape the agent's understanding |
+| Foundational docs | Yes | Edit `.claude/stride/docs/` — these shape the agent's understanding |
 | Settings deny list | Yes | Add your own deny rules to `.claude/settings.json` |
 | Adding new skills | Yes | Create a new directory under `.claude/skills/` with a `SKILL.md` — Claude Code auto-discovers it |
 
