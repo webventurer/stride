@@ -107,7 +107,7 @@ All tests are pure-function or `requests.post`-mocked — they run
 without network access:
 
 ```bash
-python -m pytest .claude/tools/tests/test_linear.py
+pnpm test:py
 ```
 
 ## `openrouter_cli.py`
