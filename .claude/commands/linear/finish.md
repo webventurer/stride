@@ -432,7 +432,7 @@ Then:
 5. On `y`, write whichever differs (`--content @/tmp/<identifier>/VISION.md` reads the file directly — no shell quoting in the path ([why](reference/workflow.md#how-skills-talk-to-linear)); the subtitle is a short single-line field, so it stays inline):
    ```bash
    uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @/tmp/<identifier>/VISION.md
-   uv run .claude/tools/linear_cli.py project update <project-id> --description "<tagline-from-step-3>"
+   uv run .claude/tools/linear_cli.py project update <project-id> --description "<tagline-from-sub-step-3>"
    ```
    On `n`: skip the writes and continue to step 16.
 

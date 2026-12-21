@@ -229,7 +229,7 @@ Branch priority:
 3. Linear `gitBranchName`
 4. Fallback pattern: `feature/<issue-id>-<slug>`
 
-If already on the correct branch (resuming inside a worktree set up earlier with `--worktree`), skip to step 7.
+If already on the correct branch (resuming inside a worktree set up earlier with `--worktree`), skip to step 8.
 
 **If `--worktree` was passed**, don't create the branch inline — the worktree creates it. Skip the inline checkout; the worktree setup in step 7 handles branch creation (see [worktree setup](reference/worktree.md#setup)).
 
@@ -239,7 +239,7 @@ Otherwise, create the branch inline from the remote's `main` ([clean start](refe
 git switch -c <branch> origin/main
 ```
 
-Continue to step 7.
+Continue to step 8 (step 7 runs only with `--worktree`).
 
 ### 7. Set up the worktree
 
