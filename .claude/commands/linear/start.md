@@ -245,7 +245,7 @@ Continue to step 8 (step 7 runs only with `--worktree`).
 
 Only when `--worktree` was passed. The card is already in Doing from step 2.
 
-Set up the worktree now and hand off — follow [worktree setup](reference/worktree.md#setup). It creates the worktree, prints the handoff, and **exits before step 8**; the fresh `claude` session resumes from there (re-running `/linear:start <issue-id>` without the flag picks up at step 6 already on the branch).
+Set up the worktree now and hand off — follow [worktree setup](reference/worktree.md#setup). It creates the worktree, prints the handoff, and **exits before step 8**; the fresh `claude` session resumes from there (re-running `/linear:start <issue-id>` without the flag runs steps 1 to 5 again, then step 6 finds it already on the branch and skips to step 8).
 
 ### 8. Plan, then implement
 

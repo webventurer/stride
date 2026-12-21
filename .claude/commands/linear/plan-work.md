@@ -373,7 +373,7 @@ On the epic-sized path, show the full draft and ask for explicit approval before
 
 On the story and bug path, the draft is not shown. Something is **open** only when it is a decision that belongs to the person:
 
-- a near-duplicate, a Vision ambiguity, or an epic-shaped or bug-shaped description that step 5 or 6 raised as a question (an explicit `--epic` or `--bug` flag skips that question, so it isn't open) (steps 1, 3, 5, 6, 10)
+- a near-duplicate, a Vision ambiguity, or an epic-shaped or bug-shaped description that step 5 or 6 raised as a question (an explicit `--epic` or `--bug` flag skips that question, so it isn't open) (steps 3, 5, 6, 10)
 - a case that doesn't move the needle (step 8)
 - a quick-sized case (step 8)
 - a requested fix the code check rules out (step 8)
