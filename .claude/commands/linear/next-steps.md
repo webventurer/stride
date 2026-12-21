@@ -29,50 +29,15 @@ nothing else.
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it (`project` field in JSON)
-- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, list its projects (`LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list` — auth per [reference/workflow.md](reference/workflow.md)) and ask the user to choose. Save all five fields as `.stride.json`:
-
-  ```json
-  {
-    "project": "<chosen-project-name>",
-    "api_key_env": "LINEAR_<WORKSPACE>_API_KEY",
-    "focus": "outcome",
-    "unattended": false,
-    "parallel-sessions": 3
-  }
-  ```
-
-  Then check the repo's `.gitignore` — if `.stride.json` isn't listed, append it. The `focus` field sets the default output abstraction — `"outcome"` is the default; see [reference/output-focus.md](reference/output-focus.md) for the accepted values. The `unattended` field defaults to `false`; see [reference/unattended.md](reference/unattended.md). The `parallel-sessions` field defaults to `3`: the most cards stride runs at once; see [recovery/backfill-parallel-sessions-field.md](recovery/backfill-parallel-sessions-field.md).
-
-  Then set the chosen project's board to Manual ordering, so stride's `sortOrder` pins show from the first card (the call is idempotent):
-
-  ```bash
-  uv run .claude/tools/linear_cli.py project get "<chosen-project-name>"
-  uv run .claude/tools/linear_cli.py set-project-view-manual <project-id>
-  ```
+- If **not found**: [pin the repo to a project](reference/pin-project.md) first
 
 Use the resolved project name for all Linear API calls in this command.
 
 ### 1. Vision check
 
-Vision is the guiding light for ranking — without it, recommendations drift from the project's stated purpose. Before fetching candidates, check that one exists.
+Vision is the guiding light for ranking — without it, recommendations drift from the project's stated purpose.
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:next-steps needs a Vision to rank candidates against
-  — without one, recommendations drift from the project's
-  stated purpose.
-
-  Run /vision first, then re-run /linear:next-steps.
-  ```
-
-  Do not rank candidates against a project with no anchor.
-
-- **If present**: read the full file and load its Success criteria as context for step 7 (Recommend next actions).
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:next-steps`, and tell the user why the command needs one. If it's there, load it in full: its Success criteria guide the recommendations in step 7.
 
 ### 2. Fetch data (all calls in parallel)
 

@@ -34,16 +34,7 @@ The atomic principle is about logical cohesion; the commit should represent one 
 
 ### Common AI atomicity mistakes
 
-AI assistants frequently group files into commits based on the wrong criteria. These are **not** valid reasons for combining changes into one commit:
-
-- **Modified in the same session** - Files changed during one conversation are not automatically one atomic commit. Each logical change gets its own commit regardless of when it was made.
-- **Sharing a prefix** - Using `docs:` on two unrelated documentation changes does not make them atomic. The prefix describes the type; atomicity requires a shared logical purpose.
-- **Requested as one task** - Being asked "update the docs and fix the bug" is two tasks and two commits, even though it was one instruction.
-- **Touching the same area** - Editing three files in `src/auth/` for different reasons is three commits, not one "auth changes" commit.
-- **"While I was in there" changes** - Noticing a typo while fixing a bug does not make the typo part of the bug fix. Separate commits.
-- **Moved and edited together** - Renaming or moving a file is its own commit. Editing its contents at the same time destroys git's ability to see it as a move, so the history of the file is lost. See [moving or renaming files](#moving-or-renaming-files).
-
-**The test**: If you removed any file from the commit, would the remaining files still represent the same complete logical change? If removing a file leaves a hole, it belongs. If removing a file leaves a perfectly coherent commit, it does not belong.
+The [commit skill's list of mistakes](../../../../skills/commit/SKILL.md#common-ai-atomicity-mistakes) names the wrong reasons for combining changes into one commit, and its [coherence test](../../../../skills/commit/SKILL.md#the-coherence-test) says which files belong. See also [moving or renaming files](#moving-or-renaming-files).
 
 ## Commit prefixes
 

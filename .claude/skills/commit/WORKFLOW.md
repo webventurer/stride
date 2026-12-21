@@ -170,7 +170,7 @@ This is a dedicated pass because of [content focus blindness](SKILL.md#content-f
 
 <mark>**Before looking at the diff, ask: "What is the user trying to accomplish?"**</mark>
 
-The diff tells you *what changed*. The user's intent tells you *why*. The commit message should reflect the purpose, not the mechanics.
+The diff tells you *what changed*. The user's intent tells you *why*. The commit message should reflect the purpose, not the mechanics. The commit log should read like a story of what was accomplished, not a changelog of file operations.
 
 | Trap | Example | Fix |
 |:-----|:--------|:----|
@@ -183,7 +183,7 @@ The diff tells you *what changed*. The user's intent tells you *why*. The commit
 ### Subject line checklist (50 chars max)
 
 - [ ] **No "and" in the subject** — if present, split into separate commits ([the "and" test](SKILL.md#the-and-test)) — **AI frequently misses this**
-- [ ] **Standard prefix used** (feat:, docs:, fix:, refactor:, style:, test:, build:, etc.) — **AI frequently misses this**
+- [ ] **Standard prefix used**, lowercase (feat:, docs:, fix:, refactor:, style:, test:, build:, etc.) — **AI frequently misses this**
 - [ ] **Subject capitalized after colon** ("feat: Add feature" not "feat: add feature")
 - [ ] **Imperative mood** ("Add" not "Added" or "Adds")
 - [ ] **50 characters or fewer** in total

@@ -55,7 +55,7 @@ Interactive mode merges **only** when you say an explicit ship phrase: **`ship`,
 
 ### 1. Vision check
 
-Read `VISION.md` from the repo root. If missing, stop and suggest `/vision` (same hard gate as the other commands). If present, load the full Success criteria — step 6 traces the change against them.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`. If it's there, load it in full: step 6 traces the change against its Success criteria.
 
 ### 2. Find the change
 
@@ -122,7 +122,7 @@ surface. Follow the launch procedure in
 
 Interactive mode then surfaces the URL with the gate prompt: **"PR: \<url\> — ship it? (say `ship` / `ship it` / `quick` / `jfdi` / `go`, or tell me what to change.)"**
 
-If the user requests changes, make them, re-validate and commit (step 4), push to the same PR (`git push`, or `--force-with-lease` after a squash), and show the updated diff. Repeat until they say a ship phrase. <mark>**Opening the PR is reversible; the merge is not. Until a ship phrase, do nothing irreversible — above all, no merge.**</mark>
+If the user requests changes, make them, re-validate and commit (step 4), push to the same PR (`git push`, or `--force-with-lease` after a squash), and show the updated diff. Repeat until they say a ship phrase. <mark>**Opening the PR is reversible; the merge is not. Until a ship phrase, do nothing irreversible — above all, no merge.**</mark> If they abandon the change, leave the open PR and the pushed branch for them to close or resume.
 
 ### 6. Check scope, trace Vision, then merge
 
@@ -172,7 +172,7 @@ File the card now, or delay to bundle with more changes? (file / delay)
   # ...repeat issue attach for each PR in the bundle
   ```
 
-  Resolve the project from `.stride.json` and the team key from `uv run .claude/tools/linear_cli.py team list`. The PR links make the Linear ↔ git ↔ PR trail whole even though the branch carried no issue ID. Clear the pending bundle once filed.
+  Resolve the project from `.stride.json` and the team key from `uv run .claude/tools/linear_cli.py team list`. The PR links make the Linear ↔ git ↔ PR trail whole even though the branch carried no issue ID. Clear the pending bundle once filed. If creating the card or attaching a PR fails, say so and run this step again with the bundle intact: the PR has already merged.
 
 ### 8. Clean up
 
@@ -193,15 +193,3 @@ Display:
 - Build: passed
 - Branch: deleted
 - Vision: the criterion the change serves (from step 6)
-
----
-
-## Error handling
-
-- `VISION.md` missing → stop, suggest `/vision`
-- Uncommitted changes on `main` → branch + `/commit` before shipping (never ship from `main`)
-- Build/tests fail → fix before shipping; never merge red
-- No ship phrase given in interactive mode → never merge; keep iterating. The PR opened at step 5 stays open (reversible) — if the user abandons the flow, the open PR and pushed branch are theirs to close or resume; quick doesn't auto-close them
-- Vision drift → tend the Vision with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md), re-check, then continue
-- Change outgrew a one-scroll diff → stop, suggest `/linear:plan-work`
-- `uv run .claude/tools/linear_cli.py issue create` / `attach` fails after merge → surface it; the PR is already merged, so re-running the file step (with the bundle intact) recovers the card

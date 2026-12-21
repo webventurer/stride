@@ -32,12 +32,19 @@ describe("config defaults", () => {
   });
 
   it("writes parallel-sessions into every new .stride.json", () => {
+    const page = read(".claude/commands/linear/reference/pin-project.md");
+
+    ok(page.includes('"parallel-sessions": 3'));
+  });
+
+  it("sends every command that pins a repo to the one page", () => {
     for (const path of [
       ".claude/commands/linear/plan-work.md",
       ".claude/commands/linear/next-steps.md",
+      ".claude/commands/linear/update-vision.md",
       ".claude/commands/linear/reference/create-project.md",
     ]) {
-      ok(read(path).includes('"parallel-sessions": 3'), path);
+      ok(read(path).includes("pin-project.md)"), path);
     }
   });
 

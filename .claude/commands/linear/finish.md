@@ -318,7 +318,7 @@ Now that any worktree is gone, the branch can be deleted. As a `/parallel-sessio
 
 It fetches, deletes the branch only when its work is on `origin/main`, detaches the worktree at the branch's own commit first, and prints `deleted` or `kept: <reason>`. It doesn't depend on step 10a: a main checkout left alone makes no difference. When it prints `kept: <reason>`, name the branch and the reason in step 17's summary and in the message to the coordinator, and carry on. Nothing force-deletes a branch.
 
-- **Local**, for a run that isn't a `/parallel-sessions` job: `git -C <main-repo-path> branch -d <gitBranchName>` — use lowercase `-d` since the merge commit makes the branch fully merged. If already deleted, skip silently. When step 10a's pull was refused or the main checkout was left alone, it lacks the merge commit and `-d` can say the branch isn't fully merged: skip the local deletion, say so in the summary, and carry on
+- **Local**, for a run that isn't a `/parallel-sessions` job: `git -C <main-repo-path> branch -d <gitBranchName>` — use lowercase `-d` since the merge commit makes the branch fully merged. If already deleted, skip silently. When step 10a's pull was refused or the main checkout was left alone, it lacks the merge commit and `-d` can say the branch isn't fully merged: skip the local deletion, say so in the summary, and carry on. When `-d` says so for any other reason, keep the branch, say so in the summary and carry on
 - **Remote**: `git -C <main-repo-path> push origin --delete <gitBranchName>` — if already deleted (GitHub may auto-delete), skip silently
 
 ### 11. Update Linear → done
@@ -432,7 +432,7 @@ Then:
 5. On `y`, write whichever differs (`--content @/tmp/<identifier>/VISION.md` reads the file directly — no shell quoting in the path ([why](reference/workflow.md#how-skills-talk-to-linear)); the subtitle is a short single-line field, so it stays inline):
    ```bash
    uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @/tmp/<identifier>/VISION.md
-   uv run .claude/tools/linear_cli.py project update <project-id> --description "<tagline-from-step-3>"
+   uv run .claude/tools/linear_cli.py project update <project-id> --description "<tagline-from-sub-step-3>"
    ```
    On `n`: skip the writes and continue to step 16.
 
@@ -461,25 +461,3 @@ The card is already merged and Done, so nothing here stops the finish. A card wh
 ### 17. Summary
 
 Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).
-
----
-
-## Error handling
-
-- Issue ID unresolvable → stop, ask the user
-- Issue not found in Linear → stop
-- No commits ahead of `main` → stop; nothing committed yet, run `/linear:start` to implement and open the PR
-- No open PR for the branch → stop; run `/linear:start` to push and open the PR
-- Uncommitted changes → stop, suggest `/commit`
-- Tests fail → stop, do not merge
-- Recording the stage times fails or finds no log → carry on; the card has already merged
-- Main checkout left alone in step 10a → run neither the checkout nor the pull, finish the remaining steps, report the reason and the steps that bring the work in at the top of the summary
-- `pull --ff-only` refuses in step 10a → leave the main checkout as it is, finish the remaining steps, report the refusal and `git log origin/main..main` in the summary
-- Card check finds an unclear promise or nothing checkable → stop, do not merge, unless a late round's stop rule makes the unclear promise a note
-- Fixup commits present + user picks "abort" → exit cleanly, do not merge (autosquash + force-push manually, then re-run)
-- Fixup rebase conflicts → abort rebase, surface conflict, do not merge
-- Vision has no exact fit → tend the Vision with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md), re-check, then continue
-- A lesson would change the purpose of a card still to come → post the question on that card; interactive mode asks the user there and then, unattended mode finishes the remaining steps and reports the question; a card started by name stops there before the next card starts, and a run through Todo leaves only that card out of its later batches
-- Branch not fully merged → keep it, say so in the summary and carry on (never force-delete)
-- Local branch already deleted → skip silently
-- Remote branch already deleted → skip silently

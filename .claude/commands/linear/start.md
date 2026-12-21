@@ -77,29 +77,13 @@ If the issue is assigned to someone other than the current user, interactive
 mode warns and asks whether to proceed. Unattended mode stops rather than acting
 for another assignee.
 
-**If the argument is itself an epic** — its title starts `Epic: `, or `uv run .claude/tools/linear_cli.py list-by-parent <issue-UUID>` returns sub-issues — don't treat it as a single story. Follow [reference/epic-iteration.md](reference/epic-iteration.md) instead; on `main` it asks stride for the epic's batch, and on any other branch it drives the numbered steps below once per sub-issue, pausing at each PR.
+**If the argument is itself an epic** — its title starts `Epic: `, or `uv run .claude/tools/linear_cli.py list-by-parent <issue-UUID>` returns sub-issues — don't treat it as a single story. Follow [reference/epic-iteration.md](reference/epic-iteration.md) instead; on `main` it asks stride for the epic's batch, and on any other branch it drives the numbered steps below once per sub-issue, pausing at each PR. An epic with no sub-issues has nothing to work: say so and stop. When every sub-issue is already Done, report the epic is complete and close it as [epic iteration](reference/epic-iteration.md#e4-epic-complete) sets out.
 
 ### 2. Vision check, then move the card to Doing
 
-Vision is the guiding light — implementation decisions made without it drift toward whatever feels reasonable. Before implementation begins, check that one exists.
+Vision is the guiding light — implementation decisions made without it drift toward whatever feels reasonable.
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:start needs a Vision to anchor implementation to —
-  without one, design decisions made during implementation
-  drift away from the project's stated purpose.
-
-  Run /vision first, then re-run /linear:start.
-  ```
-
-  Do not start implementation against a project with no anchor.
-
-- **If present**: read the full file and load it as context for the rest of the flow.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:start`, and tell the user why the command needs one. If it's there, load it in full: it guides the design decisions in step 8.
 
 Then, from the issue body's "Why this matters" section (loaded in step 1), surface the Vision outcome the issue serves:
 
@@ -180,7 +164,7 @@ Skip this step when the current branch is already the card's branch, as when res
 
    **In a late round, write the stop rule before the reviewers start.** The run is a late round when the card already holds a `**Card checked**` record and `git log origin/main..<card-branch> --oneline` prints a commit, as on a resumed job. `<card-branch>` is the card's local or remote branch, found as step 6 finds it, whatever is checked out; a card with no branch yet has no late round. Save the `Stop rule:` line to `/tmp/<identifier>/stop-rule.txt`, as [card check](reference/card-check.md#only-a-broken-main-promise-stops-a-late-round) sets out. A card with no "The change:" line has no late rounds.
 
-4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`), one per lens from the brief's [Read through your lens](reference/card-start-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
+4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), one per lens from the brief's [Read through your lens](reference/card-start-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
 
    Save the card and its comments to files first. The card file holds the card's description exactly as the card holds it, so no reviewer reads a copy retyped into a prompt. The comments file holds every comment on the card, as an empty file when it has none, so a decision recorded in a comment reaches the reviewers as it reaches the end check. Both sit outside the worktree and their path holds the card's identifier, so cards running side by side never share them:
 
@@ -192,8 +176,6 @@ Skip this step when the current branch is already the card's branch, as when res
    Then give each reviewer:
 
    > Read `.claude/commands/linear/reference/card-start-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md` and its comments from `/tmp/<identifier>/comments.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Judge what has changed since `<since-time>`. Check only what changed since `<record-time>`. Write your findings as JSONL to `<output-path>`.
-
-   Sonnet at high effort is the setting [chain-of-command config](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot) found as good as every higher setting while using fewer tokens than any of them. It was measured on implementation jobs, not on reviews.
 
    The epic's UUID is the `parent.id` step 1 fetched. Leave out the epic sentence for a card with no parent epic, the `Judge what has changed since` sentence for a card no run has rewritten or when item 3 answers `changes`, and the `Check only what changed since` sentence unless item 3 answered `changes`, where `<record-time>` is its `since`. For a rewritten card `<since-time>` is the time saved in `/tmp/<identifier>/since.txt`, or, in a run that finds the card already rewritten, the `Old description last changed:` time in the rewrite's comment. Read the findings from the JSONL files, not the sub-agents' chat replies. A reviewer that leaves no findings file is run once more; if it leaves none again, stop for the user. Only a file that exists and is empty means that lens found nothing.
 
@@ -247,7 +229,7 @@ Branch priority:
 3. Linear `gitBranchName`
 4. Fallback pattern: `feature/<issue-id>-<slug>`
 
-If already on the correct branch (resuming inside a worktree set up earlier with `--worktree`), skip to step 7.
+If already on the correct branch (resuming inside a worktree set up earlier with `--worktree`), skip to step 8.
 
 **If `--worktree` was passed**, don't create the branch inline — the worktree creates it. Skip the inline checkout; the worktree setup in step 7 handles branch creation (see [worktree setup](reference/worktree.md#setup)).
 
@@ -257,13 +239,13 @@ Otherwise, create the branch inline from the remote's `main` ([clean start](refe
 git switch -c <branch> origin/main
 ```
 
-Continue to step 7.
+Continue to step 8 (step 7 runs only with `--worktree`).
 
 ### 7. Set up the worktree
 
 Only when `--worktree` was passed. The card is already in Doing from step 2.
 
-Set up the worktree now and hand off — follow [worktree setup](reference/worktree.md#setup). It creates the worktree, prints the handoff, and **exits before step 8**; the fresh `claude` session resumes from there (re-running `/linear:start <issue-id>` without the flag picks up at step 6 already on the branch).
+Set up the worktree now and hand off — follow [worktree setup](reference/worktree.md#setup). It creates the worktree, prints the handoff, and **exits before step 8**; the fresh `claude` session resumes from there (re-running `/linear:start <issue-id>` without the flag runs steps 1 to 5 again, then step 6 finds it already on the branch and skips to step 8).
 
 ### 8. Plan, then implement
 
@@ -355,7 +337,7 @@ Step 8's YAGNI gate and footprint audit are the **forward pass** — prevention,
 
 It runs before the commit and PR so accepted deletions reach the final review.
 
-1. **Spawn the reviewer.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`). Give it **only** the issue's title and file and an output path — never your reasoning, never this conversation.
+1. **Spawn the reviewer.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)). Give it **only** the issue's title and file and an output path — never your reasoning, never this conversation.
 
    Step 3 may have reworded the card, so save it again first, exactly as the card now holds it:
 
@@ -366,8 +348,6 @@ It runs before the commit and PR so accepted deletions reach the final review.
    Then give the reviewer:
 
    > Read `.claude/commands/linear/reference/simplify-review.md` and follow it. Review this branch's change since it left `main`. The issue it must still satisfy is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md`. Write your proposals as JSONL to `<output-path>`.
-
-   Sonnet at high effort is the setting [chain-of-command config](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot) found as good as every higher setting while using fewer tokens than any of them. It was measured on implementation jobs, not on reviews.
 
    Do not paste the diff, your rationale, or the transcript. The reviewer runs `git diff` itself. Its blindness to why each piece felt necessary is the point.
 
@@ -461,7 +441,7 @@ Iterative refinement during step 8 leaves journey-shaped commits — "first atte
    git diff origin/main...HEAD --stat
    ```
 
-   Confirm the diff stat matches what was there before the squash (file changes preserved) and that the new commit count is ≤ the old count.
+   Confirm the diff stat matches what was there before the squash (file changes preserved) and that the new commit count is ≤ the old count. If it doesn't match, restore the original commits from the reflog and leave them as they are.
 
 **Reflog as recovery.** If anything goes wrong — or the user objects in step 19 — `git reflog` plus `git reset --hard <pre-squash-sha>` returns to the original commits.
 
@@ -575,25 +555,3 @@ If the user objects to a squash from step 14 ("don't squash these"), recover via
 
 The PR is the record. In interactive mode, diffity is where the real review
 happens first.
-
----
-
-## Error handling
-
-- Issue ID unresolvable → stop, ask the user
-- Issue not found in Linear → stop
-- `VISION.md` missing → stop, suggest `/vision`
-- Nothing changed since the card's last check record → skip the start check, say so and continue
-- Card start check raises only notes → post them in the check record and continue, in both modes
-- Card start check raises a stop → reword the card, list the changes in the check record and continue, in both modes; ask only when a fix would change the card's purpose or scope
-- Uncommitted changes → stop, suggest `/commit`
-- On `main` with no issue branch → create branch in step 6
-- No commits ahead of `main` → stop
-- Build fails → fix, re-validate, continue
-- Simplification reviewer proposes nothing → not an error, report and continue
-- Card check finds an unclear promise or nothing checkable → stop for the user, in both modes, unless the fix leaves behaviour as it is today and keeps every ask, or a late round's stop rule makes the unclear promise a note
-- PR already exists → not an error, show URL and continue
-- diffity missing or errors → skip the visual diff silently; the PR on GitHub is the diff surface, never a terminal `git diff`
-- Squash leaves the diff stat changed (file content drift) → abort the squash, restore via reflog, leave commits as-is
-- Epic argument with no sub-issues → tell the user the epic has no stories to iterate; nothing to do
-- Every sub-issue already Done → report the epic is complete, suggest closing it (see [epic-iteration](reference/epic-iteration.md))

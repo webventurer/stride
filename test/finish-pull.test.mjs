@@ -25,8 +25,6 @@ const step15 = finish.slice(
   finish.indexOf("### 16."),
 );
 
-const errorHandling = finish.slice(finish.indexOf("## Error handling"));
-
 describe("/linear:finish updating the main checkout", () => {
   it("never runs a pull that could merge or rebase", () => {
     const pulls = finish
@@ -88,9 +86,5 @@ describe("/linear:finish updating the main checkout", () => {
     ok(step15.includes("show <merge_commit>:VISION.md"));
     ok(step15.includes("--content @/tmp/<identifier>/VISION.md"));
     ok(!step15.includes("--content @VISION.md"));
-  });
-
-  it("lists a left-alone checkout in the error handling", () => {
-    ok(/left alone/.test(errorHandling));
   });
 });

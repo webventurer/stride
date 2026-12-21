@@ -103,7 +103,7 @@ uv run .claude/tools/linear_cli.py backfill-unattended
 uv run .claude/tools/linear_cli.py backfill-parallel-sessions
 ```
 
-Setup is the single place config defaults are *authored* — no delivery command rewrites config as a side effect of shipping work. [`/linear:check`](check.md) may repair a config that predates a field, through these same idempotent commands, because it is where a user goes to ask whether the setup is sound. `focus` falls back to `outcome`; `unattended` falls back to `false`; `parallel-sessions` falls back to `3`. What the backfills write, the no-clobber rule, and how to recover a malformed config: [recovery/backfill-focus-field.md](recovery/backfill-focus-field.md), [recovery/backfill-unattended-field.md](recovery/backfill-unattended-field.md) and [recovery/backfill-parallel-sessions-field.md](recovery/backfill-parallel-sessions-field.md).
+Setup is the single place config defaults are *authored* — no delivery command rewrites config as a side effect of shipping work. [`/linear:check`](check.md) may repair a config that predates a field, through these same idempotent commands, because it is where a user goes to ask whether the setup is sound. `focus` falls back to `outcome`; `unattended` falls back to `false`; `parallel-sessions` falls back to `3`. What the backfills write, the no-clobber rule, and how to recover a malformed config: [recovery/backfill-config-fields.md](recovery/backfill-config-fields.md).
 
 Then check for `.stride.json` at the repo root:
 

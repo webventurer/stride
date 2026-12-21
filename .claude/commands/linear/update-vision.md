@@ -30,38 +30,17 @@ approval prompt.
 
 ### 1. Vision check
 
-Read `VISION.md` from the repo root.
-
-- **If missing**: stop and tell the user:
-
-  ```
-  No VISION.md found at the repo root.
-
-  /linear:update-vision needs VISION.md to push to Linear — it's the
-  source of truth for the project's content.
-
-  Run /vision first to author one, then re-run /linear:update-vision.
-  ```
-
-- **If present**: load the full file contents.
+Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`, then re-running `/linear:update-vision`, and tell the user why the command needs one. If it's there, load it in full: it is what this command copies to Linear.
 
 ### 2. Resolve project
 
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it and continue to step 3.
-- If **not found**: ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace, then list its projects *(auth per [reference/workflow.md](reference/workflow.md))*:
+- If **not found**: list the projects as steps 1 and 2 of [pin the repo to a project](reference/pin-project.md) set out, and offer two choices:
 
-  ```bash
-  LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list
-  ```
-
-  Offer two choices:
-
-  1. **Pick an existing project** — choose from the list. Save the selection to `.stride.json`, then set its board to Manual ordering with `set-project-view-manual <project-id>` (idempotent), so stride's `sortOrder` pins show from the first card.
-  2. **Create a new project** — follow [Create a Linear project](reference/create-project.md).
-
-  Once `.stride.json` exists, check the repo's `.gitignore` — if `.stride.json` isn't listed, append it. Then route: path 1 continues to step 3 (fetch the existing project's `content`), path 2 continues to step 6 (confirm — the create-new flow already wrote `content`, so the fetch / diff / write steps are no-ops).
+  1. **Pick an existing project** — finish that page's steps, then continue to step 3.
+  2. **Create a new project** — follow [Create a Linear project](reference/create-project.md), then continue to step 6: it has already written `content`. If no team comes back, ask the user to verify Linear access. If the project create or its `update-project-content` write fails, show the error and stop; don't retry silently.
 
 ### 3. Get the current project state
 
@@ -128,6 +107,8 @@ field differs:
 
 `--content @VISION.md` reads the file directly, so markdown newlines and special characters never touch the shell ([why](reference/workflow.md#how-skills-talk-to-linear)). The subtitle is a short single-line field, so it stays inline.
 
+If a write fails, show the error and stop; don't retry silently.
+
 ### 6. Confirm
 
 Display:
@@ -137,14 +118,3 @@ Display:
 - Project URL
 
 End the command — no further status changes, no follow-up commits.
-
----
-
-## Error handling
-
-- `VISION.md` missing → stop, suggest `/vision`
-- `.stride.json` missing → resolve interactively per step 2 (pick existing or create new)
-- Project not found in Linear → stop, ask the user to verify `.stride.json`
-- `uv run .claude/tools/linear_cli.py team list` returns no teams (create-new path) → stop, ask the user to verify Linear access
-- User declines the diff in interactive mode → stop without writing
-- `update-project-content` / `uv run .claude/tools/linear_cli.py project create` fails → show the error and stop; do not retry silently

@@ -20,7 +20,7 @@ The pattern fires at three distinct gates. Same move at each:
 
 | Gate | When it fires | What it does |
 |:--|:--|:--|
-| **[`/linear:plan-work`](/skills/linear#linear-plan-work) step 1 — Decision rules** | At draft time, the issue's *"Why this matters"* can't trace to any existing criterion | Prompt the user: grow the Vision with [`/vision-evolve`](/skills/vision-evolve), or drop the issue as out of scope. A grown line is worded but not written: the card carries it, and the card's branch adds it |
+| **[`/linear:plan-work`](/skills/linear#linear-plan-work) step 10 — draft the issue** | At draft time, the issue's *"Why this matters"* can't trace to any existing criterion | Prompt the user: grow the Vision with [`/vision-evolve`](/skills/vision-evolve), or drop the issue as out of scope. A grown line is worded but not written: the card carries it, and the card's branch adds it |
 | **[`/linear:quick`](/skills/linear#linear-quick) step 6 — trace Vision** | Before merge, no criterion plainly fits the completed change | Explain the thin fit, then tend the Vision with `/vision-evolve`, re-check, and continue |
 | **[`/linear:finish`](/skills/linear#linear-finish) step 7 — confirm Vision outcome** | Before merge, the issue's stated trace is strained and no other criterion plainly fits | Post the gap to the issue, then tend the Vision with `/vision-evolve`, re-check, and continue |
 

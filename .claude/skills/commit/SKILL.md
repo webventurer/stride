@@ -129,11 +129,11 @@ The corollary: the list below catalogues the *origins* that masquerade as purpos
 
 <mark>**These are not valid reasons for combining changes into one commit — each is an *origin*, not a purpose:**</mark>
 
-- **Modified in the same session** — files changed during one conversation are not automatically one atomic commit
-- **Sharing a prefix** — using `docs:` on two unrelated documentation changes does not make them atomic
-- **Requested as one task** — "update the docs and fix the bug" is two tasks and two commits
-- **Touching the same area** — editing three files in `src/auth/` for different reasons is three commits
-- **"While I was in there" changes** — noticing a typo while fixing a bug does not make the typo part of the bug fix
+- **Modified in the same session** — files changed during one conversation are not automatically one atomic commit. Each logical change gets its own commit regardless of when it was made
+- **Sharing a prefix** — using `docs:` on two unrelated documentation changes does not make them atomic. The prefix describes the type; atomicity requires a shared logical purpose
+- **Requested as one task** — "update the docs and fix the bug" is two tasks and two commits, even though it was one instruction
+- **Touching the same area** — editing three files in `src/auth/` for different reasons is three commits, not one "auth changes" commit
+- **"While I was in there" changes** — noticing a typo while fixing a bug does not make the typo part of the bug fix. Separate commits
 - **Produced by the same tool** — a test survey flags 3 files that need tests. Each test suite is its own commit. They share a prefix (`test:`) and came from the same analysis, but removing one leaves the others perfectly coherent
 - **Same change in different places** — applying the same refactor to two independent directories is two commits, not one. Each stands alone — either could be reverted without breaking the other
 - **Tests for pre-existing code** — <mark>**did the production code exist before this session?**</mark> If yes, tests are a separate `test:` commit. If no (new class + its test file), they belong together
@@ -174,9 +174,7 @@ Some pairings look like two commits but are genuinely one atomic change. Splitti
 
 ## Intent before diff
 
-<mark>**"What is the user trying to accomplish?"** — ask this before looking at the diff.</mark>
-
-The diff tells you *what changed*. The user's intent tells you *why*. AI consistently writes commit messages that describe the mechanics of the diff ("fix image paths", "rename directory") rather than the purpose ("add PDF export with embedded images"). The commit log should read like a story of what was accomplished, not a changelog of file operations.
+Ask what the user is trying to accomplish before looking at the diff, as [intent before diff](WORKFLOW.md#intent-before-diff) in WORKFLOW.md sets out.
 
 ## Describe what is, not what was
 
@@ -225,21 +223,9 @@ Both people and AI consistently miss formatting standards while focused on conte
 | `perf:` | Performance improvements |
 | `ci:` | CI configuration changes |
 
-### Subject line rules
+### Subject and body rules
 
-- Standard prefix, lowercase (e.g. `feat:`, `fix:`)
-- Capitalize first word after colon ("Add" not "add")
-- Imperative mood ("Add" not "Added")
-- No period at end
-- 50 characters or fewer in total
-
-### Body rules
-
-- Blank line after subject
-- Wrap at 72 characters
-- Explain WHY, not just what
-- Start with explanatory paragraph before bullets
-- Add warmth — show care for users and future developers
+The [subject line and body checklists](WORKFLOW.md#subject-line-checklist-50-chars-max) in WORKFLOW.md set out every rule.
 
 ### Example
 
