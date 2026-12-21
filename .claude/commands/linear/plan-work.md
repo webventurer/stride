@@ -97,7 +97,7 @@ Without the flag, unattended mode skips CRAFT and interactive mode asks: "Would 
 
 ### 5. Size — story by default, epic when warranted
 
-Story is the default: most descriptions are story-sized — one deliverable that ships as one PR. Skip this step and continue to step 7 unless one of the following triggers fires.
+Story is the default: most descriptions are story-sized — one deliverable that ships as one PR. Skip this step and continue to step 6 unless one of the following triggers fires.
 
 **Trigger 1 — `--epic` flag.** If `--epic` was parsed in step 2, skip size-sensing entirely and follow the **epic-sized path** below.
 
@@ -117,14 +117,14 @@ In unattended mode, stop and name the signals. Ask the user to re-run with `--ep
 Three paths:
 
 - **Break into epic** → follow the **epic-sized path** below.
-- **Narrow to story** → ask which slice to file as the first story; defer the rest. Continue to step 7 with the narrowed description as story-sized.
-- **No, it's one story** → continue to step 7 as story-sized.
+- **Narrow to story** → ask which slice to file as the first story; defer the rest. Continue to step 6 with the narrowed description as story-sized.
+- **No, it's one story** → continue to step 6 as story-sized.
 
-If no signals fire, skip silently and continue to step 7 as story-sized.
+If no signals fire, skip silently and continue to step 6 as story-sized.
 
 <mark>**Size-sensing offers, doesn't force.**</mark> When signals are detected, the agent asks; the user always has final say. Auto-flipping silently would be worse than asking.
 
-**Story-sized path** (default / "no, it's one story" / "narrow to story") — continue to step 7 as normal. At step 14 (create issue), also search for parent-issue epics in the project (`uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "`): if any exist, ask "Link this story to an existing epic?" and if yes, set the parent after creation via `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` returns any legacy milestones, offer them as a secondary option and use the `--project-milestone "<name>"` flag on `uv run .claude/tools/linear_cli.py issue create` instead.
+**Story-sized path** (default / "no, it's one story" / "narrow to story") — continue to step 6 as normal. At step 14 (create issue), also search for parent-issue epics in the project (`uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "Epic: "`): if any exist, ask "Link this story to an existing epic?" and if yes, set the parent after creation via `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If `uv run .claude/tools/linear_cli.py list-milestones <project-UUID>` returns any legacy milestones, offer them as a secondary option and use the `--project-milestone "<name>"` flag on `uv run .claude/tools/linear_cli.py issue create` instead.
 
 In unattended mode, create the story without a parent or legacy milestone. Linkage requires an explicit ID or a later deliberate update; never infer it from a fuzzy search result.
 
