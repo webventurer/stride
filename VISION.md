@@ -48,7 +48,7 @@ AI coding agents are improving fast, and the structure-vs-speed trade-off compou
 - [ ] Every commit on a stride-managed branch does one job, with no monolithic commits, and its message explains why
 - [ ] What ships is the simplest thing that works: before you review a change, a reviewer who never saw the reasoning names what to delete
 - [ ] What merges does what its card promised: before merge, a reviewer who never saw the reasoning checks it, and any gap is fixed
-- [ ] No card changes silently: a change to what it does needs your yes; tidied wording or a settled edge case gets a card comment
+- [ ] A card is written only in planning: after that, what's learned goes on as a comment; a change to what it does needs your yes
 - [ ] Every case in a stride skill points at the artifact made for that case, such as the story template, never a generic fallback
 - [ ] Stride's command files stay scannable as they grow, so a reader finds a step, rule or flag in seconds, not minutes
 - [ ] Every `/linear:*` command shows what its own spec documents, so each column, sort and field holds real data, never a silent blank or arbitrary order
@@ -62,7 +62,7 @@ AI coding agents are improving fast, and the structure-vs-speed trade-off compou
 - [ ] Cards say what you actually want before a run starts, so you can leave it to build and return to work you like
 - [ ] You keep making quick changes to your app while stride builds cards in the background, and neither one's work lands in the other's commits
 - [ ] A lost network connection costs a batch a retry, not a job: a cut-off job resumes, and one that can't is reported as failed
-- [ ] Every finished card teaches the next ones: before the next starts, its lessons are read and any Todo card they change is reworded, saying why
+- [ ] Every finished card teaches the next ones: before the next starts, its lessons are read and posted as a comment on each card they change
 - [ ] Every multi-step stride interaction says upfront how many steps, how long, and how to stop, so you're never trapped in an open-ended sequence
 - [ ] A branch's commit list, read top to bottom, tells a story a non-engineer can follow
 - [ ] Anyone who doesn't know stride's commands or code can understand every Linear card: an outcome in its title, everyday words in its description and updates
