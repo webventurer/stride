@@ -40,6 +40,6 @@ The rule for choosing between alternatives only breaks ties. When one option cle
 
 ## Source
 
-Distilled from codefu's `docs/research/agile/what-agile-really-means.md`, and from stride's `.claude/commands/linear/reference/agility.md` for how the loop runs at the start of every card. codefu's `/agility` skill applies this principle. The worked example is written for this page.
+Distilled from codefu's `docs/research/agile/what-agile-really-means.md`, and from stride's `.claude/commands/linear/reference/card-start-reads-what-changed.md` for how the loop runs at the start of every card. codefu's `/agility` skill applies this principle. The worked example is written for this page.
 
 Further reading: **Dave Thomas**, "Agile is Dead" (GOTO 2015): where the four steps and the rule for choosing between alternatives come from. **Dave Thomas**, "Time to Kill Agile" (2014): the blog post behind the talk.

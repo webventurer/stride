@@ -1,6 +1,6 @@
 # Carry lessons
 
-> **What this is**: how [`/linear:finish`](../finish.md) step 12 carries what a merged card taught to every card still to come, before the next card starts. It is the "learn, apply, then take the next step" part of the agile loop that [agility](agility.md) describes.
+> **What this is**: how [`/linear:finish`](../finish.md) step 12 carries what a merged card taught to every card still to come, before the next card starts. It is the "learn, apply, then take the next step" part of the agile loop that [why the card start reads what changed](card-start-reads-what-changed.md) describes.
 
 <mark>**Every finished card teaches the cards still to come.**</mark> A card learns things the next cards need to know: a promise shape that keeps coming back unproven, a rule that clashed with the card, a library default that behaved differently, a shared piece one card owns, an order two cards must merge in. Once stride runs Todo by itself, nothing carries that lesson unless this step does.
 

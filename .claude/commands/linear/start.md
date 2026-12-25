@@ -136,7 +136,7 @@ If already Doing, leave unchanged. Never set any other state in this step.
 
 ### 3. Check the card
 
-The card check in step 11 can only be as good as the promises it checks. Before a branch exists or any code is written, three fresh reviewers read the card the way that check will, each through its own lens, and report any promise that cannot be checked, contradicts something, misses an edge case the code plainly has, or no longer fits what has changed: what earlier cards shipped, commits that reached `main` and comments on the card and its sibling cards. [agility](reference/agility.md) says why the check looks at what has changed.
+The card check in step 11 can only be as good as the promises it checks. Before a branch exists or any code is written, three fresh reviewers read the card the way that check will, each through its own lens, and report any promise that cannot be checked, contradicts something, misses an edge case the code plainly has, or no longer fits what has changed: what earlier cards shipped, commits that reached `main` and comments on the card and its sibling cards. [Why the card start reads what changed](reference/card-start-reads-what-changed.md) says why the check looks at what has changed.
 
 A card already checked, by [`/linear:plan-work`](plan-work.md) before it was filed or by an earlier run of this step, holds a check record. Only what changed since that record is checked, and when nothing has, no reviewer runs.
 
