@@ -118,7 +118,7 @@ to step 6 after the PR is open and validation is green.
 
 In interactive mode, open the PR in diffity — the visual diff is the review
 surface. Follow the launch procedure in
-[reference/reviews/diffity-review.md](reference/reviews/diffity-review.md).
+[reference/reviews/open-diff-in-diffity.md](reference/reviews/open-diff-in-diffity.md).
 
 Interactive mode then surfaces the URL with the gate prompt: **"PR: \<url\> — ship it? (say `ship` / `ship it` / `quick` / `jfdi` / `go`, or tell me what to change.)"**
 

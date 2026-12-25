@@ -13,17 +13,17 @@ const places = [
   {
     name: "start.md step 3 (start check)",
     path: ".claude/commands/linear/start.md",
-    brief: "card-start-review.md",
+    brief: "card-start-check-reviewer-instructions.md",
   },
   {
     name: "start.md step 10 (simplification review)",
     path: ".claude/commands/linear/start.md",
-    brief: "simplify-review.md",
+    brief: "simplification-reviewer-instructions.md",
   },
   {
-    name: "card-check.md step 1 (end check)",
-    path: ".claude/commands/linear/reference/reviews/card-check.md",
-    brief: "card-check-review.md",
+    name: "card-end-check.md step 1 (end check)",
+    path: ".claude/commands/linear/reference/reviews/card-end-check.md",
+    brief: "card-end-check-reviewer-instructions.md",
   },
 ];
 

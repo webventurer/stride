@@ -506,7 +506,7 @@ describe("an unattended run through Todo", () => {
 
 describe("an unattended run through a named epic", () => {
   const epicIteration = read(
-    ".claude/commands/linear/reference/batches/epic-iteration.md",
+    ".claude/commands/linear/reference/batches/work-through-an-epic.md",
   );
   const start = read(".claude/commands/linear/start.md");
   const batchOnMain = epicIteration.slice(
@@ -556,7 +556,7 @@ describe("the decisions the captain settles", () => {
   );
   const todoRun = read(".claude/commands/linear/reference/batches/todo-run.md");
   const epicIteration = read(
-    ".claude/commands/linear/reference/batches/epic-iteration.md",
+    ".claude/commands/linear/reference/batches/work-through-an-epic.md",
   );
   const step5 = skill.slice(
     skill.indexOf("### 5. Watch and check"),

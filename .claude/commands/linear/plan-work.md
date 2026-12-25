@@ -27,7 +27,7 @@ Read [unattended mode](reference/shared-rules/unattended.md) after resolving `.s
 
 - One issue = one deliverable. If the description contains "and" connecting unrelated outcomes, split. When new work surfaces during an in-flight issue, see [*new issue, not new scope*](https://github.com/webventurer/stride/blob/main/docs/patterns/new-issue-not-new-scope.md) — file the new work separately rather than expanding the current issue's scope.
 - Default to the smallest issue that moves something forward. If the user's description is broad, propose a focused first issue plus follow-ups.
-- **When proposing multiple follow-ups, order them by Vision alignment** — see [reference/shared-rules/align-to-vision.md](reference/shared-rules/align-to-vision.md). The follow-up advancing the least-progressed Success criterion sits first.
+- **When proposing multiple follow-ups, order them by Vision alignment** — see [reference/shared-rules/rank-by-vision.md](reference/shared-rules/rank-by-vision.md). The follow-up advancing the least-progressed Success criterion sits first.
 
 ### Drafting style
 
@@ -128,7 +128,7 @@ If no signals fire, skip silently and continue to step 6 as story-sized.
 
 In unattended mode, create the story without a parent or legacy milestone. Linkage requires an explicit ID or a later deliberate update; never infer it from a fuzzy search result.
 
-**Epic-sized path** (`--epic` / "break into epic") — follow [reference/cards/epic-flow.md](reference/cards/epic-flow.md): search for or create a parent issue, draft 1–3 sub-issues with `parentId` set, and position them on the backlog. <mark>Don't bundle all stories into one issue</mark> — each is its own sub-issue. (That reference also covers the legacy date-bound *milestone* alternative.)
+**Epic-sized path** (`--epic` / "break into epic") — follow [reference/cards/epic-planning.md](reference/cards/epic-planning.md): search for or create a parent issue, draft 1–3 sub-issues with `parentId` set, and position them on the backlog. <mark>Don't bundle all stories into one issue</mark> — each is its own sub-issue. (That reference also covers the legacy date-bound *milestone* alternative.)
 
 ### 6. Shape — feature by default, bug when warranted
 
@@ -219,7 +219,7 @@ When the check contradicts the description, correct the draft and tell the user 
 **With `--research`**, also:
 
 - Check Linear for similar issues via `uv run .claude/tools/linear_cli.py search-by-project --project "<project>" --text "<keywords>"` (broader search than step 3)
-- Read relevant project documentation if necessary (see [reference/project/project-docs.md](reference/project/project-docs.md) for standard paths)
+- Read relevant project documentation if necessary (see [reference/project/project-doc-paths.md](reference/project/project-doc-paths.md) for standard paths)
 - Fetch available labels via `uv run .claude/tools/linear_cli.py label list` (workspace-scoped)
 - Summarise patterns, constraints and findings for use in the draft
 
@@ -282,7 +282,7 @@ A card's job, its sub-agents included, works inside the repo it is built in, so 
 
 - **No expected outcome, acceptance line or test scenario needs a file from outside the repo for its proof.** Where a proof needs files, it uses test files the repo holds or its tests make. A proof that needs no files, such as a stated line or a read-only check, stays allowed, and a card that needs no tests still needs none
 - **A bug first seen on real files from another project** is reproduced on made-up files in the repo that show the same fault
-- **A check only real files from outside can show** goes under `### Live check`, marked as the person's to run after the merge: name the files and the command, and say the person posts the result on the card. The job doesn't run it. It goes there because the [end check](reference/reviews/card-check-review.md#find-the-promises) reads "Live check" as context, not a promise
+- **A check only real files from outside can show** goes under `### Live check`, marked as the person's to run after the merge: name the files and the command, and say the person posts the result on the card. The job doesn't run it. It goes there because the [end check](reference/reviews/card-end-check-reviewer-instructions.md#find-the-promises) reads "Live check" as context, not a promise
 - **Any other run the card asks of the job** stays inside the repo too
 
 Example: "the export finds 40 slides in the keynote video" is not written as an expected outcome. The card writes "on made-up frames saved in the repo's test folder, the export finds one slide per change of slide", and adds under "Live check": "after the merge, the person runs the export command on the keynote video and posts the slide count on the card".
@@ -345,11 +345,11 @@ When the user chooses to save, write the draft as saved to `<card-folder>/title.
 
 ### 12. Check the draft before filing (all modes)
 
-Every draft, a story, a bug or an epic's parent, gets the [card start check](reference/reviews/card-start-review.md) before it is created, so the card the person first reads holds no unfixed stop.
+Every draft, a story, a bug or an epic's parent, gets the [card start check](reference/reviews/card-start-check-reviewer-instructions.md) before it is created, so the card the person first reads holds no unfixed stop.
 
-1. **Spawn three reviewers at once** with the Task tool (`general-purpose`, model `sonnet`, effort `medium`), one per lens from the brief's [Read through your lens](reference/reviews/card-start-review.md#read-through-your-lens): "Promise by promise", "Try to break it" and "Prove it". Give each only this, with its own output path, and never the brief or the conversation:
+1. **Spawn three reviewers at once** with the Task tool (`general-purpose`, model `sonnet`, effort `medium`), one per lens from the brief's [Read through your lens](reference/reviews/card-start-check-reviewer-instructions.md#read-through-your-lens): "Promise by promise", "Try to break it" and "Prove it". Give each only this, with its own output path, and never the brief or the conversation:
 
-   > Read `.claude/commands/linear/reference/reviews/card-start-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is a draft not yet filed: `<title>`. Read its exact description from `<card-folder>/description.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Write your findings as JSONL to `<output-path>`.
+   > Read `.claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is a draft not yet filed: `<title>`. Read its exact description from `<card-folder>/description.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Write your findings as JSONL to `<output-path>`.
 
    Leave out the epic sentence for a card with no parent epic, and add step 7's sentences about a first Vision or a card's Vision change when they apply. In cross-project mode add `It is for another project, whose repository is at <path>.`, or `It is for another project whose code is not on this machine.` A reviewer that leaves no findings file is run once more; if it leaves none again, file nothing for that draft, in both modes, and say which lens didn't report.
 
@@ -369,7 +369,7 @@ The review runs once.
 
 **A stop the review couldn't fix is never filed,** on either path. Interactive mode names the stop and what its fix would change, writes the person's answer into the draft before creating, and files nothing without one. Unattended mode files nothing for that draft and names the reason.
 
-On the epic-sized path, show the full draft and ask for explicit approval before creating, as the [epic flow](reference/cards/epic-flow.md) sets out. In unattended mode, show it for the record and, with no such stop open, continue directly to step 14.
+On the epic-sized path, show the full draft and ask for explicit approval before creating, as the [epic planning](reference/cards/epic-planning.md) sets out. In unattended mode, show it for the record and, with no such stop open, continue directly to step 14.
 
 On the story and bug path, the draft is not shown. Something is **open** only when it is a decision that belongs to the person:
 
@@ -410,7 +410,7 @@ uv run .claude/tools/linear_cli.py issue create \
   --labels "<Bug|Story>[,suggested,labels]"
 ```
 
-If creating the issue fails, show the error and stop. Otherwise capture the issue identifier (e.g. `PG-184`) from the JSON output. If the draft is a sub-issue of an existing epic, follow up with `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If sortOrder positioning is required, follow the ordering recipe in [reference/cards/epic-flow.md](reference/cards/epic-flow.md) (item 7).
+If creating the issue fails, show the error and stop. Otherwise capture the issue identifier (e.g. `PG-184`) from the JSON output. If the draft is a sub-issue of an existing epic, follow up with `uv run .claude/tools/linear_cli.py issue update <new-id> --parent <epic-id>`. If sortOrder positioning is required, follow the ordering recipe in [reference/cards/epic-planning.md](reference/cards/epic-planning.md) (item 7).
 
 Do not assign the issue unless the user explicitly requested it.
 
@@ -425,7 +425,7 @@ Post none for a cross-project card, or for a draft that changed after its review
 
 ### 15. Confirm creation
 
-Never print the draft. On the epic-sized path, display the identifier, URL and branch name after the summary in [epic flow](reference/cards/epic-flow.md); the rest of this step is for story and bug cards. First print only the lines other steps require, when they apply: what the code check corrected in the description (step 8), similar issues found (step 3), the cross-project note (step 1), and the one line naming each follow-up left out (step 8). A run that filed no card ends with that line, naming each card left unfiled and its route, in place of the receipt.
+Never print the draft. On the epic-sized path, display the identifier, URL and branch name after the summary in [epic planning](reference/cards/epic-planning.md); the rest of this step is for story and bug cards. First print only the lines other steps require, when they apply: what the code check corrected in the description (step 8), similar issues found (step 3), the cross-project note (step 1), and the one line naming each follow-up left out (step 8). A run that filed no card ends with that line, naming each card left unfiled and its route, in place of the receipt.
 
 Then end the run with the receipt as one line:
 

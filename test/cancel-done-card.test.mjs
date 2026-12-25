@@ -18,7 +18,9 @@ function inOrder(text, markers) {
   });
 }
 
-const brief = read(".claude/commands/linear/reference/reviews/card-start-review.md");
+const brief = read(
+  ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
+);
 const start = read(".claude/commands/linear/start.md");
 const step3 = start.slice(
   start.indexOf("### 3. Check the card"),

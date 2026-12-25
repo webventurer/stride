@@ -26,7 +26,7 @@ describe("card check", () => {
       inOrder(start, [
         "### 10. Simplification review",
         "### 11. Card check",
-        "reference/reviews/card-check.md",
+        "reference/reviews/card-end-check.md",
         "### 17. Create PR",
         "## Card check",
       ]),
@@ -46,7 +46,7 @@ describe("card check", () => {
         "### 6. Check every commit belongs",
         "### 7. Confirm Vision outcome",
         "### 8. Check the change against its card",
-        "reference/reviews/card-check.md",
+        "reference/reviews/card-end-check.md",
         "### 9. Merge",
       ]),
     );
@@ -54,7 +54,7 @@ describe("card check", () => {
 
   it("gives every promise one of four verdicts from a cold reviewer", () => {
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
 
     for (const verdict of [
@@ -73,7 +73,9 @@ describe("card check", () => {
   });
 
   it("never rewrites the card without the user's sign-off", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
 
     ok(check.includes("Never edit the card to make a verdict pass"));
     ok(
@@ -82,11 +84,13 @@ describe("card check", () => {
       ),
     );
     ok(check.includes("that the user signed off"));
-    ok(check.includes("reference/reviews/card-check-review.md"));
+    ok(check.includes("reference/reviews/card-end-check-reviewer-instructions.md"));
   });
 
   it("fixes the card itself when the fix leaves behaviour as it is on main", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
 
     ok(check.includes("Today means `main` before this card"));
     ok(
@@ -106,7 +110,7 @@ describe("card check", () => {
       ".claude/commands/linear/reference/cards/templates/story.md",
     );
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
     const start = read(".claude/commands/linear/start.md");
 
@@ -120,9 +124,11 @@ describe("card check", () => {
   });
 
   it("runs three Sonnet reviewers, each through its own lens, and keeps the worst verdict", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
     const lenses = ["Promise by promise", "Try to break it", "Prove it"];
 
@@ -151,7 +157,9 @@ describe("card check", () => {
   });
 
   it("records what each check cost and found, so the checks can be judged on real cards", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
     const start = read(".claude/commands/linear/start.md");
 
     ok(
@@ -163,9 +171,11 @@ describe("card check", () => {
   });
 
   it("checks once and leaves a second look at fixes to the user", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
 
     ok(check.includes("The check runs once"));
@@ -176,7 +186,9 @@ describe("card check", () => {
   });
 
   it("re-checks before merge when the branch content or the card changed", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
 
     ok(check.includes("Checked change: `<base>..<tree>`"));
     ok(check.includes("Checked card:"));
@@ -207,12 +219,14 @@ describe("card check", () => {
   });
 
   it("merges a behaviour-neutral late change without a fresh check, and records it", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
     const finish = read(".claude/commands/linear/finish.md");
     const principle =
       "favour-speed-of-implementation-over-exhaustive-testing.md";
     const anchor =
-      "reference/reviews/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check";
+      "reference/reviews/card-end-check.md#a-behaviour-neutral-change-needs-no-fresh-check";
     const step8 = finish.slice(
       finish.indexOf("### 8. Check the change against its card"),
       finish.indexOf("### 9. Merge"),
@@ -247,9 +261,11 @@ describe("card check", () => {
   });
 
   it("hands the end reviewers the card's comments as proof for a promise that says its proof is posted on the card", () => {
-    const check = read(".claude/commands/linear/reference/reviews/card-check.md");
+    const check = read(
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
+    );
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
     const convention = read(
       "docs/conventions/check-the-card-at-the-start-and-the-end.md",
@@ -285,7 +301,7 @@ describe("card check", () => {
 
   it("raises a missing proof only when a failure could go unseen without it", () => {
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
     const convention = read(
       "docs/conventions/check-the-card-at-the-start-and-the-end.md",
@@ -330,8 +346,10 @@ describe("card check", () => {
 });
 
 describe("a late round", () => {
-  const check = read(".claude/commands/linear/reference/reviews/card-check.md");
-  const anchor = "card-check.md#only-a-broken-main-promise-stops-a-late-round";
+  const check = read(
+    ".claude/commands/linear/reference/reviews/card-end-check.md",
+  );
+  const anchor = "card-end-check.md#only-a-broken-main-promise-stops-a-late-round";
   const section = check.slice(
     check.indexOf("## Only a broken main promise stops a late round"),
     check.indexOf("## 1. Run the reviewers"),
@@ -438,7 +456,7 @@ describe("a late round", () => {
 
   it("tells the start reviewers the notes are stride's own record", () => {
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
 
     ok(brief.includes(anchor));
@@ -533,10 +551,10 @@ describe("card start check", () => {
 
   it("gives the start and end reviewers the same three lens names", () => {
     const startBrief = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
     const endBrief = read(
-      ".claude/commands/linear/reference/reviews/card-check-review.md",
+      ".claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md",
     );
 
     for (const brief of [startBrief, endBrief]) {
@@ -553,10 +571,10 @@ describe("card start check", () => {
 
   it("reads promises from the same definition the end check uses", () => {
     const start = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
 
-    ok(start.includes("card-check-review.md#find-the-promises"));
+    ok(start.includes("card-end-check-reviewer-instructions.md#find-the-promises"));
     ok(!start.includes('each scenario under "How to test it"'));
   });
 
@@ -567,7 +585,7 @@ describe("card start check", () => {
       inOrder(start, [
         "### 2. Vision check",
         "### 3. Check the card",
-        "reference/reviews/card-start-review.md",
+        "reference/reviews/card-start-check-reviewer-instructions.md",
         "### 6. Resolve the correct branch",
         "### 8. Plan, then implement",
       ]),
@@ -587,7 +605,7 @@ describe("card start check", () => {
   it("fixes its own findings and asks only about the card's purpose", () => {
     const start = read(".claude/commands/linear/start.md");
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
 
     ok(
@@ -612,19 +630,19 @@ describe("card start check", () => {
   it("reads what changed since the card's description last changed", () => {
     const start = read(".claude/commands/linear/start.md");
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
     const why = read(
-      ".claude/commands/linear/reference/reviews/card-start-reads-what-changed.md",
+      ".claude/commands/linear/reference/reviews/why-card-start-reads-what-changed.md",
     );
 
     ok(brief.includes("issue description-changed-at <card-id>"));
     ok(brief.includes(".claude/tools/main_changes_since.sh <time>"));
     ok(brief.includes("made since that time"));
-    ok(brief.includes("[Why the card start reads what changed](card-start-reads-what-changed.md)"));
+    ok(brief.includes("[Why the card start reads what changed](why-card-start-reads-what-changed.md)"));
     ok(
       start.includes(
-        "[Why the card start reads what changed](reference/reviews/card-start-reads-what-changed.md)",
+        "[Why the card start reads what changed](reference/reviews/why-card-start-reads-what-changed.md)",
       ),
     );
     ok(why.includes("A plan is a map, not a contract"));
@@ -651,7 +669,7 @@ describe("card start check", () => {
     for (const path of [
       ".claude/commands/linear/reference/cards/card-language.md",
       ".claude/commands/linear/reference/cards/templates/story.md",
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     ]) {
       const text = read(path).replace(/\s+/g, " ");
 
@@ -662,7 +680,7 @@ describe("card start check", () => {
 
   it("reports five kinds of finding, each with a level", () => {
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
 
     for (const finding of [
@@ -683,7 +701,7 @@ describe("card start check", () => {
 });
 
 describe("reviewers never change the branch", () => {
-  const briefs = ["card-start-review.md", "card-check-review.md", "simplify-review.md"];
+  const briefs = ["card-start-check-reviewer-instructions.md", "card-end-check-reviewer-instructions.md", "simplification-reviewer-instructions.md"];
 
   for (const brief of briefs) {
     it(`forbids ${brief}'s reviewer every command that moves the branch`, () => {
@@ -696,7 +714,7 @@ describe("reviewers never change the branch", () => {
     });
   }
 
-  for (const brief of ["card-start-review.md", "simplify-review.md"]) {
+  for (const brief of ["card-start-check-reviewer-instructions.md", "simplification-reviewer-instructions.md"]) {
     it(`points ${brief}'s reviewer at the read-only base version of a file`, () => {
       const text = read(`.claude/commands/linear/reference/reviews/${brief}`);
 
@@ -711,7 +729,7 @@ describe("reviewers never change the branch", () => {
 
 describe("reviewer diff base", () => {
   it("reads only what the branch changed since it left main", () => {
-    for (const brief of ["card-check-review.md", "simplify-review.md"]) {
+    for (const brief of ["card-end-check-reviewer-instructions.md", "simplification-reviewer-instructions.md"]) {
       const text = read(`.claude/commands/linear/reference/reviews/${brief}`);
 
       ok(text.includes("git diff $(git merge-base origin/main HEAD)"), brief);
@@ -723,7 +741,7 @@ describe("reviewer diff base", () => {
 describe("the start and end reviewers' setting", () => {
   const files = [
     [".claude/commands/linear/start.md", "**Spawn three reviewers at once.**"],
-    [".claude/commands/linear/reference/reviews/card-check.md", "Spawn three fresh sub-agents at once"],
+    [".claude/commands/linear/reference/reviews/card-end-check.md", "Spawn three fresh sub-agents at once"],
   ];
 
   for (const [path, marker] of files) {
@@ -771,7 +789,7 @@ describe("the simplification reviewer's setting", () => {
 });
 
 describe("where reviewers look for files", () => {
-  const briefs = ["card-start-review.md", "card-check-review.md", "simplify-review.md"];
+  const briefs = ["card-start-check-reviewer-instructions.md", "card-end-check-reviewer-instructions.md", "simplification-reviewer-instructions.md"];
 
   for (const brief of briefs) {
     it(`keeps the ${brief} reviewer's searches inside the repository`, () => {

@@ -80,7 +80,7 @@ Applies to either path. These *team* board-view toggles aren't on the team API (
 
 Surface this as a closing note; setup can't do it for them.
 
-*Project* board ordering is a separate, settable concern: the pinned project's board is set to Manual ordering — by `project create` for a new project, and by step 7 for one the repo is already pinned to. The epic path sets it again via `set-project-view-manual`, in case the view was changed by hand — see [reference/cards/epic-flow.md](reference/cards/epic-flow.md). That's project-scoped, not a team toggle.
+*Project* board ordering is a separate, settable concern: the pinned project's board is set to Manual ordering — by `project create` for a new project, and by step 7 for one the repo is already pinned to. The epic path sets it again via `set-project-view-manual`, in case the view was changed by hand — see [reference/cards/epic-planning.md](reference/cards/epic-planning.md). That's project-scoped, not a team toggle.
 
 ### 7. Pin the repo to a Linear project
 

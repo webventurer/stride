@@ -85,7 +85,7 @@ If there are no review comments, stop — nothing to fix.
 
 ### 5. Load project context
 
-Read project documentation using the paths in [reference/project/project-docs.md](reference/project/project-docs.md). Check what exists — only read what is found.
+Read project documentation using the paths in [reference/project/project-doc-paths.md](reference/project/project-doc-paths.md). Check what exists — only read what is found.
 
 ### 6. Ensure correct branch
 

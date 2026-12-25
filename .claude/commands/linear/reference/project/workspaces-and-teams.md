@@ -10,7 +10,7 @@ Workspaces come from `LINEAR_*_API_KEY` env vars in `~/.env`:
 env | grep -oE '^LINEAR_[A-Z0-9_]+_API_KEY' | sort -u
 ```
 
-If none are found, add at least one `LINEAR_<WORKSPACE>_API_KEY` — see [reference/project/setup.md](setup.md).
+If none are found, add at least one `LINEAR_<WORKSPACE>_API_KEY` — see [reference/project/connect-to-linear.md](connect-to-linear.md).
 
 ## List a workspace's teams
 

@@ -1,4 +1,4 @@
-# Linear setup
+# Connect to Linear
 
 > **AI Assistant Note**: Reference this document when setting up Linear integration for a new project.
 

@@ -26,20 +26,15 @@ from stage_times import (
     merged_cards,
     record_card,
     report_text,
+    stage_named_by,
 )
 
 CARD = "WB-970"
 ASK = "AskUserQuestion"
 START = datetime(2026, 11, 7, 14, 0, 0, tzinfo=timezone.utc)
-START_CHECK_BRIEF = (
-    "Read `.claude/commands/linear/reference/reviews/card-start-review.md`"
-)
-CARD_CHECK_BRIEF = (
-    "Read `.claude/commands/linear/reference/reviews/card-check-review.md`"
-)
-SIMPLIFY_BRIEF = (
-    "Read `.claude/commands/linear/reference/reviews/simplify-review.md`"
-)
+START_CHECK_BRIEF = "Read `.claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md`"
+CARD_CHECK_BRIEF = "Read `.claude/commands/linear/reference/reviews/card-end-check-reviewer-instructions.md`"
+SIMPLIFY_BRIEF = "Read `.claude/commands/linear/reference/reviews/simplification-reviewer-instructions.md`"
 COMMIT_BRIEF = "Read `.claude/skills/commit/REVIEW.md`"
 LENSES = ("Promise by promise", "Try to break it", "Prove it")
 AUTHOR_CONFIG = ("-c", "user.name=Test", "-c", "user.email=test@example.com")
@@ -169,6 +164,34 @@ def write_card_check_twice(folder: Path, session: str = "s1"):
                 lens,
                 [begins, begins + 10, begins + 20 + number],
             )
+
+
+class BriefNameTest(unittest.TestCase):
+    """Each review is known by its brief's file name, before and after renaming."""
+
+    def assert_stages(self, briefs: dict[str, str]):
+        for brief, stage in briefs.items():
+            prompt = f"Read `.claude/commands/linear/reference/reviews/{brief}`"
+            with self.subTest(brief=brief):
+                self.assertEqual(stage_named_by(prompt), stage)
+
+    def test_new_brief_names_name_their_stage(self):
+        self.assert_stages(
+            {
+                "card-start-check-reviewer-instructions.md": "Start check",
+                "simplification-reviewer-instructions.md": "Simplification review",
+                "card-end-check-reviewer-instructions.md": "Card check",
+            }
+        )
+
+    def test_old_brief_names_still_name_their_stage(self):
+        self.assert_stages(
+            {
+                "card-start-review.md": "Start check",
+                "simplify-review.md": "Simplification review",
+                "card-check-review.md": "Card check",
+            }
+        )
 
 
 class RecorderTest(unittest.TestCase):

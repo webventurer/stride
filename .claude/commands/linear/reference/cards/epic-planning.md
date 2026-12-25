@@ -1,4 +1,4 @@
-# Epic-sized path
+# Epic planning
 
 > The recipe `/linear:plan-work` follows once size-sensing (its step 5) has decided the work is epic-sized. The decision — story by default, epic when triggers fire — stays in `plan-work.md`; this file holds the execution mechanics so the decision step stays scannable. Step numbers below refer to `/linear:plan-work`'s steps.
 

@@ -1,6 +1,6 @@
 """Guard the question a card-check stop asks for a card change (WB-947, WB-1021).
 
-`card-check.md` must point at the question template, keep its rules about
+`card-end-check.md` must point at the question template, keep its rules about
 asking, use no reviewer words in "How to ask", and neither that file nor the
 convention page may say a card-change stop shows the reviewer's verdict.
 
@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CARD_CHECK = REPO_ROOT / ".claude" / "commands" / "linear" / "reference" / "reviews" / "card-check.md"
+CARD_CHECK = REPO_ROOT / ".claude" / "commands" / "linear" / "reference" / "reviews" / "card-end-check.md"
 CONVENTION = REPO_ROOT / "docs" / "conventions" / "check-the-card-at-the-start-and-the-end.md"
 
 REVIEWER_WORDS = ("kept-unproven", "broken", "unclear", "verdict")
