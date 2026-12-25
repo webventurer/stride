@@ -4,28 +4,7 @@
 
 This guide covers how to connect Claude Code to Linear using a per-workspace API key in `~/.env`. The `/linear:*` commands talk to Linear's GraphQL API via stride's vendored `linear_cli.py` — no external CLI to install.
 
-## Quick reference
-
 **Prerequisites**: A Linear workspace and a `LINEAR_<WORKSPACE>_API_KEY` in `~/.env` (see the [install guide](https://webventurer.github.io/stride/install)).
-
-**Utility commands:**
-
-| Command | What it does |
-|:--------|:-------------|
-| `/linear:check` | Verify auth — confirm each `LINEAR_<WORKSPACE>_API_KEY` resolves, and the board matches `linear_statuses.json` |
-| `/linear:setup` | Make an empty team's columns match `linear_statuses.json`; on a team that holds cards, list what to change and change nothing |
-| `/linear:list-projects` | List all projects across connected Linear workspaces |
-| `/linear:next-steps` | Review priorities, surface PRs needing fix, recommend what to work on next |
-
-**Workflow commands:**
-
-| Command | What it does |
-|:--------|:-------------|
-| `/linear:plan-work` | Draft and create a Linear issue with optional `--research` and `--craft` flags |
-| `/linear:quick` | Ship a small change first, then file the card after merge (born Done) — for work too small to plan up front |
-| `/linear:start` | Branch, implement, validate, open PR, and review the diff in the terminal |
-| `/linear:fix` | Address GitHub PR review feedback, validate, push, and comment on the PR |
-| `/linear:finish` | Merge an approved PR, delete branches, mark issue Done |
 
 See [workflow.md](../workflow.md) for detailed command docs and typical flow.
 
