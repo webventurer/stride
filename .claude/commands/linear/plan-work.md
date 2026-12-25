@@ -331,7 +331,7 @@ Don't draft past the user's answer. The Vision is the project's stated purpose; 
 
 **State the case for filing** on "The problem:", in both modes, in plain words: how often it happened, what it costs, and what happens if nothing is done, from the check in step 8. In cross-project mode they sit beside the cross-project line.
 
-**Write the reader's half** under the `### Why this matters` heading, then a horizontal rule, then the builder's half, as the template for the card's shape sets out: five labelled lines in order ("Serves:", "Today:", "The problem:", "The change:", "Example:"), the four after "Serves:" one or two sentences each, in plain words with no file names. "Today:" holds what the code does now, from step 8's check, and any fact the builder can't find in the code.
+**Write the reader's half** with both labels in place: `**For the reader**` as the description's first line, above the `### Why this matters` heading, then under that heading five labelled lines in order ("Serves:", "Today:", "The problem:", "The change:", "Example:"), the four after "Serves:" one or two sentences each, in plain words with no file names. "Today:" holds what the code does now, from step 8's check, and any fact the builder can't find in the code. After the five lines come a horizontal rule, then `**For the builder**` and the builder's half, as the FORMAT block of the card's template has it. This holds for story, bug and epic drafts, cross-project ones included.
 
 Everything else in the draft (sizing, *What we'll do*, *What we won't do*, *Expected outcome*, *How to test it*, *Assumptions to confirm*) is filled as normal from the user's description, optionally CRAFT-sharpened, and from step 8's check of the code.
 
