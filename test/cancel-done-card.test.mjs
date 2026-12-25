@@ -84,10 +84,10 @@ describe("a card whose work is already done", () => {
     );
   });
 
-  it("is reworded, not cancelled, when only partly done", () => {
+  it("is commented on or sent back, not cancelled, when only partly done", () => {
     ok(
       step3.includes(
-        "A card that is only partly done is not cancelled: its `stale` findings reword it",
+        "A card that is only partly done is not cancelled: its `stale` findings are settled as item 8 sets out",
       ),
     );
   });
@@ -127,7 +127,7 @@ describe("a cancelled card in a batch", () => {
       ),
     );
     ok(skill.includes("it is finished, not failed"));
-    ok(skill.includes("a job already marked merged, failed or canceled keeps that state"));
+    ok(skill.includes("a job already marked merged, failed, canceled or sent back to planning keeps that state"));
     ok(skill.includes("which cards ended in Canceled"));
   });
 });

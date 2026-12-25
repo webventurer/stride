@@ -108,6 +108,8 @@ For each open PR, checks GitHub for `CHANGES_REQUESTED` reviews and unresolved c
 
 **What the brief holds.** Your words quoted exactly, the decisions you agreed in the conversation, what you ruled out, any fact the code doesn't show, and how the command was called. The drafter gets nothing else from the conversation, so it reads the card's subject the way a later builder will.
 
+**Revising a card already on the board.** `/linear:plan-work PG-123` rewrites that card instead of filing a new one, and it is the only command that changes a planned card's title or description. It takes a card in Backlog, Backburner or Todo and leaves it in its column. It writes in what still applies from the card's comments, keeps every promise you haven't asked to change, and has the same three reviewers check the result. A revision that changes what the card does is shown to you and waits for your yes, in unattended mode too; one that changes only layout or wording is saved straight away. It also moves a card from the old layout, filed before cards opened with a part for the reader, into the new one. Run it from the repo of the card's own project.
+
 **A new Vision line travels with its card.** When a card needs a line the Vision lacks, the line is worded but not written: the card carries it, the card's branch adds it, and `VISION.md` and Linear change only when the card merges.
 
 Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). Every draft's "Why this matters" section explicitly traces back to a Vision outcome, and the agent pushes back if the user's request can't be tied to one. When a broad description splits into multiple follow-ups, the follow-ups are ordered by Vision alignment — the one advancing the least-progressed Success criterion sits first.
@@ -129,7 +131,7 @@ If signals fire, a soft prompt offers three paths — break into an epic with su
 
 When you already know it's epic-sized, pass `--epic` to skip sensing and go straight to the parent-issue flow.
 
-**Cross-project quick add.** Sometimes you're working in repo `foo` and notice a task that belongs in project `bar` — and you don't have `bar` cloned locally. Pass `--project <name>` to file the issue against `bar` without leaving `foo`. The Vision check is skipped (the current repo's Vision doesn't apply to another project's work) and the issue lands in `bar`'s Backlog. When `bar`'s owner picks it up via `/linear:start` from inside `bar`'s repo, full Vision-anchored implementation kicks in there.
+**Cross-project quick add.** Sometimes you're working in repo `foo` and notice a task that belongs in project `bar` — and you don't have `bar` cloned locally. Pass `--project <name>` to file the issue against `bar` without leaving `foo`. The Vision check is skipped (the current repo's Vision doesn't apply to another project's work) and the issue lands in `bar`'s Backlog. From inside `bar`'s repo, `/linear:plan-work` on that card ties it to `bar`'s Vision, and `/linear:start` then builds it there.
 
 **Usage**:
 
@@ -138,6 +140,7 @@ When you already know it's epic-sized, pass `--epic` to skip sensing and go stra
 - `/linear:plan-work --craft "add dark mode toggle"` — auto-run [CRAFT prompt refinement](/skills/craft)
 - `/linear:plan-work --research --craft "description"` — research + CRAFT combined
 - `/linear:plan-work --epic "Bulk blog processing across 200 articles"` — skip size-sensing, draft as a parent-issue epic
+- `/linear:plan-work PG-123` — revise a card already on the board; add `"what to change"` to say what
 - `/linear:plan-work --project bar "task description"` — file into a different Linear project, skip the Vision check
 
 ### /linear:quick
@@ -168,7 +171,11 @@ The merge fires *only* on an explicit ship phrase — the agent never decides on
 
 Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). The command surfaces the outcome the issue serves (extracted from its "Why this matters" section) and carries it as context throughout implementation. A line planning worded but not written is added by the card's branch, in its first commit.
 
-**The check at the start looks only at what is new.** A card that has passed a check carries a comment saying so. If nothing has reached `main` since, nobody has commented on the card or its siblings, and the card reads the same, the start check is skipped and says why. If something has, the reviewers look only at what changed. A card with no such comment, or reworded since, is checked in full.
+**The check at the start looks only at what is new.** A card that has passed a check carries a comment saying so. If nothing has reached `main` since, nobody has commented on the card or its siblings, and the card reads the same, the start check is skipped and says why. If something has, the reviewers look only at what changed. A card with no such comment, or whose text has changed since, is checked in full.
+
+**The card's text stays as it was planned.** What a check, the build or another card's lesson teaches goes on the card as a comment, and the builder and reviewers read it with the card. When a promise can't be kept, or has to change, the card goes back to Backlog with one comment naming the `/linear:plan-work` command that revises it, and nothing merges for it, as [only planning changes the card](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#only-planning-changes-the-card) sets out.
+
+**A card in the old layout isn't started.** A story or bug filed before cards opened with a part for the reader stays where it is, and the command says to run `/linear:plan-work` on it first. One already in Doing or In Review carries on.
 
 **Late checks stop only for the card's main promise.** Once work has started, a repeated check fixes only what would break that promise, plus the few findings that always stop. Everything else becomes a note that starts no new round, as [late rounds](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#late-rounds) sets out.
 
@@ -176,7 +183,7 @@ Requires `VISION.md` ([see why](#vision-is-a-hard-prerequisite)). The command su
 
 The agent groups commits by purpose and squashes similar ones into single commits with rewritten messages. Conservative by default — when uncertain whether two commits belong together, they stay separate. The user gates via terminal review and can recover the original commits via reflog if a squash was wrong.
 
-Treats the issue as the agreed specification — outcome, boundary, constraints, and proof — then derives an implementation checklist from the repository as it exists when work starts. The checklist names the affected files or responsibilities and the checks that prove the result; `/linear:start` shows it before editing and marks items complete as it works. It proceeds without an approval gate when the plan clearly satisfies the issue, and pauses only when the code exposes a missing decision, contradiction, or required scope expansion. The card is the contract; the checklist is the current route. Branches are created inline by default — no "worktree or inline?" prompt. To run on a worktree instead, pass `--worktree` to `/linear:start`, which hands the card to a new terminal tab.
+Treats the issue as the agreed specification — outcome, boundary, constraints, and proof — then derives an implementation checklist from the repository as it exists when work starts. The checklist names the affected files or responsibilities and the checks that prove the result; `/linear:start` shows it before editing and marks items complete as it works. It proceeds without an approval gate when the plan clearly satisfies the issue, and stops only when the code shows that a promise can't be kept or has to change. The card is the contract; the checklist is the current route. Branches are created inline by default — no "worktree or inline?" prompt. To run on a worktree instead, pass `--worktree` to `/linear:start`, which hands the card to a new terminal tab.
 
 **Two ways to run it.** One card while you watch is the simple way to start: `/linear:start PG-205` works that card in your own session and folder, in either mode, so you see each step, and in interactive mode it stops at the pull request for you. The background way is for when you have several cards and want to keep making quick changes: with no card on `main`, it runs the cards at the top of Todo as a batch, side by side, each card in its own worktree, while you work in a second session. Unattended mode carries on, starting the next card as soon as a running one finishes, and interactive mode runs one batch and stops. When only one card can start in interactive mode, it is worked in your own folder, so start it with `--worktree` to keep the foreground on `main`. Naming an epic from `main` runs its Todo cards as a batch, and with no card on another branch it resumes the card that branch names. [Foreground loop, background structure](/patterns/foreground-loop-background-structure) sets out the two lanes, and [`/parallel-sessions`](/skills/parallel-sessions) runs the batch.
 
@@ -213,7 +220,7 @@ Reviewer feedback takes priority over the original issue — plans evolve throug
 
 ### /linear:finish
 
-**Finish the issue.** Runs build + tests (stops if they fail), re-checks the change against its card if the card's own change or wording moved since the last passing check (work pulled in from `main` without a clash doesn't count), [unless only unpromised docs or card wording changed, and neither a promise nor behaviour did](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#at-the-end) (stops if a promise is still broken, except that a [late check](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#late-rounds) only notes what leaves the card's main promise whole), merges the PR with `--merge` so each atomic commit lands on `main` intact, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
+**Finish the issue.** Runs build + tests (stops if they fail), re-checks the change against its card if the card's own change, its wording or the comments that clarify it moved since the last passing check (work pulled in from `main` without a clash doesn't count), [unless only unpromised docs or card wording changed, and neither a promise nor behaviour did](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#at-the-end) (stops if a promise is still broken, and sends the card back to planning if it can't be kept, except that a [late check](https://github.com/webventurer/stride/blob/main/docs/conventions/check-the-card-at-the-start-and-the-end.md#late-rounds) only notes what leaves the card's main promise whole), merges the PR with `--merge` so each atomic commit lands on `main` intact, switches to main, deletes local and remote branches, and marks the issue Done in Linear.
 
 The merge commit carries only the default subject. The branch's own commits explain what was built and why, each reading as if the work was done right the first time — no mention of rejections, fix cycles, or iterations.
 

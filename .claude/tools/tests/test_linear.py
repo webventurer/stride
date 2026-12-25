@@ -1798,6 +1798,8 @@ def todo_card(identifier: str, open_blockers: list[str]) -> dict:
         "sortOrder": 1.0,
         "blockers": open_blockers,
         "open_blockers": open_blockers,
+        "labels": {"nodes": []},
+        "state": {"name": "Todo"},
     }
 
 
@@ -1847,6 +1849,8 @@ def test_next_batch_takes_a_card_whose_only_blocker_is_done():
             "description": "",
             "priority": 0,
             "sortOrder": 0.0,
+            "labels": {"nodes": []},
+            "state": {"name": "Todo"},
             "inverseRelations": relation_nodes(),
         },
         {
@@ -1856,6 +1860,8 @@ def test_next_batch_takes_a_card_whose_only_blocker_is_done():
             "description": "",
             "priority": 0,
             "sortOrder": 1.0,
+            "labels": {"nodes": []},
+            "state": {"name": "Todo"},
             "inverseRelations": relation_nodes(("blocks", "WB-9", "completed")),
         },
     ]
@@ -2346,6 +2352,45 @@ def test_start_choice_ends_with_each_reason_when_only_waiting_cards_remain():
             "C": "blocked by X",
         },
     }
+
+
+def test_start_choice_leaves_out_an_old_layout_story_or_bug_and_no_other():
+    old_story = todo_card("WB-1", []) | {"description": OLD_SHAPE}
+    old_bug = old_story | {
+        "identifier": "WB-2",
+        "labels": {"nodes": [{"name": "Bug"}]},
+    }
+    old_epic = old_story | {
+        "identifier": "WB-3",
+        "labels": {"nodes": [{"name": "Epic"}]},
+    }
+    new_story = todo_card("WB-4", []) | {"description": NEW_SHAPE}
+    cards = [old_story, old_bug, old_epic, new_story]
+
+    lines = run_next_batch(cards, set())
+
+    assert {c["identifier"]: c["reason"] for c in lines} == {
+        "WB-1": "in the old layout: run /linear:plan-work WB-1 first",
+        "WB-2": "in the old layout: run /linear:plan-work WB-2 first",
+        "WB-3": None,
+        "WB-4": None,
+    }
+    assert start_choice_on_main(cards, set()) == {
+        "action": "batch",
+        "cards": ["WB-3", "WB-4"],
+    }
+
+
+def test_list_todo_cards_asks_for_what_the_layout_check_reads():
+    reply = ok_response({"issues": {"nodes": []}})
+    with (
+        patch("linear.bearer_token", return_value="lin_test"),
+        patch("linear.requests.post", return_value=reply) as mock,
+    ):
+        linear.list_todo_cards("Stride")
+
+    assert "labels { nodes { name } }" in sent_query(mock)
+    assert "state { name }" in sent_query(mock)
 
 
 def test_waits_for_answer_reads_the_cards_own_comments():

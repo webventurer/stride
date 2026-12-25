@@ -300,7 +300,14 @@ def list_considered_todo_cards(
     ordered = cards_in_work_order(list_todo_cards(project))
     if epic:
         ordered = cards_of_epic(ordered, epic.upper())
-    asked = [c | {"waits_on_answer": waits_for_answer(c)} for c in ordered]
+    asked = [
+        c
+        | {
+            "waits_on_answer": waits_for_answer(c),
+            "old_layout": rewrite_template(c) != "none",
+        }
+        for c in ordered
+    ]
     in_hand = frozenset(files_in_hand(main_folder()))
     return considered_cards(
         asked, size, frozenset(s.upper() for s in started), in_hand

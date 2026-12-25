@@ -21,11 +21,13 @@ def card(
     files: tuple[str, ...] = (),
     open_blockers: tuple[str, ...] = (),
     waits_on_answer: bool = False,
+    old_layout: bool = False,
 ) -> dict:
     named = ", ".join(f"`{name}`" for name in files)
     return described(identifier, f"### What we'll do\n\nChange {named}.\n") | {
         "open_blockers": list(open_blockers),
         "waits_on_answer": waits_on_answer,
+        "old_layout": old_layout,
     }
 
 
@@ -36,6 +38,7 @@ def described(identifier: str, description: str) -> dict:
         "description": description,
         "open_blockers": [],
         "waits_on_answer": False,
+        "old_layout": False,
     }
 
 
@@ -55,6 +58,23 @@ def test_considered_cards_leaves_out_a_card_waiting_on_an_answer():
     assert reasons(considered_cards(cards, 3)) == {
         "A": "waits for an answer to a lesson question",
         "B": None,
+    }
+
+
+def test_considered_cards_names_the_command_for_an_old_layout_card():
+    cards = [card("WB-1", old_layout=True), card("WB-2")]
+
+    assert reasons(considered_cards(cards, 3)) == {
+        "WB-1": "in the old layout: run /linear:plan-work WB-1 first",
+        "WB-2": None,
+    }
+
+
+def test_considered_cards_names_the_command_even_when_the_card_is_blocked():
+    cards = [card("WB-1", open_blockers=("WB-9",), old_layout=True)]
+
+    assert reasons(considered_cards(cards, 3)) == {
+        "WB-1": "in the old layout: run /linear:plan-work WB-1 first"
     }
 
 

@@ -243,11 +243,9 @@ describe("card halves", () => {
     }
   });
 
-  it("every step that rewords a card rewords both halves", () => {
+  it("planning, which alone writes a card's text, changes both halves together", () => {
     for (const path of [
-      ".claude/commands/linear/start.md",
-      ".claude/commands/linear/reference/reviews/card-end-check.md",
-      ".claude/commands/linear/reference/cards/carry-lessons.md",
+      ".claude/commands/linear/plan-work.md",
       ".claude/commands/linear/reference/cards/card-language.md",
     ]) {
       ok(/both halves/.test(read(path)), path);

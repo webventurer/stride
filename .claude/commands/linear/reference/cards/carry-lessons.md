@@ -21,7 +21,7 @@ Take the lessons from these records, never from memory of the build.
 
 State each start-check stop or note, and each row of the `## Card check` record whose verdict is Fixed, Not acted on or Note, as one rule about how a promise is worded or tested. For example, a finding that a promise naming two worktree locations was tested for one becomes "a promise naming two situations needs a test for each". Each line of `## Lessons for later cards` is a lesson as it stands.
 
-Then judge each lesson with [moves the needle](../shared-rules/moves-the-needle.md). The judgement decides only whether a card in Todo is reworded or a card is asked a question. A lesson that has come back, which a comment on a card in Todo or the `## Card check` record of another recently merged pull request shows (read them when a lesson looks familiar), or that would cost a lot even once, can reword a card or raise a question. A lesson that only repeats a **Lesson from** comment on the merged card is that same sighting, so neither that comment nor its copies on other cards show it came back. A one-off that cost little is commented on each card it applies to, no card in Todo is reworded for it, and it is named in step 5's report.
+Then judge each lesson with [moves the needle](../shared-rules/moves-the-needle.md). The judgement decides only which lessons step 5's report names as one-offs: every lesson is commented on each card it applies to. A lesson that has come back, which a comment on a card in Todo or the `## Card check` record of another recently merged pull request shows (read them when a lesson looks familiar), or that would cost a lot even once, moves the needle. A lesson that only repeats a **Lesson from** comment on the merged card is that same sighting, so neither that comment nor its copies on other cards show it came back.
 
 ## 3. Find the cards still to come
 
@@ -36,28 +36,28 @@ Give one `--batch` for each card of the merged card's batch, as the coordinator'
 
 ## 4. Tell each card
 
-A card in Todo is reworded first, when a lesson that passed moves the needle changes one of its lines. Reword only the lines it changes, in both halves of the card where a line appears in each, and save the card:
+A lesson reaches a card as a comment. This step never changes a card's title or description, never adds or removes a card, and moves only a card in Todo that a lesson breaks. A lesson breaks a card when it means a promise can't be kept, or has to be added, dropped or changed, or the card's purpose changes, as [comment or send back](comment-or-send-back.md) sets out.
 
-```bash
-uv run .claude/tools/linear_cli.py issue update <id> --description @<file>
-```
-
-Then post one comment on each card a lesson applies to, headed **Lesson from <merged card>**, following [Linear card language](card-language.md). It names each lesson and why it applies to that card, and a reworded card's comment also lists each changed line:
+Post one comment on each card a lesson applies to, headed **Lesson from <merged card>**, following [Linear card language](card-language.md). It names each lesson and how the card's promise should be read or proved because of it:
 
 ```bash
 uv run .claude/tools/linear_cli.py comment create <id> --body @<file>
 ```
 
-A card in Doing, In Review, Backlog or Backburner gets the comment only, so a running build isn't changed under it. Its session reads the comment before its work merges, and its [start check](../reviews/card-start-check-reviewer-instructions.md) reads it when it starts.
-
 > **Lesson from WB-123**
 >
-> A promise naming two situations needs a test for each. This card's promise names two. Old line: "works for a new repo and an existing one". New line: "works for a new repo" and "works for an existing repo".
+> A promise naming two situations needs a test for each. This card promises it "works for a new repo and an existing one", so test each of the two.
 
-**When a lesson would change what a card is for or how far it goes**, don't edit the card. Post the question as a comment on it, headed **Lesson question from <merged card>**, and leave the card as it is. The question carries the four labelled parts in order, as [asking the user](../shared-rules/asking-the-user.md) sets out, under that heading. In interactive mode, ask the user there and then. In unattended mode, finish the remaining steps of `/linear:finish` and report the question. The card waits for its answer. A card started by name stops there, before the next card starts. A run through Todo leaves only that card out of its later batches and carries on with the others, even when that card is the only one running. A card being built in a batch doesn't merge: [`/parallel-sessions`](../../../../skills/parallel-sessions/SKILL.md#5-watch-and-check) holds its go. [`/linear:start`](../../start.md) step 1 stops on a card started by name while a lesson question on it has no later comment starting `Answer:`. In interactive mode, post the user's reply as a comment starting `Answer:`.
+When a lesson breaks the card, its column decides what else happens. Read the column again just before acting, because a card can start while this step runs:
 
-This step only rewords card descriptions and posts comments. It never adds or removes a card, or moves one between columns.
+| Column | What a lesson that breaks the card does |
+|:-------|:----------------------------------------|
+| Todo | [Send the card back](comment-or-send-back.md#sending-a-card-back). Its one send-back comment names the lesson and the merged card, in place of the **Lesson from** comment |
+| Doing or In Review | Post the **Lesson from** comment and leave the card where it is. The session building it reads the comment before its work merges and applies the same rule |
+| Backlog or Backburner | The card stays where it is. The **Lesson from** comment says what can't be kept and names the command that revises it, `/linear:plan-work WB-123` with the card's own number |
+
+Post no question of your own about a lesson: a send-back carries it. A card that already holds a **Lesson question from** another card with no later comment starting `Answer:` still waits for its answer, as [`/linear:start`](../../start.md) step 1, a [Todo run](../batches/todo-run.md) and [`/parallel-sessions`](../../../../skills/parallel-sessions/SKILL.md#5-watch-and-check) set out.
 
 ## 5. Report what happened
 
-End with one line for the summary: each card that got a lesson comment or a lesson question, grouped by column, with the Todo cards reworded and the one-off lessons named and left. Report "no lesson for cards to come" only when no card step 3 listed needed a comment or a question, still naming any one-off lessons.
+End with one line for the summary: each card that got a lesson comment, grouped by column, with the cards sent back to planning and the one-off lessons named and left. Report "no lesson for cards to come" only when no card step 3 listed needed a comment, still naming any one-off lessons.

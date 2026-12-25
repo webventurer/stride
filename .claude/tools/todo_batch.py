@@ -5,7 +5,8 @@ passes the rules, until the batch holds `parallel-sessions` cards or Todo
 runs out. A card is out while any card blocking it is not Done, out while a
 lesson question on it has no answer, and out when a run has already started it
 and it is still in Todo, and out while it names a file the person has changed
-by hand in the main folder and not yet pushed. A file name that two cards share
+by hand in the main folder and not yet pushed. A card in the old layout is out
+until `/linear:plan-work` has revised it. A file name that two cards share
 never holds one out: each card runs in its own worktree and the merge, one card
 at a time, sorts out a shared file.
 
@@ -43,6 +44,11 @@ def considered_cards(
 def reason_left_out(
     card: dict, started: frozenset[str], in_hand: frozenset[str]
 ) -> str | None:
+    if card["old_layout"]:
+        return (
+            "in the old layout: run /linear:plan-work "
+            f"{card['identifier']} first"
+        )
     if card["open_blockers"]:
         return "blocked by " + ", ".join(card["open_blockers"])
     if card["waits_on_answer"]:

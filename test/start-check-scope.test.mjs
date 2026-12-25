@@ -44,12 +44,11 @@ describe("the start check after an earlier check", () => {
     );
   });
 
-  it("records the wording as it read before the check, or as the check reworded it", () => {
+  it("records the wording as it read before the check", () => {
     ok(
       inOrder(startCheck, [
         "> /tmp/<identifier>/checked.json",
         "**Spawn three reviewers at once.**",
-        "into `checked.json`",
         "--checked @/tmp/<identifier>/checked.json",
       ]),
     );
@@ -81,7 +80,7 @@ describe("the start check after an earlier check", () => {
   });
 
   it("records a check that cancels an already-done card", () => {
-    ok(startCheck.includes("Post the check record (item 10) too"));
+    ok(startCheck.includes("Post the check record (item 9) too"));
   });
 
   it("spawns nobody and says why when nothing changed", () => {

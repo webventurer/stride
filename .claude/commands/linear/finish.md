@@ -210,7 +210,7 @@ A worked before/after:
 Same content, ten times the readability.
 
 - **stated**: the agent was overconfident; user override stands. Continue to step 8.
-- **alternative**: post a one-line Linear comment via `uv run .claude/tools/linear_cli.py comment create <issue-id> --body "..."` naming the agent's drift catch and the user-picked criterion. Continue to step 8. The drift is named on the issue; the body isn't auto-rewritten.
+- **alternative**: post a one-line Linear comment via `uv run .claude/tools/linear_cli.py comment create <issue-id> --body "**Vision trace** ..."` naming the agent's drift catch and the user-picked criterion. The heading marks it as stride's own record, so it [clarifies no promise](reference/cards/comment-or-send-back.md#which-comments-clarify-a-card). Continue to step 8. The drift is named on the issue; the card's text stays as it is.
 - **neither**: drop into the no-exact-fit path below.
 
 In unattended mode, post the same one-line comment naming the clean alternative
@@ -225,8 +225,8 @@ plain-English explanation of why the fit is thin.
 
 Then tend the Vision with [`/vision-evolve`](../../skills/vision-evolve/SKILL.md),
 in interactive and unattended mode alike. It changes `VISION.md` itself and
-needs no sign-off. Post a one-line comment on the issue naming the gap, then
-continue once the trace plainly fits the changed Vision.
+needs no sign-off. Post a one-line comment on the issue naming the gap, opening
+with the same `**Vision trace**` heading, then continue once the trace plainly fits the changed Vision.
 
 #### When in doubt, treat it as no exact fit
 
@@ -246,6 +246,8 @@ instead of needing a separate PR.
 Follow [card end check](reference/reviews/card-end-check.md), starting from [Before merge: is the record current?](reference/reviews/card-end-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed, Not acted on or Note, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/reviews/card-end-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
 
 A check run here after an earlier end check is a [late round](reference/reviews/late-round-stop-rule.md): write the stop rule before the reviewers start, and fix only what it stops. Every other finding that holds is a `Note` row, which passes and starts no new round.
+
+A comment that clarified the card after its last check is checked here, before the merge, because the card's wording includes it. When a promise can't be kept, or has to be added, dropped or changed, [send the card back](reference/cards/comment-or-send-back.md#sending-a-card-back) and stop here: don't merge, leave the branch and the pull request open, and run none of the steps below.
 
 ### 9. Merge (preserve commits)
 
@@ -333,7 +335,7 @@ Only set Done status. Skip if already Done. Never set any other status.
 
 ### 12. Carry the lessons to the cards still to come
 
-Before the next card starts, carry what this card taught to every card still to come. Follow [carry lessons](reference/cards/carry-lessons.md). Carry the one-line result into the summary in step 17. As a `/parallel-sessions` job, also send that line to the coordinator at once, before step 13, because a card still being built may be about to open its pull request.
+Before the next card starts, carry what this card taught to every card still to come. Follow [carry lessons](reference/cards/carry-lessons.md): each lesson is a comment, and a card in Todo that a lesson breaks goes back to planning. Carry the one-line result into the summary in step 17. As a `/parallel-sessions` job, also send that line to the coordinator at once, before step 13, because a card still being built may be about to open its pull request.
 
 ### 13. Check milestone completion
 

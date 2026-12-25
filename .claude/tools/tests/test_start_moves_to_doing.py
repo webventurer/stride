@@ -1,7 +1,7 @@
 """
 Guard that /linear:start moves a card to Doing before its card check (WB-1042).
 
-A card the card check rewords or cancels used to reach the move only if the
+A card the card check sends back or cancels used to reach the move only if the
 session remembered a later step. The move now comes first, so nothing the card
 check does can skip it.
 
@@ -26,9 +26,7 @@ def test_the_move_to_doing_comes_before_the_card_check():
     assert text.index("--state Doing") < text.index(CARD_CHECK_HEADING)
 
 
-def test_the_old_card_rewrite_comes_after_the_move_to_doing_and_before_the_reviewers():
+def test_an_old_layout_card_is_stopped_before_the_move_to_doing():
     text = START.read_text()
 
-    rewrite = text.index("reference/cards/rewrite-old-card.md")
-    assert text.index("--state Doing") < rewrite
-    assert rewrite < text.index("**Spawn three reviewers at once.**")
+    assert text.index("issue rewrite-template") < text.index("--state Doing")

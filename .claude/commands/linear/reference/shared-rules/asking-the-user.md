@@ -6,7 +6,7 @@ A stop is only worth it if the user can decide in seconds.
 
 ## An edge case of a decision you've already made
 
-An edge case of a decision the user has already made keeps their intent, so it is not a question for them. The coordinator settles it, records it in the run's decisions, and lists it in the final report, including any rewording of the user's decision on the card.
+An edge case of a decision the user has already made keeps their intent, so it is not a question for them. The coordinator settles it, records it in the run's decisions, and lists it in the final report. When the card's promise needs it spelt out, the coordinator posts a [clarifying comment](../cards/comment-or-send-back.md#a-clarifying-comment) saying which decision it extends and how. The card's title and description stay as they are.
 
 A job that meets one asks its coordinator, not the user. A card run on its own, with no coordinator, settles it itself and names it in its summary.
 
@@ -19,9 +19,9 @@ A question has four labelled parts, in this order and nothing more:
 1. **Context:** what this part of stride does, with an everyday comparison, and what recently changed.
 2. **The gap:** what is still missing or wrong.
 3. **The question:** one question, answerable yes or no, or by choosing one of two. When only the user can supply a value or their own wording, the question asks for that one thing instead.
-4. **My answer:** the recommendation and why, kept short. When the answer is a change to a card, the new wording is quoted here, ready to approve.
+4. **My answer:** the recommendation and why, kept short. When the answer is a change to a card, the new wording is quoted here, ready to approve, with the command that makes the change once the user says yes: `/linear:plan-work WB-123`. The step that asked never makes it.
 
-A lesson question's heading, **Lesson question from <card>**, stays as the first line of its comment. It is a heading, not a fifth part.
+When the question [sends a card back](../cards/comment-or-send-back.md#sending-a-card-back), the heading `**Sent back to planning**` is the first line of its comment. It is a heading, not a fifth part.
 
 ## Who it is written for
 

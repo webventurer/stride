@@ -31,9 +31,9 @@ def how_to_ask_section() -> str:
 def test_points_at_the_template_and_keeps_its_rules():
     section = how_to_ask_section()
     assert "asking-the-user.md" in section
-    assert "One finding per question" in section
+    assert "One comment, however many promises" in section
     assert "The card's words" in section
-    assert "The user answers no" in section
+    assert "Only what sends the card back" in section
 
 
 def test_how_to_ask_uses_no_reviewer_words():

@@ -1,10 +1,12 @@
 ---
-description: Draft a Linear story, epic, or bug anchored to a Vision outcome, before any code.
+description: Draft a Linear story, epic, or bug anchored to a Vision outcome, or revise a planned card, before any code.
 ---
 
 # Plan work and create a Linear issue
 
 Accepts a description and optional flags: `/plan-work --research --craft --epic --bug --project <name> "add error handling to API calls"`.
+
+Given a card's number, `/plan-work WB-123` or `/plan-work WB-123 "what to change"`, it revises that card instead of filing a new one: follow [revise a card already on the board](#revise-a-card-already-on-the-board).
 
 Read [unattended mode](reference/shared-rules/unattended.md) after resolving `.stride.json`. Unattended mode skips optional refinement and approval prompts, but never drafts past duplicate, scope, project, or Vision ambiguity.
 
@@ -40,6 +42,59 @@ Read [unattended mode](reference/shared-rules/unattended.md) after resolving `.s
 - Priority defaults to Medium. Only upgrade if the user says it's urgent or the description implies user-facing impact (breakage, a time-sensitive launch, etc.).
 - The code check and research mode exist to improve the draft, not to produce an audit. In the draft, summarise patterns, don't catalogue the repo.
 
+## Revise a card already on the board
+
+This is the only place stride changes the title or description of a card already on the board. Every other step [comments or sends the card back](reference/cards/comment-or-send-back.md), and the command it names is this one. The steps below apply to a revision with these differences.
+
+1. **Ask stride whether the card can be revised,** after step 0 has resolved the project:
+
+   ```bash
+   uv run .claude/tools/linear_cli.py issue can-revise WB-123
+   ```
+
+   A revision takes a card in Backlog, Backburner or Todo of the project it is run in, and leaves it in its column. When `can_revise` is `false`, show the `reason` and stop: the command changes nothing. A card of another project is revised by running the command from that project's repo, so `--project` doesn't go with a card's number.
+
+2. **Take the shape from the card, not from steps 5 and 6.** A card whose title starts `Epic: ` uses the epic template, one labelled `Bug` the bug template, and any other the story template. A revision skips the checks meant for new work: the duplicate search (step 3), and whether the card will move the needle and whether it is quick-sized (step 8). The Vision check (step 1) and the rest of the code check run as they do for a new card.
+
+3. **Give the drafter the card and its comments.** Save them into the run's folder in step 7, before the brief is written:
+
+   ```bash
+   uv run .claude/tools/linear_cli.py issue get WB-123 > <card-folder>/before.json
+   uv run .claude/tools/linear_cli.py comment save WB-123 --to <card-folder>/comments.md
+   uv run .claude/tools/linear_cli.py issue rewrite-template WB-123
+   ```
+
+   The brief names both files, quotes what the person asked to change, and says the draft is a revision. Add this to the drafter's prompt: `This is a revision of WB-123. Its text is in <card-folder>/before.json and its comments in <card-folder>/comments.md. Start from the card as it is, keeping every promise the person hasn't asked to change, and write in what still applies from the comments. Skip step 8's moves-the-needle and quick-sized checks: the card is already filed, so it always gets a description.` Wording a **Sent back to planning** comment offers is a proposal until the person says yes to it. When `rewrite-template` prints `"story"` or `"bug"`, the card is in the old layout and the answer names its template: the drafter also follows [rewrite an old card](reference/cards/rewrite-old-card.md).
+
+4. **Have the draft checked as step 12 sets out.** In each reviewer's prompt, say the card is `a draft not yet filed, a revision of WB-123`, and add `Its comments are in <card-folder>/comments.md.` A revision counts as a draft, so the labels and the five lines of the reader's half are checked even when the card on the board has none. When all three find it already done, save nothing and leave the card where it is.
+
+5. **Show a revision that changes what the card does,** and wait for a yes, in unattended mode too. That is a promise added, dropped or changed, or a new purpose. Show the draft as step 13 sets out, naming each promise that differs, old beside new. When the revision changes only its layout or wording, or writes in a comment that clarifies a promise, save it without asking. An epic follows the same rule in place of step 13's approval.
+
+6. **Read the comments again just before saving.** When one arrived since item 3, write in what applies and check it against the draft first; if that changes what the card does, go back to item 5. Then save the title and description, in place of step 14's create:
+
+   ```bash
+   uv run .claude/tools/linear_cli.py comment save WB-123 --to <card-folder>/comments.md
+   uv run .claude/tools/linear_cli.py issue revise WB-123 --title @<card-folder>/title.txt --description @<card-folder>/description.md
+   ```
+
+   It reads the column again as it saves. When the card has started or closed in the meantime, it says so and changes nothing: show that and stop.
+
+7. **Post one comment** headed `**Card revised**`, following [Linear card language](reference/cards/card-language.md). It lists each line that changed, old beside new, and which comments were written in. For a card that was in the old layout it is the comment [rewrite an old card](reference/cards/rewrite-old-card.md) describes, and no second one is posted. Comments from before it stop counting, because the text now carries them:
+
+   ```bash
+   uv run .claude/tools/linear_cli.py comment create WB-123 --body @<comment-file>
+   uv run .claude/tools/linear_cli.py comment list WB-123
+   ```
+
+   When the list holds an earlier comment that the revision never read, because it arrived during the save, post its words again under `**Clarifies this card**`, naming the comment it repeats, so it still counts. Then post the card's new check record, as step 14 does for a new card:
+
+   ```bash
+   uv run .claude/tools/linear_cli.py issue get WB-123 > <card-folder>/filed.json
+   uv run .claude/tools/linear_cli.py issue record-check WB-123 --read-at "$(cat <card-folder>/read-at.txt)" --checked @<card-folder>/filed.json --findings @<card-folder>/findings.md
+   ```
+
+End with step 15's receipt line, adding the column the card is still in.
+
 ## Steps
 
 ### 0. Resolve project
@@ -69,7 +124,7 @@ Otherwise, read `VISION.md` from the repo root. If it's missing, stop and sugges
 
 ### 2. Parse arguments
 
-Extract the description and flags from `$ARGUMENTS`. If there is no description, ask the user for one. Determine if `--research`, `--craft`, `--epic`, and/or `--bug` are present. (`--project` is parsed in step 0.)
+Extract the description and flags from `$ARGUMENTS`. If there is no description, ask the user for one. Determine if `--research`, `--craft`, `--epic`, and/or `--bug` are present. (`--project` is parsed in step 0.) When the first argument is a card's number, any description after it says what to change, and none is needed.
 
 `--worktree` belongs to `/linear:start`. If it is passed here, error and stop: *"`--worktree` is part of `/linear:start`. File the issue first, then `/linear:start <id> --worktree` from the new session."*
 
@@ -327,7 +382,7 @@ Don't draft past the user's answer. The Vision is the project's stated purpose; 
 
 **Cross-project mode** (`--project` flag was passed): the current repo's Vision doesn't apply. Replace the *"Serves:" → Vision criterion* requirement with a single line, which becomes the card's "Serves:" line:
 
-> *"Cross-project draft — Vision anchoring deferred. Re-anchor via `/linear:start` from within the target project's repo when the work is picked up."*
+> *"Cross-project draft — Vision anchoring deferred. Re-anchor by running `/linear:plan-work` on this card from within the target project's repo before the work is picked up."*
 
 **State the case for filing** on "The problem:", in both modes, in plain words: how often it happened, what it costs, and what happens if nothing is done, from the check in step 8. In cross-project mode they sit beside the cross-project line.
 

@@ -16,9 +16,11 @@ function cardTextWriters() {
     .filter((name) => name.endsWith(".md"))
     .filter((name) => {
       const command = read(name);
-      return ["linear_cli.py issue create", "linear_cli.py comment create"].some(
-        (write) => command.includes(write),
-      );
+      return [
+        "linear_cli.py issue create",
+        "linear_cli.py issue record-check",
+        "linear_cli.py comment create",
+      ].some((write) => command.includes(write));
     })
     .sort();
 }
