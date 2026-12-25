@@ -6,6 +6,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  writeFileSync,
 } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
@@ -24,11 +25,6 @@ export function walkFiles(root, base = root) {
   return paths;
 }
 
-export function copyFile(srcFile, destFile) {
-  mkdirSync(dirname(destFile), { recursive: true });
-  copyFileSync(srcFile, destFile);
-}
-
 // A skill path left as a symlink to a directory that has since moved would
 // make mkdir throw ENOENT part-way through the install. Stride owns these
 // names, so a dead link is replaced with the real files.
@@ -40,10 +36,42 @@ export function isDanglingSymlink(path) {
   }
 }
 
-export function contentsMatch(srcFile, destFile) {
-  return hashFile(srcFile) === hashFile(destFile);
+export function hashFile(path) {
+  return hashContent(readFileSync(path));
 }
 
-function hashFile(path) {
-  return createHash("sha256").update(readFileSync(path)).digest("hex");
+function hashContent(content) {
+  return createHash("sha256").update(content).digest("hex");
+}
+
+// A shipped file is either a source file to copy or text made at install time.
+export function hashEntry({ src, content }) {
+  return src ? hashFile(src) : hashContent(content);
+}
+
+export function matchesEntry(entry, destFile) {
+  return hashEntry(entry) === hashFile(destFile);
+}
+
+export function writeEntry({ src, content }, destFile) {
+  mkdirSync(dirname(destFile), { recursive: true });
+  if (src) copyFileSync(src, destFile);
+  else writeFileSync(destFile, content);
+}
+
+export function isUnderSymlink(root, rel) {
+  let current = root;
+  for (const part of rel.split("/")) {
+    current = join(current, part);
+    if (isSymlink(current)) return true;
+  }
+  return false;
+}
+
+function isSymlink(path) {
+  try {
+    return lstatSync(path).isSymbolicLink();
+  } catch {
+    return false;
+  }
 }

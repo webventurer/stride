@@ -7,13 +7,17 @@ import {
   readFileSync,
   realpathSync,
   rmdirSync,
+  rmSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { codex } from "../install/agents/codex/index.mjs";
+import { removeJunkFolders } from "../install/cleanup.mjs";
+import { isUnderSymlink } from "../install/files.mjs";
 import { removeSection } from "../install/gitignore.mjs";
+import { RECORD_PATH } from "../install/record.mjs";
 import {
   SKILL_NAMES,
   skillFootprintLines,
@@ -49,6 +53,11 @@ function walkFiles(root, base = root) {
     else paths.push(relative(base, full));
   }
   return paths;
+}
+
+function removeRecord() {
+  if (isUnderSymlink(destRoot, RECORD_PATH)) return;
+  rmSync(join(destRoot, RECORD_PATH), { force: true });
 }
 
 function removeStrideFiles(dir) {
@@ -154,7 +163,9 @@ function main() {
   refuseInStrideRepo();
   console.log("\nstride — uninstalling\n");
 
+  removeRecord();
   DIRS.forEach(removeStrideFiles);
+  removeJunkFolders(destRoot, ".claude/stride");
   AGENTS.forEach(uninstallAgent);
   cleanSettingsFile();
   removeGitignoreSection();
