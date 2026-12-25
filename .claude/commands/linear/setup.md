@@ -29,7 +29,7 @@ Provisioning writes to **one** team's board. List the workspace's teams — see 
 
 ### 3. Provision (card-aware)
 
-Run *(auth per [reference/workflow.md](reference/workflow.md))*:
+Run *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py provision-states --team <TEAM-KEY>
@@ -42,7 +42,7 @@ The tool checks whether the team holds any issues and branches:
 
 ### 4. Provision type labels
 
-Run *(auth per [reference/workflow.md](reference/workflow.md))*:
+Run *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py provision-labels

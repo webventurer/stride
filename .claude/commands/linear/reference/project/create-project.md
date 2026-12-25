@@ -30,5 +30,5 @@ When creating a new Linear project for a repo, first settle which `LINEAR_*_API_
    LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @VISION.md
    ```
 
-   `--content @VISION.md` reads the file directly — markdown newlines and special characters never touch the shell ([why](../workflow.md#how-skills-talk-to-linear)).
+   `--content @VISION.md` reads the file directly — markdown newlines and special characters never touch the shell ([why](../shared-rules/how-stride-talks-to-linear.md)).
 5. Write `.stride.json` for the new project and check `.gitignore`, as steps 3 and 4 of [pin the repo to a project](pin-project.md) set out.

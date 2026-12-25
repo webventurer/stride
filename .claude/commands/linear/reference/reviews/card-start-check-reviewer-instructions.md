@@ -173,7 +173,7 @@ Two cases are `stop` whatever the answer, because the job would be refused when 
 
 <mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases.</mark>
 
-In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](card-end-check.md#only-a-broken-main-promise-stops-a-late-round), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
+In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](late-round-stop-rule.md), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
 
 ## Output contract
 

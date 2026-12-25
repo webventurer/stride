@@ -54,7 +54,7 @@ inline only after implementation and validation pass.
 
 `<issue-id>` is the card you were given or, when none was, the card `start-choice` named.
 
-Fetch the issue and its comments via `linear_cli.py` *(auth per [reference/workflow.md](reference/workflow.md))*:
+Fetch the issue and its comments via `linear_cli.py` *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 uv run .claude/tools/linear_cli.py issue get <issue-id>
@@ -162,7 +162,7 @@ Skip this step when the current branch is already the card's branch, as when res
    - **`changes`** — something changed since the time in `since`: commits on `main`, or comments on the card or a sibling card. Carry on with item 4, and have each reviewer check only what changed.
    - **`none`** — nothing changed since the time in `since`. Spawn no reviewer, post nothing, report `card start check: nothing changed since <since>, skipped`, and continue to step 4, Load project context. The pull request's check cost line reads `start skipped, nothing changed` in place of the start check's time and counts: save those words to `/tmp/<identifier>/start-cost.txt` for step 17.
 
-   **In a late round, write the stop rule before the reviewers start.** The run is a late round when the card already holds a `**Card checked**` record and `git log origin/main..<card-branch> --oneline` prints a commit, as on a resumed job. `<card-branch>` is the card's local or remote branch, found as step 6 finds it, whatever is checked out; a card with no branch yet has no late round. Save the `Stop rule:` line to `/tmp/<identifier>/stop-rule.txt`, as [card check](reference/reviews/card-end-check.md#only-a-broken-main-promise-stops-a-late-round) sets out. A card with no "The change:" line has no late rounds.
+   **In a late round, write the stop rule before the reviewers start.** The run is a late round when the card already holds a `**Card checked**` record and `git log origin/main..<card-branch> --oneline` prints a commit, as on a resumed job. `<card-branch>` is the card's local or remote branch, found as step 6 finds it, whatever is checked out; a card with no branch yet has no late round. Save the `Stop rule:` line to `/tmp/<identifier>/stop-rule.txt`, as [the late-round stop rule](reference/reviews/late-round-stop-rule.md) sets out. A card with no "The change:" line has no late rounds.
 
 4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), one per lens from the brief's [Read through your lens](reference/reviews/card-start-check-reviewer-instructions.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
 
@@ -183,7 +183,7 @@ Skip this step when the current branch is already the card's branch, as when res
 
    As a `/parallel-sessions` job the card's job has no pull request to report: it messages the coordinator that the card ended in Canceled, then releases its slot and ends its turn at once, as its brief sets out. A card run through Todo leaves the batch and the run carries on, as [Todo run](reference/batches/todo-run.md) sets out. A card that was running alone ends there.
 
-6. **Read the levels.** Each finding is a `stop` or a `note`. For a card created in Linear before 2026-10-06 (the `createdAt` step 1 fetched), treat a `mechanism` stop as a note: card language asked for behaviour rather than mechanism only from that date. Then read the three files as one list: findings that quote the same card line, or name the same gap, count as one finding at the stricter level, and are fixed or posted once. In a late round, the [stop rule](reference/reviews/card-end-check.md#only-a-broken-main-promise-stops-a-late-round) then decides what stays a stop: a `stop` the rule names, an `uncheckable` or `contradictory` stop on a line it rests on, or a stop that holds whatever the rule says. Every other stop is a note, so the card isn't reworded for it. Note how long the check took, the slowest of the three reviewers' completion notices, and how many stops and notes the list holds; the pull request's card check record carries them (step 17).
+6. **Read the levels.** Each finding is a `stop` or a `note`. For a card created in Linear before 2026-10-06 (the `createdAt` step 1 fetched), treat a `mechanism` stop as a note: card language asked for behaviour rather than mechanism only from that date. Then read the three files as one list: findings that quote the same card line, or name the same gap, count as one finding at the stricter level, and are fixed or posted once. In a late round, the [stop rule](reference/reviews/late-round-stop-rule.md) then decides what stays a stop: a `stop` the rule names, an `uncheckable` or `contradictory` stop on a line it rests on, or a stop that holds whatever the rule says. Every other stop is a note, so the card isn't reworded for it. Note how long the check took, the slowest of the three reviewers' completion notices, and how many stops and notes the list holds; the pull request's card check record carries them (step 17).
 
 7. **No findings** — post the check record (item 10), report `card start check: nothing to raise` and continue to step 4, Load project context, without a prompt.
 
@@ -466,7 +466,7 @@ Then run `gh pr create`:
 - **Title**: use the Linear issue title (keep under 70 chars)
 - **Base branch**: `main`
 - **Check cost line**: when step 3 skipped the start check, its start part is the words in `/tmp/<identifier>/start-cost.txt`. A session that resumed on the card's branch, and so skipped step 3, reads them there too
-- **Body**: write it to a file with the editor — never an inline heredoc, since bodies carry backticks, `$`, and `<placeholders>` that trip shell quoting ([why](reference/workflow.md#how-skills-talk-to-linear)):
+- **Body**: write it to a file with the editor — never an inline heredoc, since bodies carry backticks, `$`, and `<placeholders>` that trip shell quoting ([why](reference/shared-rules/how-stride-talks-to-linear.md)):
 
 ```markdown
 ## Summary

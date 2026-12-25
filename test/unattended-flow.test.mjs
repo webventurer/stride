@@ -77,7 +77,7 @@ describe("unattended Linear flow", () => {
   it("materialises the default in new configs", () => {
     for (const path of [
       ".claude/commands/linear/reference/project/pin-project.md",
-      ".claude/commands/linear/reference/project/connect-to-linear.md",
+      ".claude/commands/linear/reference/project/stride-json-settings.md",
     ]) {
       ok(read(path).includes('"unattended": false'), path);
     }

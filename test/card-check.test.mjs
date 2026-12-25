@@ -349,10 +349,9 @@ describe("a late round", () => {
   const check = read(
     ".claude/commands/linear/reference/reviews/card-end-check.md",
   );
-  const anchor = "card-end-check.md#only-a-broken-main-promise-stops-a-late-round";
-  const section = check.slice(
-    check.indexOf("## Only a broken main promise stops a late round"),
-    check.indexOf("## 1. Run the reviewers"),
+  const anchor = "late-round-stop-rule.md";
+  const section = read(
+    ".claude/commands/linear/reference/reviews/late-round-stop-rule.md",
   );
 
   it("is a check run again once the branch holds work, never a first check", () => {
