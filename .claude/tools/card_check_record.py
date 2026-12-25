@@ -4,7 +4,8 @@ The record a card check leaves on its card, and what the next start check has le
 A check record is a comment saying when `main` was read and which wording was
 checked. `/linear:start` reads the newest one to decide whether the card needs
 the full start check, a check of what changed since, or none. A late end check
-also leaves a notes comment. Neither comment counts as a change.
+also leaves a notes comment. Neither comment counts as a change, and nor does a
+comment on the card from before its latest revision, which wrote it in.
 """
 
 import hashlib
@@ -13,6 +14,8 @@ import subprocess
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
+
+from card_comments import since_last_revision
 
 MAIN_CHANGES_SCRIPT = Path(__file__).parent / "main_changes_since.sh"
 
@@ -52,7 +55,7 @@ def check_scope(
     read_at = record[1]
     changed = (
         main_commits(read_at)
-        or posted_since(comments, read_at)
+        or posted_since(since_last_revision(comments), read_at)
         or posted_since(sibling_comments(), read_at)
     )
     return {"check": "changes" if changed else "none", "since": read_at}

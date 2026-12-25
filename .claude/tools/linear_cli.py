@@ -27,7 +27,7 @@ from card_check_record import (  # noqa: E402
     main_commits_since,
     record_body,
 )
-from card_comments import comments_text  # noqa: E402
+from card_comments import card_wording, comments_text  # noqa: E402
 from cards_to_come import cards_to_come, epic_id  # noqa: E402
 from hand_work import files_in_hand, main_folder  # noqa: E402
 from legacy import (  # noqa: E402
@@ -478,6 +478,16 @@ def issue_rewrite_template_cmd(identifier: str):
     if not issue:
         raise click.ClickException(f"Issue not found: {identifier}")
     echo_json(rewrite_template(issue))
+
+
+@issue_group.command("wording")
+@click.argument("identifier")
+def issue_wording_cmd(identifier: str):
+    api = bearer_token()
+    issue = get_issue(api, identifier)
+    if not issue:
+        raise click.ClickException(f"Issue not found: {identifier}")
+    echo_json(card_wording(issue, list_comments(api, identifier)))
 
 
 @issue_group.command("block")
