@@ -67,6 +67,8 @@ Every command outputs JSON. Slash commands parse JSON; ad-hoc terminal use pipes
 
 **Card checks**: `issue record-check <id> --read-at <time> --checked @<issue-get-json> [--findings <text>]` posts the record a card check leaves on its card, naming the wording in that file · `issue check-scope <id>` says how much the next start check has to look at: `full`, `changes` or `none`, counting neither a check record nor a `**Late check notes**` comment as a change. Both live in `card_check_record.py`. `issue wording <id>` prints the card as the checks read it: title, description, then each comment that clarifies it. Lives in `card_comments.py`.
 
+**Revising a card**: `issue can-revise <id>` says whether `/linear:plan-work` may revise a card, and why not when it may not · `issue revise <id> --title <text> --description <text>` saves the revision, refusing a card that has left Backlog, Backburner and Todo or belongs to another project. Both use `card_revision.py`.
+
 **Lessons**: `cards-to-come <merged-id> --project <name> [--batch <id> ...]` lists the cards that can hear a merged card's lessons: the batch's cards in Doing or In Review, Todo, and the epic's Backlog and Backburner cards. Lives in `cards_to_come.py`.
 
 **Teams**: `team list` · `team state -t <team>`
