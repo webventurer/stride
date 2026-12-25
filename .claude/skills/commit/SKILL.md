@@ -121,7 +121,7 @@ You need both because the forward pass runs in *your* head: you share the frame 
 
 This is the move that catches the most common AI mistake: lumping a whole session into one commit because it was one conversation. A session is an origin; it spans as many purposes as it spans, and each gets its own commit.
 
-**Worked example — a multi-day session, split by purpose.** One sitting cleaned up three days of notes: a 20 June daily, a behavioural lesson lifted from a 22 June exchange, and a 23 June opportunity thread (an inbound, its call-prep, the board update). "All one session" would have been a single dump. By *purpose*, it was eleven commits — each daily its own record, the lesson its own change, the pitch materials their own, the board state its own. Same keystrokes, eleven purposes, eleven gifts to your future self.
+**Worked example — a multi-day session, split by purpose.** One sitting cleaned up three days of notes: a daily from the first day, a behavioural lesson lifted from an exchange on the second day, and an opportunity thread from the third day (an inbound, its call-prep, the board update). "All one session" would have been a single dump. By *purpose*, it was eleven commits — each daily its own record, the lesson its own change, the pitch materials their own, the board state its own. Same keystrokes, eleven purposes, eleven gifts to your future self.
 
 The corollary: the list below catalogues the *origins* that masquerade as purposes. Each is a way of grouping by where the change came from — reject all of them.
 

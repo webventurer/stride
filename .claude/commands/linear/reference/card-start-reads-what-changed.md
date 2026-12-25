@@ -15,4 +15,4 @@ So every card start begins with the agile loop:
 
 ## An example
 
-In codefu's epic WB-922, story WB-924 said the coordinator writes Test 2's hidden tests. While a sibling card was open, a pattern doc landed on `main` that has a fresh writer session write them instead, so the coordinator never reads the hidden tests. A start check that reads only finished siblings can't see that doc. One that reads what reached `main` since the card's description last changed finds it, and the card is reworded before anyone builds the old plan.
+Say a story in an epic has the coordinator write a set of hidden tests. While the story waits and a sibling card is still open, a pattern doc lands on `main` that has a fresh writer session write them instead, so the coordinator never reads them. A start check that reads only finished siblings can't see that doc. One that reads what reached `main` since the card's description last changed finds it, and the card is reworded before anyone builds the old plan.

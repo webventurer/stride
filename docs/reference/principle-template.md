@@ -8,7 +8,7 @@
 
 <!-- When the file is written, run /nothing-lost against the source and carry back anything a reader would need to apply the principle. -->
 
-<!-- Length: up to two full pages, about 1,000 words, counted with the comments removed. Use less when the idea needs less: codefu's yagni.md (435 words) and postpone-decisions.md (695 words) are complete well under the limit. A principle that won't fit goes to the card's owner rather than over the limit. -->
+<!-- Length: up to two full pages, about 1,000 words, counted with the comments removed. Use less when the idea needs less: a principle of 400 to 700 words can be complete well under the limit. A principle that won't fit goes to the card's owner rather than over the limit. -->
 
 > One line that states the move: what to do, in words the reader already owns.
 

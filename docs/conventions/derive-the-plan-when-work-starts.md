@@ -38,7 +38,7 @@ Write the contract when the work is agreed. Write the route when the work starts
 ```text
 # ❌ The card freezes an implementation route
 Move signing from api.py to authentication.py.
-Update BitunixClient to call build_headers().
+Update PaymentsClient to call build_headers().
 Move the signing tests to test_authentication.py.
 ```
 
@@ -48,9 +48,9 @@ The work is judged by whether those edits happened, even if the repository now r
 
 ```text
 # ✅ The card defines done
-Signed Bitunix request headers have one owner.
+Signed payment request headers have one owner.
 
-Owner: Bitunix API authentication.
+Owner: payments API authentication.
 Crosses the boundary: request details go in; signed headers come out.
 No longer happens: endpoint operations construct signatures.
 Proven by: the characterised requests keep the same headers and signatures.

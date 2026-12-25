@@ -30,7 +30,7 @@ Asking for US-only inference adds 10% to every price on Claude 4.6 and later mod
 
 ## An advisor call is priced as the advisor's model
 
-A soldier's log records each advisor call as an `advisor_message` entry under the advisor's model: in a reply's `usage.iterations`, an iteration of type `advisor_message` carrying the advisor's `model`, beside the reply's own `message.model`. One Fable call on card WB-896 read 107,071 tokens and wrote 13,686: $1.75 at Fable 5.1's rates, against $0.35 for the same tokens on Sonnet 5.5.
+A soldier's log records each advisor call as an `advisor_message` entry under the advisor's model: in a reply's `usage.iterations`, an iteration of type `advisor_message` carrying the advisor's `model`, beside the reply's own `message.model`. A Fable call that reads 107,071 tokens and writes 13,686 costs $1.75 at Fable 5.1's rates, against $0.35 for the same tokens on Sonnet 5.5.
 
 ## A session's cost is an estimate at these rates
 

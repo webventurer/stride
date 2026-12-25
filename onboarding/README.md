@@ -56,9 +56,9 @@ The end-to-end install → first-real-command path:
 Honest gaps. Some are out of scope, some are follow-ups, all are worth knowing:
 
 - **Silent prompt drift in `install.mjs`** — we pipe `printf 'y\n' x 10` blindly to accept defaults. If a new interactive prompt is added to `install.mjs` and the printf count isn't updated, the install still completes but skips the new prompt's intended choice. No alarm fires here.
-- **Re-install / orphan prune** — runs against a fresh tempdir every time. The on-re-install file pruning behaviour (introduced in WB-447) is not on the smoke path. A regression that broke prune-on-re-install would pass here.
+- **Re-install / orphan prune** — runs against a fresh tempdir every time. The on-re-install file pruning behaviour is not on the smoke path. A regression that broke prune-on-re-install would pass here.
 - **Claude Code itself doesn't run** — we prove the bytes for `/linear:start` are on disk; we don't prove Claude Code finds and invokes them. Closing that gap needs a Claude Code integration harness, not a shell smoke test.
-- **OAuth path** — explicit Epic B scope (WB-458). The smoke test exercises only the PAT path until OAuth lands.
+- **OAuth path** — OAuth sign-in isn't built yet. Until it is, the smoke test covers only the token path.
 - **Native Windows runs** — covered transitively via WSL2, not natively. If a real on-Windows-without-WSL2 user surfaces a path-separator or CRLF bug, the smoke test won't catch it.
 
 ## Environment variables

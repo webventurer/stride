@@ -50,7 +50,7 @@ uv run .claude/tools/linear_cli.py comment create <id> --body @<file>
 
 A card in Doing, In Review, Backlog or Backburner gets the comment only, so a running build isn't changed under it. Its session reads the comment before its work merges, and its [start check](card-start-review.md) reads it when it starts.
 
-> **Lesson from WB-622**
+> **Lesson from WB-123**
 >
 > A promise naming two situations needs a test for each. This card's promise names two. Old line: "works for a new repo and an existing one". New line: "works for a new repo" and "works for an existing repo".
 
