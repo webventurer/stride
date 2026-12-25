@@ -12,7 +12,7 @@
 
 | # | Section | Question it answers |
 |:--|:--------|:--------------------|
-| | **For the reader** | Written for the person who decides what goes in Todo, under the `### Why this matters` heading |
+| | **For the reader** | Written for the person who decides what goes in Todo. The label sits above the `### Why this matters` heading |
 | 1 | Serves | Which Vision success criterion is this for? |
 | 2 | Today | What happens now? |
 | 3 | The problem | Should I care? |

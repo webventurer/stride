@@ -25,7 +25,7 @@ Preserve user-written text unless the user asks for a rewrite. When stride suppl
 
 Every story, bug and epic card has two labelled halves, in this order, each shaped by its template ([story](templates/story.md), [bug](templates/bug.md), [epic](templates/epic.md)):
 
-1. **For the reader**, under the `### Why this matters` heading, which stays because `/linear:start` and the card checks look for it. It holds five labelled lines in order: **Serves:**, **Today:**, **The problem:**, **The change:**, **Example:**.
+1. **For the reader:** that label first, above the `### Why this matters` heading, which stays because `/linear:start` and the card checks look for it. Under the heading are five labelled lines in order: **Serves:**, **Today:**, **The problem:**, **The change:**, **Example:**.
 2. A horizontal rule, then **For the builder**: the template's own sections.
 
 The reader's half is for the person who decides what goes in Todo. The rules for it:
@@ -38,7 +38,7 @@ The reader's half is for the person who decides what goes in Todo. The rules for
 
 Whoever rewords one half of a card rewords both halves in the same edit: the start check when it fixes a stop, the end check when it rewords a card itself, a lesson carried from another card, and the user's own approved wording. A reword of "What we'll do" that leaves **The change:** describing the old behaviour is refused.
 
-A card that doesn't open with "For the reader", such as a card already on the board, is judged as it is today: the rules above don't apply to it. `/linear:start` rewrites it into the new shape when it starts the card, as [rewrite an old card](rewrite-old-card.md) sets out, and nothing else rewrites it.
+A draft not yet filed is never excused: the rules above apply to it whether or not it carries the labels. A card already filed that doesn't open with "For the reader" is judged as it is today: the rules above don't apply to it. `/linear:start` rewrites it into the new shape when it starts the card, as [rewrite an old card](rewrite-old-card.md) sets out, and nothing else rewrites it.
 
 ## Explain the solution before the implementation
 
