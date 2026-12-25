@@ -1,8 +1,11 @@
-import { existsSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import { join, posix } from "node:path";
 import { walkFiles } from "../../files.mjs";
 import { HOOKS_FILE, renderCodexHooks } from "./hooks.mjs";
 import { COMMANDS_ROOT, renderCodexSkills, SKILLS_ROOT } from "./skills.mjs";
+
+const SOURCE_SKILLS = ".claude/skills";
+const LINK_TARGET = /(?<=\]\()[^)\s#]+/g;
 
 export const codex = {
   root: ".codex",
@@ -44,11 +47,27 @@ export const codex = {
 };
 
 function skillFiles(srcRoot, name) {
-  const srcDir = join(srcRoot, ".claude/skills", name);
-  return walkFiles(srcDir).map((rel) => [
+  return walkFiles(join(srcRoot, SOURCE_SKILLS, name)).map((rel) => [
     `${SKILLS_ROOT}/${name}/${rel}`,
-    { src: join(srcDir, rel) },
+    skillEntry(srcRoot, `${name}/${rel}`),
   ]);
+}
+
+// Only the skills are copied into `.codex/`, so a link that leaves them is
+// pointed back at the one copy under `.claude/`.
+function skillEntry(srcRoot, rel) {
+  const src = join(srcRoot, SOURCE_SKILLS, rel);
+  if (!rel.endsWith(".md")) return { src };
+  const source = readFileSync(src, "utf8");
+  const content = source.replace(LINK_TARGET, (link) => codexLink(rel, link));
+  return content === source ? { src } : { content, rewritten: true };
+}
+
+function codexLink(rel, link) {
+  const from = posix.dirname(rel);
+  const target = posix.join(SOURCE_SKILLS, from, link);
+  if (target.startsWith(`${SOURCE_SKILLS}/`)) return link;
+  return posix.relative(posix.join(SKILLS_ROOT, from), target);
 }
 
 function generatedNames(srcRoot, skills) {
