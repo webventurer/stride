@@ -103,6 +103,16 @@ function writtenTargets(path, written) {
   return skill ? [linear, join(skill, written)] : [linear];
 }
 
+function missingPaths(files) {
+  return Object.entries(files).flatMap(([path, text]) =>
+    writtenPaths(text)
+      .filter((written) =>
+        writtenTargets(path, written).every((target) => !(target in files)),
+      )
+      .map((written) => `${path}: ${written}`),
+  );
+}
+
 function pointers(path, text) {
   return [
     ...fileLinks(path, text).map(({ file }) => relative(root, file)),
@@ -141,6 +151,11 @@ describe("reference pages", () => {
     deepStrictEqual(unreached(files), []);
   });
 
+  it("are all there wherever a path to one is written out", () => {
+    ok(Object.values(files).flatMap(writtenPaths).length > 10);
+    deepStrictEqual(missingPaths(files), []);
+  });
+
   it("count as unreached when only an unreached page points at them", () => {
     const made = {
       [command]: "[one](reference/linked.md)",
@@ -150,6 +165,22 @@ describe("reference pages", () => {
     };
 
     deepStrictEqual(unreached(made), [lost]);
+  });
+
+  it("are reported when a written-out path opens nothing", () => {
+    const skill = ".claude/skills/mine/SKILL.md";
+    const made = {
+      [command]: "Read reference/linked.md and `reference/gone.md`.",
+      [linked]: "",
+      [skill]:
+        "Read reference/own.md, not .claude/commands/linear/reference/own.md.",
+      ".claude/skills/mine/reference/own.md": "",
+    };
+
+    deepStrictEqual(missingPaths(made), [
+      `${command}: reference/gone.md`,
+      `${skill}: .claude/commands/linear/reference/own.md`,
+    ]);
   });
 });
 
