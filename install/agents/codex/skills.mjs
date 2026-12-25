@@ -3,7 +3,7 @@
 // a skill invoked as `$linear-start`, pointing at the command file rather than
 // copying it, so `.claude/commands/` stays the only place a body is authored.
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,14 +15,12 @@ const NAMESPACE = "linear";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SKILL_TEMPLATE = join(__dirname, "templates/codex-skill.md");
 
-export function renderCodexSkills(repoRoot) {
+export function renderCodexSkills(repoRoot, { skipUndescribed } = {}) {
   const commandsDir = join(repoRoot, COMMANDS_ROOT, NAMESPACE);
-  const skills = commandFiles(commandsDir).map((file) =>
-    planSkill(commandsDir, file),
-  );
-
-  for (const skill of skills) writeSkill(repoRoot, skill);
-  return skills.map((skill) => skill.name);
+  return commandFiles(commandsDir)
+    .filter((file) => !skipUndescribed || description(commandsDir, file))
+    .map((file) => planSkill(commandsDir, file))
+    .map((skill) => ({ name: skill.name, content: renderSkill(skill) }));
 }
 
 function commandFiles(commandsDir) {
@@ -32,11 +30,13 @@ function commandFiles(commandsDir) {
     .sort();
 }
 
+function description(commandsDir, file) {
+  return frontmatterDescription(readFileSync(join(commandsDir, file), "utf8"));
+}
+
 function planSkill(commandsDir, file) {
-  const description = frontmatterDescription(
-    readFileSync(join(commandsDir, file), "utf8"),
-  );
-  if (!description) {
+  const summary = description(commandsDir, file);
+  if (!summary) {
     throw new Error(
       `${join(COMMANDS_ROOT, NAMESPACE, file)} has no frontmatter description — ` +
         "Codex skips commands without one, so add a description before rendering.",
@@ -45,7 +45,7 @@ function planSkill(commandsDir, file) {
   const stem = file.replace(/\.md$/, "");
   return {
     name: `${NAMESPACE}-${stem}`,
-    description,
+    description: summary,
     commandRef: `${COMMANDS_ROOT}/${NAMESPACE}/${file}`,
   };
 }
@@ -55,12 +55,6 @@ function frontmatterDescription(content) {
   if (!frontmatter) return null;
   const description = frontmatter[1].match(/^description:[ \t]*(.+)$/m);
   return description ? description[1].trim() : null;
-}
-
-function writeSkill(repoRoot, skill) {
-  const dir = join(repoRoot, SKILLS_ROOT, skill.name);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "SKILL.md"), renderSkill(skill));
 }
 
 function renderSkill({ name, description, commandRef }) {

@@ -12,7 +12,7 @@ Follow the [Install](/install) page for the shared prerequisites, Linear connect
 npx github:webventurer/stride --agent codex
 ```
 
-Without `--agent`, Stride sets up Claude Code. With `--agent codex`, it keeps those shared, Claude-ready files and also writes the `.codex/` files. They are built from `.claude/`, ignored by git and replaced on each install — never edit them by hand.
+Without `--agent`, Stride sets up Claude Code. With `--agent codex`, it keeps those shared, Claude-ready files and also writes the `.codex/` files. They are built from `.claude/`, ignored by git and replaced on each install with `--agent codex` — never edit them by hand. If you did change one, the installer asks before removing it.
 
 ## Trust the hooks, or they will not run
 

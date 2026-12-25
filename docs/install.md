@@ -107,6 +107,16 @@ It walks you through seven questions and writes `VISION.md` at the repo root —
 
 Skipping this step means your first `/linear:plan-work` call stops with a hard-gate error. See [the `/vision` skill](/skills/vision) for the full walkthrough.
 
+## Installing again
+
+Run the same command to pick up a newer stride. The installer removes what the last install wrote, copies the new files, then records what it wrote in `.claude/stride/install-record.json`. A file stride has moved or dropped doesn't stay behind.
+
+- **It asks first about files you changed.** If you edited one of stride's files, or added one to `.claude/commands/linear/`, a stride skill folder or `.claude/stride/`, the installer lists them and asks once before removing them. Answer no and they stay as they are. If one of them differs from the new version's file, the install finishes and then exits with an error naming it.
+- **Your own files in shared folders stay.** Nothing you added to `.claude/hooks/`, `.claude/tools/` or `.codex/` is removed. If a new stride file has the same name as one of yours, the installer asks before writing over it.
+- **Nothing is removed through a symlink.** A linked stride folder is replaced only if you say yes when asked. Files already installed under any other linked folder are left as they are, and the installer names the ones that are now out of date.
+- **A Codex setup is updated only with `--agent codex`.** Without it, the `.codex/` files stay as they are.
+- **With no record to go by**, the installer compares what is in stride's own folders with the new version, and asks about every file that differs.
+
 ## Uninstall
 
 ```bash
@@ -129,7 +139,8 @@ This removes the files stride installed, including `.codex/` for Codex, strips s
 ├── commands/linear/     # 10 commands + reference docs
 ├── hooks/               # commit wrapper + bare-commit blocker
 ├── tools/               # cross-model feedback and fast_tests.py test timing
-└── stride/docs/         # supporting patterns and concepts
+├── stride/docs/         # supporting patterns and concepts
+└── stride/install-record.json  # what the last install wrote
 ```
 
 The installer only writes under `.claude/` — it never touches other directories in your repo. Hook config goes into `.claude/settings.local.json` (gitignored) — your committed `settings.json` is never modified. Claude Code concatenates hooks from both files, so repo hooks and stride hooks run together.
@@ -178,7 +189,7 @@ Switch back when done: `git checkout main`
 
 ### No versioning
 
-There's no version number, changelog, or upgrade path. When you install, you get the current state of the repo. If you install again later, files are overwritten with whatever's current — no diff, no migration notes.
+There's no version number, changelog, or upgrade path. When you install, you get the current state of the repo. If you [install again](#installing-again) later, stride's files are replaced with whatever's current — no diff, no migration notes.
 
 **What this means:** you won't know what changed between installs. If the repo goes private or gets renamed, your project still works (the files are local), but updates stop with no warning.
 

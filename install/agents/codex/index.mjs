@@ -1,24 +1,33 @@
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import {
-  contentsMatch,
-  copyFile,
-  isDanglingSymlink,
-  walkFiles,
-} from "../../files.mjs";
-import { HOOKS_FILE, writeCodexHooks } from "./hooks.mjs";
+import { walkFiles } from "../../files.mjs";
+import { HOOKS_FILE, renderCodexHooks } from "./hooks.mjs";
 import { COMMANDS_ROOT, renderCodexSkills, SKILLS_ROOT } from "./skills.mjs";
 
 export const codex = {
   root: ".codex",
   generates: [`${SKILLS_ROOT}/`, HOOKS_FILE],
 
-  install({ srcRoot, destRoot, skills }) {
-    for (const skill of skills) copySkill(srcRoot, destRoot, skill);
-    const rendered = renderCodexSkills(destRoot);
-    writeCodexHooks(destRoot);
+  files({ srcRoot, commandsRoot, skills }) {
+    const commandSkills = renderCodexSkills(commandsRoot, {
+      skipUndescribed: commandsRoot !== srcRoot,
+    });
+    return new Map([
+      ...skills.flatMap((name) => skillFiles(srcRoot, name)),
+      ...commandSkills.map(({ name, content }) => [
+        `${SKILLS_ROOT}/${name}/SKILL.md`,
+        { content },
+      ]),
+      [HOOKS_FILE, { content: renderCodexHooks() }],
+    ]);
+  },
+
+  report({ commandsRoot, skills }) {
+    const commands = renderCodexSkills(commandsRoot, {
+      skipUndescribed: true,
+    }).length;
     return [
-      `Set up Codex CLI in ${SKILLS_ROOT}/: ${skills.length} skill(s), ${rendered.length} command skill(s).`,
+      `Set up Codex CLI in ${SKILLS_ROOT}/: ${skills.length} skill(s), ${commands} command skill(s).`,
       `Wrote ${HOOKS_FILE} — trust the hooks with /hooks in Codex or they will not run.`,
     ];
   },
@@ -34,16 +43,12 @@ export const codex = {
   },
 };
 
-function copySkill(srcRoot, destRoot, name) {
+function skillFiles(srcRoot, name) {
   const srcDir = join(srcRoot, ".claude/skills", name);
-  const destDir = join(destRoot, SKILLS_ROOT, name);
-  if (isDanglingSymlink(destDir)) rmSync(destDir);
-  for (const rel of walkFiles(srcDir)) {
-    const srcFile = join(srcDir, rel);
-    const destFile = join(destRoot, SKILLS_ROOT, name, rel);
-    if (existsSync(destFile) && contentsMatch(srcFile, destFile)) continue;
-    copyFile(srcFile, destFile);
-  }
+  return walkFiles(srcDir).map((rel) => [
+    `${SKILLS_ROOT}/${name}/${rel}`,
+    { src: join(srcDir, rel) },
+  ]);
 }
 
 function generatedNames(srcRoot, skills) {

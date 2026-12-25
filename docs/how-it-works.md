@@ -182,7 +182,7 @@ The "no lock-in" promise means you can change anything. Here's what's safe to ed
 | Settings deny list | Yes | Add your own deny rules to `.claude/settings.local.json` |
 | Adding new skills | Yes | Create a new directory under `.claude/skills/` with a `SKILL.md` — Claude Code auto-discovers it |
 
-**Pulling upstream updates:** there's no automatic upgrade path. If you want to pick up changes from stride, re-run the install script — it will overwrite files but won't remove your additions. For heavy customisation, fork the repo and maintain your own version.
+**Pulling upstream updates:** there's no automatic upgrade path. If you want to pick up changes from stride, re-run the install script. It removes what the last install wrote before copying the new files, and asks first about any file you changed. [Installing again](/install#installing-again) sets out what stays. For heavy customisation, fork the repo and maintain your own version.
 
 ## Why markdown
 

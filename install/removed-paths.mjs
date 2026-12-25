@@ -1,7 +1,6 @@
-// Paths the installer shipped before and no longer delivers; on re-run it
-// offers to remove any still present. When you drop or rename a shipped file,
-// add its old path here — the install-prune test fails if an entry is still
-// shipped.
+// Paths an older installer shipped, offered for removal when a project has no
+// install record to clear from. The list is frozen: the record covers every
+// file dropped or renamed since, so nothing is added here.
 
 export const REMOVED_PATHS = [
   ".claude/tools/linear_client.py",

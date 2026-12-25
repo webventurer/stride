@@ -4,10 +4,8 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
-  readdirSync,
   readFileSync,
   realpathSync,
-  rmdirSync,
   statSync,
   unlinkSync,
   writeFileSync,
@@ -16,15 +14,19 @@ import { dirname, join, sep } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { codex } from "../install/agents/codex/index.mjs";
+import { planCleanup, removeFiles } from "../install/cleanup.mjs";
 import {
-  contentsMatch,
-  copyFile,
+  hashEntry,
   isDanglingSymlink,
+  isUnderSymlink,
+  matchesEntry,
   walkFiles,
+  writeEntry,
 } from "../install/files.mjs";
 import { buildSection, removeSection } from "../install/gitignore.mjs";
 import { linearCommandLines } from "../install/linear-commands.mjs";
 import { requirePrerequisites } from "../install/prereqs.mjs";
+import { RECORD_PATH, readRecord, writeRecord } from "../install/record.mjs";
 import { REMOVED_PATHS } from "../install/removed-paths.mjs";
 import {
   SKILL_NAMES,
@@ -84,6 +86,11 @@ async function ask(question) {
   const { value, done } = await answers.lines.next();
   if (done) return new Promise(() => {});
   return value.trim().toLowerCase();
+}
+
+async function confirm(question) {
+  const answer = await ask(`${question} [Y/n] `);
+  return !answer || answer === "y" || answer === "yes";
 }
 
 export function deepMerge(base, overlay) {
@@ -166,109 +173,115 @@ function assertUnderAllowedDir(dir, agents) {
   process.exit(1);
 }
 
-function planAction(srcFile, destFile) {
+function sourceEntries(dir) {
+  const srcDir = join(srcRoot, dir);
+  if (!existsSync(srcDir)) return [];
+  return walkFiles(srcDir).map((rel) => [
+    `${dir}/${rel}`,
+    { src: join(srcDir, rel) },
+  ]);
+}
+
+function agentOptions(commandsRoot) {
+  return { srcRoot, commandsRoot, skills: SKILL_NAMES };
+}
+
+function generators(names) {
+  return names.map((name) => AGENTS[name]).filter((agent) => agent.files);
+}
+
+function shippedFiles(agents) {
+  const generated = generators(agents).flatMap((agent) => [
+    ...agent.files(agentOptions(srcRoot)),
+  ]);
+  return new Map([...DIRS.flatMap(sourceEntries), ...generated]);
+}
+
+// A file still as stride ships it is replaced without asking, even when what
+// is generated for this project differs.
+function planAction(entry, shipped, destFile) {
   if (!existsSync(destFile)) return "copy";
   if (statSync(destFile).isDirectory()) return "conflict";
-  return contentsMatch(srcFile, destFile) ? "skip" : "conflict";
+  if (matchesEntry(entry, destFile)) return "skip";
+  return shipped && matchesEntry(shipped, destFile) ? "copy" : "conflict";
 }
 
 const ACTIONS = {
-  copy: (src, dst, rel, s) => {
-    copyFile(src, dst);
+  copy: (entry, rel, s) => {
+    writeEntry(entry, join(destRoot, rel));
     s.copied.push(rel);
   },
-  skip: (_src, _dst, rel, s) => s.skipped.push(rel),
-  conflict: (_src, _dst, rel, s) => s.conflicts.push(rel),
+  skip: (_entry, rel, s) => s.skipped.push(rel),
+  conflict: (_entry, rel, s) => s.conflicts.push(rel),
 };
 
-async function installFile(srcFile, destFile, rel, summary) {
-  const action = planAction(srcFile, destFile);
-  if (action === "conflict" && (await confirmFileOverwrite(rel))) {
-    ACTIONS.copy(srcFile, destFile, rel, summary);
+function isBehindLink(rel, record) {
+  return record?.has(rel) && isUnderSymlink(destRoot, dirname(rel));
+}
+
+// A recorded file behind a linked folder is neither asked about nor written,
+// and a file the person has already chosen to keep is not asked about again.
+async function installFile(entry, rel, run, summary) {
+  const dest = join(destRoot, rel);
+  if (isBehindLink(rel, run.record)) {
+    const same = existsSync(dest) && matchesEntry(entry, dest);
+    summary[same ? "skipped" : "linked"].push(rel);
     return;
   }
-  ACTIONS[action](srcFile, destFile, rel, summary);
+  const action = planAction(entry, run.shipped.get(rel), dest);
+  const asks = action === "conflict" && !run.kept.includes(rel);
+  if (asks && (await confirm(`Overwrite ${rel} with stride's copy?`))) {
+    ACTIONS.copy(entry, rel, summary);
+    return;
+  }
+  ACTIONS[action](entry, rel, summary);
 }
 
 function emptySummary() {
-  return { copied: [], skipped: [], conflicts: [] };
+  return { copied: [], skipped: [], conflicts: [], linked: [] };
 }
 
 function isSymlinkedRoot(rootPath) {
   return existsSync(rootPath) && lstatSync(rootPath).isSymbolicLink();
 }
 
-function symlinkedRootMatches(srcDir, rootPath) {
-  return walkFiles(srcDir).every((rel) => {
-    const dest = join(rootPath, rel);
-    return existsSync(dest) && contentsMatch(join(srcDir, rel), dest);
+function symlinkedRootMatches(entries) {
+  return entries.every(([rel, entry]) => {
+    const dest = join(destRoot, rel);
+    return existsSync(dest) && matchesEntry(entry, dest);
   });
 }
 
-async function confirmOverwrite(dir, resolved) {
-  const prompt = `Overwrite ${dir} (symlinked → ${resolved}) with stride's copy? [Y/n] `;
-  const answer = await ask(prompt);
-  return !answer || answer === "y" || answer === "yes";
-}
-
-async function confirmFileOverwrite(rel) {
-  const prompt = `Overwrite ${rel} with stride's copy? [Y/n] `;
-  const answer = await ask(prompt);
-  return !answer || answer === "y" || answer === "yes";
-}
-
-function recordAll(srcDir, dir, summary, bucket) {
-  for (const rel of walkFiles(srcDir)) summary[bucket].push(join(dir, rel));
-}
-
-function copyAndRecord(srcDir, dir, summary) {
-  for (const rel of walkFiles(srcDir)) {
-    copyFile(join(srcDir, rel), join(destRoot, dir, rel));
-    summary.copied.push(join(dir, rel));
-  }
-}
-
-async function resolveSymlinkedRoot(dir, srcDir, rootPath, summary) {
-  const matches = symlinkedRootMatches(srcDir, rootPath);
-  if (!(await confirmOverwrite(dir, realpathSync(rootPath))))
-    return recordAll(srcDir, dir, summary, matches ? "skipped" : "conflicts");
-  unlinkSync(rootPath);
-  copyAndRecord(srcDir, dir, summary);
-}
-
-async function installDir(dir, agents) {
-  const srcDir = join(srcRoot, dir);
-  if (!existsSync(srcDir)) return emptySummary();
-  assertUnderAllowedDir(dir, agents);
-  const summary = emptySummary();
+async function resolveSymlinkedRoot(dir, entries, summary) {
   const rootPath = join(destRoot, dir);
-  if (isDanglingSymlink(rootPath)) unlinkSync(rootPath);
-  if (isSymlinkedRoot(rootPath)) {
-    await resolveSymlinkedRoot(dir, srcDir, rootPath, summary);
-    return summary;
+  const matches = symlinkedRootMatches(entries);
+  const question = `Overwrite ${dir} (symlinked → ${realpathSync(rootPath)}) with stride's copy?`;
+  if (!(await confirm(question))) {
+    const bucket = matches ? "skipped" : "conflicts";
+    summary[bucket].push(...entries.map(([rel]) => rel));
+    return;
   }
-  for (const rel of walkFiles(srcDir)) {
-    await installFile(
-      join(srcDir, rel),
-      join(destRoot, dir, rel),
-      join(dir, rel),
-      summary,
-    );
-  }
-  return summary;
+  unlinkSync(rootPath);
+  for (const [rel, entry] of entries) ACTIONS.copy(entry, rel, summary);
 }
 
-function mergeSummary(totals, part) {
-  totals.copied.push(...part.copied);
-  totals.skipped.push(...part.skipped);
-  totals.conflicts.push(...part.conflicts);
+function removeDanglingSymlink(dir) {
+  const path = join(destRoot, dir);
+  if (isDanglingSymlink(path)) unlinkSync(path);
 }
 
-function reportConflictsAndExit(paths) {
-  console.error("\nERROR: target files differ from stride's source:");
-  for (const p of paths) console.error(`  ${p}`);
-  console.error("\nResolve manually (diff or replace) and re-run.");
-  process.exit(1);
+async function installDir(dir, agents, run, summary) {
+  const entries = sourceEntries(dir);
+  if (entries.length === 0) return;
+  assertUnderAllowedDir(dir, agents);
+  removeDanglingSymlink(dir);
+  if (isSymlinkedRoot(join(destRoot, dir))) {
+    await resolveSymlinkedRoot(dir, entries, summary);
+    return;
+  }
+  for (const [rel, entry] of entries) {
+    await installFile(entry, rel, run, summary);
+  }
 }
 
 function makeExecutable(hook) {
@@ -276,19 +289,105 @@ function makeExecutable(hook) {
   if (existsSync(path)) chmodSync(path, 0o755);
 }
 
-async function copyFiles(agents) {
-  const totals = emptySummary();
-  for (const dir of DIRS) mergeSummary(totals, await installDir(dir, agents));
+async function copyFiles(agents, run) {
+  const summary = emptySummary();
+  for (const dir of DIRS) await installDir(dir, agents, run, summary);
   HOOKS.forEach(makeExecutable);
-  if (totals.conflicts.length > 0) reportConflictsAndExit(totals.conflicts);
-  return totals;
+  return summary;
 }
 
-function installAgent(name) {
-  const agent = AGENTS[name];
-  if (!agent.install) return;
-  const lines = agent.install({ srcRoot, destRoot, skills: SKILL_NAMES });
-  console.log(`\n${lines.join("\n")}`);
+// Generated from the installed commands, so the person's own commands get a
+// generated skill too.
+async function installAgent(agent, run) {
+  const options = agentOptions(destRoot);
+  const files = agent.files(options);
+  [...files.keys()].map((rel) => dirname(rel)).forEach(removeDanglingSymlink);
+  const summary = emptySummary();
+  for (const [rel, entry] of files) {
+    await installFile(entry, rel, run, summary);
+  }
+  console.log(`\n${agent.report(options).join("\n")}`);
+  return { files, summary };
+}
+
+async function confirmRemoval(changed) {
+  console.log("\nThese files don't match stride's, so it asks first:");
+  for (const rel of changed) console.log(`  ${rel}`);
+  return confirm(`Remove these ${changed.length} files?`);
+}
+
+// Returns the changed files the person chose to keep.
+async function clearPreviousInstall(plan) {
+  const remove =
+    plan.changed.length > 0 && (await confirmRemoval(plan.changed));
+  removeFiles(destRoot, remove ? [...plan.stale, ...plan.changed] : plan.stale);
+  return remove ? [] : plan.changed;
+}
+
+function isInstalled(rel, entry) {
+  const path = join(destRoot, rel);
+  return (
+    existsSync(path) && statSync(path).isFile() && matchesEntry(entry, path)
+  );
+}
+
+// An earlier entry stays while its file does: it was kept, skipped behind a
+// symlink, or belongs to an agent this install left alone.
+function recordInstall(shipped, previous) {
+  const written = [...shipped]
+    .filter(([rel, entry]) => isInstalled(rel, entry))
+    .map(([rel, entry]) => [rel, hashEntry(entry)]);
+  const carried = [...(previous ?? [])].filter(([rel]) =>
+    existsSync(join(destRoot, rel)),
+  );
+  writeRecord(destRoot, new Map([...carried, ...written]));
+}
+
+// The record entries of an agent this install leaves out stay untouched.
+function untouchedRoots(agents) {
+  const left = Object.keys(AGENTS).filter((name) => !agents.includes(name));
+  return generators(left).map((agent) => agent.root);
+}
+
+async function installFiles(agents) {
+  const record = readRecord(destRoot);
+  const shipped = shippedFiles(agents);
+  const retired = record ? [] : retiredPresent(shipped);
+  const untouched = untouchedRoots(agents);
+  const plan = planCleanup({ destRoot, shipped, record, untouched, retired });
+  const kept = await clearPreviousInstall(plan);
+  const run = { record, shipped, kept };
+  const summary = await copyFiles(agents, run);
+  logCopiedFiles(summary);
+  const written = new Map(shipped);
+  const differing = [...summary.conflicts];
+  const linked = [...summary.linked];
+  for (const agent of generators(agents)) {
+    const installed = await installAgent(agent, run);
+    for (const [rel, entry] of installed.files) written.set(rel, entry);
+    differing.push(...installed.summary.conflicts);
+    linked.push(...installed.summary.linked);
+  }
+  await pruneRetired(retired);
+  recordInstall(written, record);
+  return { kept, differing, linked };
+}
+
+function logList(heading, paths) {
+  if (paths.length === 0) return;
+  console.log(`\n${heading}`);
+  for (const rel of paths) console.log(`  ${rel}`);
+}
+
+function reportKept({ kept, differing, linked }) {
+  const same = kept.filter((rel) => !differing.includes(rel));
+  logList("Kept these files as they are:", same);
+  logList("Not updated, because they sit behind a symlink:", linked);
+  if (differing.length === 0) return;
+  console.error("\nERROR: target files differ from stride's source:");
+  for (const rel of differing) console.error(`  ${rel}`);
+  console.error("\nResolve manually (diff or replace) and re-run.");
+  process.exitCode = 1;
 }
 
 function mergeSettings() {
@@ -302,11 +401,6 @@ function mergeSettings() {
 
   deepMerge(settings, STRIDE_SETTINGS);
   writeFileSync(settingsPath, `${JSON.stringify(settings, null, 2)}\n`);
-}
-
-async function installFiles(agents) {
-  logCopiedFiles(await copyFiles(agents));
-  for (const name of agents) installAgent(name);
 }
 
 function installHeader({ copied, skipped }) {
@@ -325,16 +419,11 @@ function logCopiedFiles(totals) {
   );
 }
 
-async function confirmSettingsMerge() {
-  const answer = await ask(
-    "\nMerge hook config into existing .claude/settings.local.json? [Y/n] ",
-  );
-  return !answer || answer === "y" || answer === "yes";
-}
-
 async function installHookConfig() {
   const existed = existsSync(join(destRoot, ".claude/settings.local.json"));
-  if (existed && !(await confirmSettingsMerge())) {
+  const question =
+    "\nMerge hook config into existing .claude/settings.local.json?";
+  if (existed && !(await confirm(question))) {
     console.log(
       "Skipped settings merge. You can add the hooks manually — see README.",
     );
@@ -363,12 +452,7 @@ function gitignoreEntries(agents, outsideSection) {
   const generated = agents.flatMap((name) => AGENTS[name].generates);
   const listed = new Set(outsideSection.split("\n").map((line) => line.trim()));
   const worktrees = listed.has(WORKTREES_DIR) ? [] : [WORKTREES_DIR];
-  return [...entries, ...generated, ...HOOKS, ...worktrees].sort();
-}
-
-async function confirmGitignoreWrite() {
-  const answer = await ask("\nAdd stride paths to .gitignore? [Y/n] ");
-  return !answer || answer === "y" || answer === "yes";
+  return [...entries, ...generated, ...HOOKS, ...worktrees, RECORD_PATH].sort();
 }
 
 function writeGitignoreSection(agents) {
@@ -381,7 +465,7 @@ function writeGitignoreSection(agents) {
 }
 
 async function configureGitignore(agents) {
-  if (!(await confirmGitignoreWrite())) {
+  if (!(await confirm("\nAdd stride paths to .gitignore?"))) {
     console.log("Skipped .gitignore update");
     return;
   }
@@ -389,56 +473,28 @@ async function configureGitignore(agents) {
   console.log("Updated .gitignore with stride paths");
 }
 
-function realFileUnderDest(rel) {
-  let current = destRoot;
-  for (const part of rel.split("/")) {
-    current = join(current, part);
-    if (!existsSync(current) || lstatSync(current).isSymbolicLink()) {
-      return false;
-    }
-  }
-  return true;
+function retiredPresent(shipped) {
+  return REMOVED_PATHS.filter(
+    (rel) =>
+      !shipped.has(rel) &&
+      !isUnderSymlink(destRoot, rel) &&
+      existsSync(join(destRoot, rel)),
+  );
 }
 
-function orphansPresent() {
-  return REMOVED_PATHS.filter(realFileUnderDest);
-}
-
-async function confirmPrune(orphans) {
+async function pruneRetired(retired) {
+  if (retired.length === 0) return;
   console.log(
     "\nThese files are from an older stride version and are no longer shipped:",
   );
-  for (const rel of orphans) console.log(`  ${rel}`);
-  const answer = await ask("Remove them? [Y/n] ");
-  return !answer || answer === "y" || answer === "yes";
-}
-
-function pruneEmptyAncestors(start) {
-  const claudeRoot = join(destRoot, ".claude");
-  let current = dirname(start);
-  while (current.length > claudeRoot.length && current.startsWith(claudeRoot)) {
-    if (!existsSync(current) || readdirSync(current).length > 0) return;
-    rmdirSync(current);
-    current = dirname(current);
-  }
-}
-
-function removeOrphan(rel) {
-  const target = join(destRoot, rel);
-  unlinkSync(target);
-  pruneEmptyAncestors(target);
-}
-
-async function pruneRemovedPaths() {
-  const orphans = orphansPresent();
-  if (orphans.length === 0) return;
-  if (!(await confirmPrune(orphans))) {
+  for (const rel of retired) console.log(`  ${rel}`);
+  if (!(await confirm("Remove them?"))) {
     console.log("Skipped — left the older files in place.");
     return;
   }
-  orphans.forEach(removeOrphan);
+  removeFiles(destRoot, retired);
   console.log(
-    `Removed ${orphans.length} file(s) from an older stride version.`,
+    `Removed ${retired.length} file(s) from an older stride version.`,
   );
 }
 
@@ -453,16 +509,24 @@ function refuseIfInsideClaudeDir() {
   process.exit(1);
 }
 
+function refuseInStrideRepo() {
+  if (!existsSync(join(destRoot, "install/shipped-skills.mjs"))) return;
+  console.error(
+    "\nERROR: this is stride's own repository. Installing here would remove the files it is about to copy.",
+  );
+  process.exit(1);
+}
+
 async function main() {
   refuseIfInsideClaudeDir();
+  refuseInStrideRepo();
   const agents = parseAgents(process.argv);
   console.log("\nstride — All the speed. None of the mess.\n");
   requirePrerequisites();
-  await installFiles(agents);
-  await pruneRemovedPaths();
+  const result = await installFiles(agents);
   await configureGitignore(agents);
-  if (!(await installHookConfig())) return;
-  logAvailableSkills();
+  if (await installHookConfig()) logAvailableSkills();
+  reportKept(result);
 }
 
 function isMainModule() {
