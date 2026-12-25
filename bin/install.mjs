@@ -215,15 +215,17 @@ const ACTIONS = {
   conflict: (_entry, rel, s) => s.conflicts.push(rel),
 };
 
-function isBehindLink(rel, record) {
+function isBehindLink(entry, rel, record) {
+  if (entry.rewritten) return isUnderSymlink(destRoot, rel);
   return record?.has(rel) && isUnderSymlink(destRoot, dirname(rel));
 }
 
-// A recorded file behind a linked folder is neither asked about nor written,
-// and a file the person has already chosen to keep is not asked about again.
+// A recorded file behind a linked folder, and a file with rewritten links
+// behind any link, is neither asked about nor written, and a file the person
+// has already chosen to keep is not asked about again.
 async function installFile(entry, rel, run, summary) {
   const dest = join(destRoot, rel);
-  if (isBehindLink(rel, run.record)) {
+  if (isBehindLink(entry, rel, run.record)) {
     const same = existsSync(dest) && matchesEntry(entry, dest);
     summary[same ? "skipped" : "linked"].push(rel);
     return;

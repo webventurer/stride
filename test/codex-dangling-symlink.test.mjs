@@ -32,7 +32,10 @@ describe("installing for Codex over a dead skill symlink", () => {
     ok(!lstatSync(skill).isSymbolicLink());
     strictEqual(
       readFileSync(join(skill, "SKILL.md"), "utf8"),
-      readFileSync(join(strideRoot, ".claude/skills/vision/SKILL.md"), "utf8"),
+      readFileSync(
+        join(strideRoot, ".claude/skills/vision/SKILL.md"),
+        "utf8",
+      ).replaceAll("](../../commands/", "](../../../.claude/commands/"),
     );
   });
 });
