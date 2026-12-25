@@ -67,14 +67,23 @@ export const STRIDE_SETTINGS = {
   },
 };
 
-function ask(question) {
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  return new Promise((resolve) => {
-    rl.question(question, (answer) => {
-      rl.close();
-      resolve(answer.trim().toLowerCase());
-    });
+let answers;
+
+function openAnswers() {
+  const reader = createInterface({
+    input: process.stdin,
+    output: process.stdout,
   });
+  return { reader, lines: reader[Symbol.asyncIterator]() };
+}
+
+async function ask(question) {
+  answers ??= openAnswers();
+  answers.reader.setPrompt(question);
+  process.stdout.write(question);
+  const { value, done } = await answers.lines.next();
+  if (done) return new Promise(() => {});
+  return value.trim().toLowerCase();
 }
 
 export function deepMerge(base, overlay) {
@@ -461,4 +470,4 @@ function isMainModule() {
   return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 }
 
-if (isMainModule()) main();
+if (isMainModule()) main().finally(() => answers?.reader.close());
