@@ -27,9 +27,9 @@ function holds(text, phrases) {
 const commands = ".claude/commands/linear";
 const plan = read(`${commands}/plan-work.md`);
 const start = read(`${commands}/start.md`);
-const startReview = read(`${commands}/reference/card-start-review.md`);
-const story = read(`${commands}/reference/templates/story.md`);
-const bug = read(`${commands}/reference/templates/bug.md`);
+const startReview = read(`${commands}/reference/reviews/card-start-review.md`);
+const story = read(`${commands}/reference/cards/templates/story.md`);
+const bug = read(`${commands}/reference/cards/templates/bug.md`);
 
 const afterMerge = "the person's to run after the merge";
 const testFiles = "test files the repo holds or its tests make";
@@ -107,8 +107,8 @@ describe("a card's checks stay inside the repo", () => {
   it("lets no reviewer a job starts open a path outside the repo", () => {
     const briefs = [
       startReview,
-      read(`${commands}/reference/card-check-review.md`),
-      read(`${commands}/reference/simplify-review.md`),
+      read(`${commands}/reference/reviews/card-check-review.md`),
+      read(`${commands}/reference/reviews/simplify-review.md`),
       read(".claude/skills/commit/REVIEW.md"),
     ];
 

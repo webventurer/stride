@@ -6,9 +6,9 @@
 
 ## Before writing card text
 
-Follow [`clear-speak`](../../../skills/clear-speak/SKILL.md), stride's canonical plain-language standard. Its 16-year-old test applies to the wording, not the amount of detail: use familiar words, explain an unfamiliar term when it first appears, and keep the precise term when the work depends on it.
+Follow [`clear-speak`](../../../../skills/clear-speak/SKILL.md), stride's canonical plain-language standard. Its 16-year-old test applies to the wording, not the amount of detail: use familiar words, explain an unfamiliar term when it first appears, and keep the precise term when the work depends on it.
 
-Within `clear-speak`, pay particular attention to [George Orwell's rules for writing](../../../skills/clear-speak/writing/george-orwell-rules-for-writing.md). Treat them as questions that expose vague or wasteful wording, not as commands that outrank accuracy: break a writing rule before making the card incomplete or wrong.
+Within `clear-speak`, pay particular attention to [George Orwell's rules for writing](../../../../skills/clear-speak/writing/george-orwell-rules-for-writing.md). Treat them as questions that expose vague or wasteful wording, not as commands that outrank accuracy: break a writing rule before making the card incomplete or wrong.
 
 Keep every technical fact needed to do the work correctly, including:
 
@@ -44,7 +44,7 @@ A card that doesn't open with "For the reader", such as a card already on the bo
 
 A card must answer "what will actually happen?" before listing settings, files or implementation tasks. Plain words alone are not enough: explain the decision they describe.
 
-Follow [principles over rules](../../../stride/docs/principles/principles-over-rules.md): when a relevant principle exists, apply it to the context to derive concrete, testable requirements. Explain how each requirement serves the principle, and identify choices it does not settle. Keep that reasoning visible so readers can judge a new case. This explanation belongs in "What we'll do", the first section of the builder's half in the [story template](templates/story.md).
+Follow [principles over rules](../../../../stride/docs/principles/principles-over-rules.md): when a relevant principle exists, apply it to the context to derive concrete, testable requirements. Explain how each requirement serves the principle, and identify choices it does not settle. Keep that reasoning visible so readers can judge a new case. This explanation belongs in "What we'll do", the first section of the builder's half in the [story template](templates/story.md).
 
 - State the proposed solution in one sentence. Naming the goal again, such as "avoid stacking trades", is not a solution.
 - Describe the trigger, the rule and the resulting action: "When X happens, check Y; if it fails, do Z." Include what happens when it passes and any material exception.
@@ -58,7 +58,7 @@ Before saving, check: could a 16-year-old use this card to predict what happens 
 
 ## Every promise can be marked right or wrong
 
-The end check judges every line it counts as a promise ([Find the promises](card-check-review.md#find-the-promises)). Each of those lines must pass two tests:
+The end check judges every line it counts as a promise ([Find the promises](../reviews/card-check-review.md#find-the-promises)). Each of those lines must pass two tests:
 
 1. Someone holding the finished change can answer it yes or no.
 2. The answer is no if the change was made but doesn't work.
@@ -73,7 +73,7 @@ A line that fails test 2 is an edit when it describes something the change does.
 | A fact about how things are today | Move it to "Today:" in the reader's half | "The brief says nothing about other checks" |
 | An edit, which passes test 1 but not test 2 | Rewrite it as the result the edit is for | "Add a row to the table" becomes what a reader of the table now finds |
 
-The [card start check](card-start-review.md) applies the same two tests before work starts.
+The [card start check](../reviews/card-start-review.md) applies the same two tests before work starts.
 
 ## Where it applies
 

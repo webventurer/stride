@@ -63,7 +63,7 @@ describe("a card drafted from a brief", () => {
     ok(drafting.includes("and to each reviewer's in step 12"));
     ok(!drafting.includes("`/vision-evolve` just before or during this run"));
     ok(
-      read(".claude/commands/linear/reference/card-start-review.md").includes(
+      read(".claude/commands/linear/reference/reviews/card-start-review.md").includes(
         "read `VISION.md` from the working tree instead",
       ),
     );
@@ -103,7 +103,7 @@ describe("how fast a card is drafted", () => {
 
   for (const template of ["story.md", "bug.md"]) {
     it(`has ${template} aim a description under 6,000 characters`, () => {
-      const text = read(`.claude/commands/linear/reference/templates/${template}`);
+      const text = read(`.claude/commands/linear/reference/cards/templates/${template}`);
 
       ok(text.includes("Aim to keep the description under 6,000 characters"));
       ok(

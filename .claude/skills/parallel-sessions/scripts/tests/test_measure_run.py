@@ -21,7 +21,7 @@ BRIEF = (
     "You are one job in a batch of parallel sessions.\n\n**Holder name:** {}"
 )
 REVIEWER_PROMPT = (
-    "Read `.claude/commands/linear/reference/card-start-review.md`"
+    "Read `.claude/commands/linear/reference/reviews/card-start-review.md`"
 )
 TIMES = ("2026-11-06T10:00:00Z", "2026-11-06T10:01:00Z")
 

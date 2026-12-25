@@ -33,7 +33,7 @@ A leftover belongs to this run only when it *is* the requested work: the change 
 
 The destination follows [PR vs direct commit](pr-vs-direct-commit.md):
 
-- **Uncommitted, documentation or configuration with obvious intent** — commit on `main` with [`/commit`](../../../skills/commit/SKILL.md), then `git push`
+- **Uncommitted, documentation or configuration with obvious intent** — commit on `main` with [`/commit`](../../../../skills/commit/SKILL.md), then `git push`
 - **Unpushed commit, documentation or configuration with obvious intent** — `git push` from `main`
 - **Anything else** — code or structure needs its own branch and pull request: stop, ship it with its own `/linear:quick` (or `/linear:plan-work` if it is bigger than one scroll), then re-run this command
 
@@ -60,6 +60,6 @@ If unpushed commits that belong sit among ones that don't, stop and ask: pushing
 
 ## Modes
 
-Read [unattended mode](unattended.md). Interactive mode lists the leftovers with the destination each would take and asks `settle / keep / abort`. **keep** leaves them where they are and continues: unpushed commits stay on local `main` and out of the branch, while uncommitted files come along and meet [branch scope](branch-scope.md) at merge. **abort** stops before any branch exists.
+Read [unattended mode](../shared-rules/unattended.md). Interactive mode lists the leftovers with the destination each would take and asks `settle / keep / abort`. **keep** leaves them where they are and continues: unpushed commits stay on local `main` and out of the branch, while uncommitted files come along and meet [branch scope](branch-scope.md) at merge. **abort** stops before any branch exists.
 
-Unattended mode settles a leftover only when it is plainly documentation or configuration that does not belong to this run. Anything else is the unrelated-changes stop in [unattended mode](unattended.md#always-stop).
+Unattended mode settles a leftover only when it is plainly documentation or configuration that does not belong to this run. Anything else is the unrelated-changes stop in [unattended mode](../shared-rules/unattended.md#always-stop).

@@ -14,7 +14,7 @@ describe("a card's Vision change", () => {
       ["bug", "### What we won't do"],
       ["epic", "### What we won't touch"],
     ]) {
-      const template = read(`${linear}/reference/templates/${name}.md`);
+      const template = read(`${linear}/reference/cards/templates/${name}.md`);
       const boundary = template.indexOf(after);
 
       ok(boundary !== -1, name);
@@ -23,7 +23,7 @@ describe("a card's Vision change", () => {
   });
 
   it("lets the start check accept the line the card adds", () => {
-    const check = read(`${linear}/reference/card-start-review.md`)
+    const check = read(`${linear}/reference/reviews/card-start-review.md`)
       .split("## The reader's half")[1]
       .split("\n## ")[0];
 
@@ -35,7 +35,7 @@ describe("a card's Vision change", () => {
   });
 
   it("belongs to the card's branch", () => {
-    const scope = read(`${linear}/reference/branch-scope.md`);
+    const scope = read(`${linear}/reference/git/branch-scope.md`);
 
     ok(scope.includes("the card's own `### Vision change`"));
   });
@@ -79,7 +79,7 @@ describe("a card's Vision change", () => {
   });
 
   it("counts for a criterion with no progress yet", () => {
-    const rule = read(`${linear}/reference/align-to-vision.md`);
+    const rule = read(`${linear}/reference/shared-rules/align-to-vision.md`);
 
     ok(rule.includes("`### Vision change`"));
     ok(rule.includes("a criterion with no progress yet"));

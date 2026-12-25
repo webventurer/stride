@@ -78,7 +78,7 @@ When the shared part is only a couple of sentences, don't create a separate file
 
 Each file gets shorter, and a later change is made once. Keep the page about one thing, so the agent reads only what it came for. This saves most when many runs can skip the page altogether.
 
-**Example.** Connecting a repo to a Linear project has [its own page](../../.claude/commands/linear/reference/pin-project.md). Three commands link to it, and almost every run skips it.
+**Example.** Connecting a repo to a Linear project has [its own page](../../.claude/commands/linear/reference/project/pin-project.md). Three commands link to it, and almost every run skips it.
 
 ### Repeated in the same file: delete the second copy
 

@@ -91,7 +91,7 @@ A question you can already see in a job, such as a choice that turns on another 
 
 The slot store defaults to `work/slots` under the main checkout. The script finds that folder from git even inside a worktree, so every session reaches the same store. Give `--store` an absolute path only to use a different one.
 
-**Everything the batch keeps lives under `work/` in the main checkout,** so the user and any coordinator find it in one place. Each batch has its own folder, `work/runs/<batch>/`, where `<batch>` is the time the batch's "go" was given, as `YYYYMMDD-HHMMSS`. The coordinator makes the folder at the "go" and never reuses a folder that exists, so a later batch never overwrites an earlier one. In a [run through Todo](../../commands/linear/reference/todo-run.md), or an unattended run through an epic, the cards each fill starts are a batch of their own, and each batch's `progress.md` opens with the line `Run: <the run's first batch folder>`, which tells the run's folders from an earlier run's.
+**Everything the batch keeps lives under `work/` in the main checkout,** so the user and any coordinator find it in one place. Each batch has its own folder, `work/runs/<batch>/`, where `<batch>` is the time the batch's "go" was given, as `YYYYMMDD-HHMMSS`. The coordinator makes the folder at the "go" and never reuses a folder that exists, so a later batch never overwrites an earlier one. In a [run through Todo](../../commands/linear/reference/batches/todo-run.md), or an unattended run through an epic, the cards each fill starts are a batch of their own, and each batch's `progress.md` opens with the line `Run: <the run's first batch folder>`, which tells the run's folders from an earlier run's.
 
 | Path | Holds |
 |:-----|:------|
@@ -195,7 +195,7 @@ In a run through Todo, or an unattended run through an epic, "the batch" in thes
 
   A job's brief has it remove any scratch copy it made before it reports ready. A job that exits without doing so leaves one, whatever state it ended in, so after the exit notice list `git worktree list` for each scratch copy, a folder under `.claude/worktrees/` whose name starts with the job's holder name followed by `-`, and remove each one with `git worktree remove <path>`, in either mode: in shared checkout mode the job has no worktree of its own, but its scratch copies are still there to remove. A scratch copy git refuses to remove gets the same answer as a job's worktree: leave it, list what is uncommitted, and remove nothing until the user says.
 
-In a run through Todo, put no question to the user mid-run: post it on its card as a comment, leave that card out of the batch, merge the rest and hold the question for the run's final message, as [Todo run](../../commands/linear/reference/todo-run.md) sets out.
+In a run through Todo, put no question to the user mid-run: post it on its card as a comment, leave that card out of the batch, merge the rest and hold the question for the run's final message, as [Todo run](../../commands/linear/reference/batches/todo-run.md) sets out.
 
 Before you put any question to the user, call `/advisor` and record what it said. Ask the user only what the advisor can't advise on: a job's purpose or scope, or something only the user knows. Name which of the three the question is; if it is none of them, such as a choice between two designs, take the advisor's recommendation instead of asking. See [the chain of command](reference/chain-of-command.md).
 
@@ -203,7 +203,7 @@ Before you put any question to the user, call `/advisor` and record what it said
 
 Never merge work that fills in something only the user can give with a guessed value, such as a made-up interest rate: keep it off `main` until the user answers.
 
-The question reaches the user with none of the context the batch has built up, so it carries the four labelled parts in order, as [asking the user](../../commands/linear/reference/asking-the-user.md) sets out. Put anything the user would be approving without knowing, such as a card line a session already added, in The gap.
+The question reaches the user with none of the context the batch has built up, so it carries the four labelled parts in order, as [asking the user](../../commands/linear/reference/shared-rules/asking-the-user.md) sets out. Put anything the user would be approving without knowing, such as a card line a session already added, in The gap.
 
 ### 6. Report
 
@@ -217,7 +217,7 @@ List every line of `work/runs/<batch>/decisions.md`, and say the user can overru
 
 ## While a batch of stride cards runs
 
-From the batch's "go" until the batch's report in step 6, the coordinator changes no file in the project and makes no commit, other than its own run work: briefs, progress and logs under `work/`, the job worktrees, the check before each merge and the merges themselves. In a run through Todo, or an unattended run through an epic, the rule runs on until the run's final report in [Todo run](../../commands/linear/reference/todo-run.md), so it also holds between one fill and the next. It applies to a batch of stride cards only, not to batches such as captures or transcripts.
+From the batch's "go" until the batch's report in step 6, the coordinator changes no file in the project and makes no commit, other than its own run work: briefs, progress and logs under `work/`, the job worktrees, the check before each merge and the merges themselves. In a run through Todo, or an unattended run through an epic, the rule runs on until the run's final report in [Todo run](../../commands/linear/reference/batches/todo-run.md), so it also holds between one fill and the next. It applies to a batch of stride cards only, not to batches such as captures or transcripts.
 
 When the user asks for a change to the project's files, the coordinator doesn't start it. It replies in one or two sentences that it is running cards, that the change belongs in a new Claude session opened in the same project, and the user's request word for word, ready to paste there.
 

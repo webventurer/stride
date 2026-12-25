@@ -32,7 +32,7 @@ describe("config defaults", () => {
   });
 
   it("writes parallel-sessions into every new .stride.json", () => {
-    const page = read(".claude/commands/linear/reference/pin-project.md");
+    const page = read(".claude/commands/linear/reference/project/pin-project.md");
 
     ok(page.includes('"parallel-sessions": 3'));
   });
@@ -42,14 +42,14 @@ describe("config defaults", () => {
       ".claude/commands/linear/plan-work.md",
       ".claude/commands/linear/next-steps.md",
       ".claude/commands/linear/update-vision.md",
-      ".claude/commands/linear/reference/create-project.md",
+      ".claude/commands/linear/reference/project/create-project.md",
     ]) {
       ok(read(path).includes("pin-project.md)"), path);
     }
   });
 
   it("names the repair offer in the unattended contract", () => {
-    const policy = read(".claude/commands/linear/reference/unattended.md");
+    const policy = read(".claude/commands/linear/reference/shared-rules/unattended.md");
 
     ok(policy.includes("`/linear:check` reports the field"));
   });

@@ -32,12 +32,14 @@ CARD = "WB-970"
 ASK = "AskUserQuestion"
 START = datetime(2026, 11, 7, 14, 0, 0, tzinfo=timezone.utc)
 START_CHECK_BRIEF = (
-    "Read `.claude/commands/linear/reference/card-start-review.md`"
+    "Read `.claude/commands/linear/reference/reviews/card-start-review.md`"
 )
 CARD_CHECK_BRIEF = (
-    "Read `.claude/commands/linear/reference/card-check-review.md`"
+    "Read `.claude/commands/linear/reference/reviews/card-check-review.md`"
 )
-SIMPLIFY_BRIEF = "Read `.claude/commands/linear/reference/simplify-review.md`"
+SIMPLIFY_BRIEF = (
+    "Read `.claude/commands/linear/reference/reviews/simplify-review.md`"
+)
 COMMIT_BRIEF = "Read `.claude/skills/commit/REVIEW.md`"
 LENSES = ("Promise by promise", "Try to break it", "Prove it")
 AUTHOR_CONFIG = ("-c", "user.name=Test", "-c", "user.email=test@example.com")

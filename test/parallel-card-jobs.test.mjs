@@ -313,7 +313,7 @@ describe("the coordinator's steps for a batch of stride cards", () => {
   });
 
   it("never counts a held card as running until it is resumed", () => {
-    const todoRun = read(".claude/commands/linear/reference/todo-run.md");
+    const todoRun = read(".claude/commands/linear/reference/batches/todo-run.md");
 
     ok(
       step5.includes(
@@ -415,11 +415,11 @@ describe("the coordinator's steps for a batch of stride cards", () => {
 });
 
 describe("an unattended run through Todo", () => {
-  const todoRun = read(".claude/commands/linear/reference/todo-run.md");
+  const todoRun = read(".claude/commands/linear/reference/batches/todo-run.md");
   const start = read(".claude/commands/linear/start.md");
 
   it("is the route /linear:start takes after a batch when unattended", () => {
-    ok(start.includes("[Todo run](reference/todo-run.md)"));
+    ok(start.includes("[Todo run](reference/batches/todo-run.md)"));
     ok(!start.includes("running on through Todo is a later story"));
   });
 
@@ -506,7 +506,7 @@ describe("an unattended run through Todo", () => {
 
 describe("an unattended run through a named epic", () => {
   const epicIteration = read(
-    ".claude/commands/linear/reference/epic-iteration.md",
+    ".claude/commands/linear/reference/batches/epic-iteration.md",
   );
   const start = read(".claude/commands/linear/start.md");
   const batchOnMain = epicIteration.slice(
@@ -554,9 +554,9 @@ describe("the decisions the captain settles", () => {
   const chain = read(
     ".claude/skills/parallel-sessions/reference/chain-of-command.md",
   );
-  const todoRun = read(".claude/commands/linear/reference/todo-run.md");
+  const todoRun = read(".claude/commands/linear/reference/batches/todo-run.md");
   const epicIteration = read(
-    ".claude/commands/linear/reference/epic-iteration.md",
+    ".claude/commands/linear/reference/batches/epic-iteration.md",
   );
   const step5 = skill.slice(
     skill.indexOf("### 5. Watch and check"),

@@ -8,7 +8,7 @@ Push `VISION.md` into the Linear project so the project page reflects the canoni
 
 Workflow: edit `VISION.md` → `/linear:update-vision` → show the diff → Linear updated. Interactive mode confirms before the write.
 
-Read [unattended mode](reference/unattended.md) before the write gate.
+Read [unattended mode](reference/shared-rules/unattended.md) before the write gate.
 Unattended mode still shows the diff, then applies the one-way sync without an
 approval prompt.
 
@@ -37,10 +37,10 @@ Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`
 Check for a `.stride.json` file in the repository root.
 
 - If **found**: read the project name from it and continue to step 3.
-- If **not found**: list the projects as steps 1 and 2 of [pin the repo to a project](reference/pin-project.md) set out, and offer two choices:
+- If **not found**: list the projects as steps 1 and 2 of [pin the repo to a project](reference/project/pin-project.md) set out, and offer two choices:
 
   1. **Pick an existing project** — finish that page's steps, then continue to step 3.
-  2. **Create a new project** — follow [Create a Linear project](reference/create-project.md), then continue to step 6: it has already written `content`. If no team comes back, ask the user to verify Linear access. If the project create or its `update-project-content` write fails, show the error and stop; don't retry silently.
+  2. **Create a new project** — follow [Create a Linear project](reference/project/create-project.md), then continue to step 6: it has already written `content`. If no team comes back, ask the user to verify Linear access. If the project create or its `update-project-content` write fails, show the error and stop; don't retry silently.
 
 ### 3. Get the current project state
 

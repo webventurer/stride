@@ -15,12 +15,12 @@ describe("unattended Linear flow", () => {
   it("gives every command the shared unattended contract", () => {
     for (const name of linearCommandNames(strideRoot)) {
       const command = read(`.claude/commands/linear/${name}.md`);
-      ok(command.includes("reference/unattended.md"), name);
+      ok(command.includes("reference/shared-rules/unattended.md"), name);
     }
   });
 
   it("defaults to interactive and preserves hard stops", () => {
-    const policy = read(".claude/commands/linear/reference/unattended.md");
+    const policy = read(".claude/commands/linear/reference/shared-rules/unattended.md");
     ok(policy.includes(".unattended // false"));
     ok(policy.includes("Failed validation"));
     ok(policy.includes("Unsafe repository state"));
@@ -32,7 +32,7 @@ describe("unattended Linear flow", () => {
     const start = read(".claude/commands/linear/start.md");
     const quick = read(".claude/commands/linear/quick.md");
     const epic = read(
-      ".claude/commands/linear/reference/epic-iteration.md",
+      ".claude/commands/linear/reference/batches/epic-iteration.md",
     );
     ok(start.includes("then run `/linear:finish`"));
     ok(quick.includes("does not require a ship phrase"));
@@ -69,15 +69,15 @@ describe("unattended Linear flow", () => {
     const quick = read(".claude/commands/linear/quick.md");
     ok(!quick.includes("Ship anyway against that criterion"));
 
-    const policy = read(".claude/commands/linear/reference/unattended.md");
+    const policy = read(".claude/commands/linear/reference/shared-rules/unattended.md");
     ok(policy.includes("Vision fit follows the delivery command"));
     ok(policy.includes("/vision-evolve"));
   });
 
   it("materialises the default in new configs", () => {
     for (const path of [
-      ".claude/commands/linear/reference/pin-project.md",
-      ".claude/commands/linear/reference/setup.md",
+      ".claude/commands/linear/reference/project/pin-project.md",
+      ".claude/commands/linear/reference/project/setup.md",
     ]) {
       ok(read(path).includes('"unattended": false'), path);
     }

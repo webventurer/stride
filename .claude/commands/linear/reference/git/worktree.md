@@ -58,7 +58,7 @@ Use `main_repo` from the step above, not the current directory, which may
 itself be a linked worktree. Set `worktree` to the new worktree's absolute path.
 Quote both paths.
 
-Before linking, apply the [machine-local check](unattended.md#read-the-mode)
+Before linking, apply the [machine-local check](../shared-rules/unattended.md#read-the-mode)
 to the source, including any symlink targets. Confirm its fields are valid
 for the existing project settings; do not fill missing values from memory.
 If the source is missing, unreadable, invalid or tracked, stop before the

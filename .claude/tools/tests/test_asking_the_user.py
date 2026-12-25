@@ -15,13 +15,13 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 LINEAR_REFERENCE = REPO_ROOT / ".claude" / "commands" / "linear" / "reference"
-TEMPLATE = LINEAR_REFERENCE / "asking-the-user.md"
+TEMPLATE = LINEAR_REFERENCE / "shared-rules" / "asking-the-user.md"
 
 SIX_PLACES = (
-    LINEAR_REFERENCE / "card-check.md",
+    LINEAR_REFERENCE / "reviews" / "card-check.md",
     REPO_ROOT / ".claude" / "commands" / "linear" / "start.md",
-    LINEAR_REFERENCE / "carry-lessons.md",
-    LINEAR_REFERENCE / "todo-run.md",
+    LINEAR_REFERENCE / "cards" / "carry-lessons.md",
+    LINEAR_REFERENCE / "batches" / "todo-run.md",
     REPO_ROOT / ".claude" / "skills" / "parallel-sessions" / "BRIEF.md",
     REPO_ROOT / ".claude" / "skills" / "parallel-sessions" / "SKILL.md",
 )

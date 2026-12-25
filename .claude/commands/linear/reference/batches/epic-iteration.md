@@ -2,13 +2,13 @@
 
 > The path `/linear:start` follows when its argument is an epic rather than a story. The decision — single story by default, iterate when the argument is an epic — stays in `start.md` (step 1); this file holds the execution mechanics so the command stays scannable. Step numbers below refer to `/linear:start`'s steps.
 
-> When the argument is an epic and the branch is `main`, `/linear:start` runs the epic's sub-issues in Todo as a batch ([below](#batch-on-main)); unattended mode starts a new one each time a slot frees, until none of them can start. On any other branch it works them one at a time. Interactive mode pauses at every PR; [unattended mode](unattended.md) finishes a passing story and continues. An epic has no code of its own — its work lives in its stories.
+> When the argument is an epic and the branch is `main`, `/linear:start` runs the epic's sub-issues in Todo as a batch ([below](#batch-on-main)); unattended mode starts a new one each time a slot frees, until none of them can start. On any other branch it works them one at a time. Interactive mode pauses at every PR; [unattended mode](../shared-rules/unattended.md) finishes a passing story and continues. An epic has no code of its own — its work lives in its stories.
 
 ---
 
 ## Batch on `main`
 
-On `main`, ask stride what to do with the epic's cards, the way [`/linear:start`](../start.md) does with no card named, but only the epic's sub-issues in Todo:
+On `main`, ask stride what to do with the epic's cards, the way [`/linear:start`](../../start.md) does with no card named, but only the epic's sub-issues in Todo:
 
 ```bash
 uv run .claude/tools/linear_cli.py start-choice --project "<project>" --branch main --epic "<epic-identifier>"
@@ -85,7 +85,7 @@ In interactive mode, after the sub-issue reaches its PR and terminal review
 Review it, run /linear:finish when ready, then re-run /linear:start <epic-ID> to pick up the next sub-issue (<SUB-Y>).
 ```
 
-<mark>**Interactive mode advances across invocations, each gated by your /finish + re-run.**</mark> This is the same per-PR approval `/linear:start`'s [Rules](../start.md#rules) demand; unattended mode is the explicit opt-in to auto-advance.
+<mark>**Interactive mode advances across invocations, each gated by your /finish + re-run.**</mark> This is the same per-PR approval `/linear:start`'s [Rules](../../start.md#rules) demand; unattended mode is the explicit opt-in to auto-advance.
 
 In unattended mode, `/linear:start` step 19 runs `/linear:finish` inline. After
 it succeeds, refresh the sub-issues and continue to the next unfinished

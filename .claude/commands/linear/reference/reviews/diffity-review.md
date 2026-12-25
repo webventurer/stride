@@ -1,6 +1,6 @@
 # Open a PR diff in diffity
 
-The shared launch procedure for surfacing a PR diff in diffity — a localhost diff viewer, independent of the editor's PR panel, so the visual diff always renders. Called by [`/linear:start`](../start.md) and [`/linear:quick`](../quick.md) for their final PR review. `/linear:start` also uses the same procedure with `diffity --new main` when the user explicitly asks for a pre-commit review.
+The shared launch procedure for surfacing a PR diff in diffity — a localhost diff viewer, independent of the editor's PR panel, so the visual diff always renders. Called by [`/linear:start`](../../start.md) and [`/linear:quick`](../../quick.md) for their final PR review. `/linear:start` also uses the same procedure with `diffity --new main` when the user explicitly asks for a pre-commit review.
 
 <mark>**diffity is not a dependency.**</mark> If it's missing, skip the visual diff and let the PR on GitHub stand as the diff surface. Never fall back to a terminal `git diff` — no install, no prompt, no error.
 

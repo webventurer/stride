@@ -12,14 +12,14 @@ If no argument is given, infer the issue ID from the current branch name (the ca
 
 Workflow: `/linear:plan-work` → `/linear:start` (includes terminal review) → `/linear:fix` (if GitHub review feedback) → **`/linear:finish`**
 
-Read [unattended mode](reference/unattended.md) before the first optional
+Read [unattended mode](reference/shared-rules/unattended.md) before the first optional
 prompt. Interactive mode keeps the choices below; unattended mode applies only
 the deterministic branches named by this command.
 
 ## Rules
 
 - Never merge if tests fail
-- Never merge a branch whose own change has no passing card check against the card's current wording, unless all that changed since a passing check is [behaviour-neutral](reference/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check): it touches no promise on the card and changes no behaviour ([favour speed of implementation over exhaustive testing](../../stride/docs/principles/favour-speed-of-implementation-over-exhaustive-testing.md))
+- Never merge a branch whose own change has no passing card check against the card's current wording, unless all that changed since a passing check is [behaviour-neutral](reference/reviews/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check): it touches no promise on the card and changes no behaviour ([favour speed of implementation over exhaustive testing](../../stride/docs/principles/favour-speed-of-implementation-over-exhaustive-testing.md))
 - The merge commit message should read as if the work was done right the first time — no mention of rejections, fix cycles, or iterations
 - Use `--merge` (not `--squash`) to preserve atomic commits in the branch
 - Never force-delete branches
@@ -77,7 +77,7 @@ If there are uncommitted changes, warn and stop — suggest `/commit`.
 
 ### 4. Validate
 
-Run the project's required checks, build command (e.g. `pnpm build`) and tests locally. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
+Run the project's required checks, build command (e.g. `pnpm build`) and tests locally. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/shared-rules/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
 
 If anything fails, stop — do not merge. Show what failed.
 
@@ -147,7 +147,7 @@ Autosquash them now before merging? (y / n / abort)
 
 ### 6. Check every commit belongs to this card
 
-Follow [branch scope](reference/branch-scope.md): judge each commit in `git log origin/main..HEAD` against the card's purpose from step 1, and move any commit that serves something else to `main` or its own branch before merging. Continue to step 7 once every remaining commit belongs.
+Follow [branch scope](reference/git/branch-scope.md): judge each commit in `git log origin/main..HEAD` against the card's purpose from step 1, and move any commit that serves something else to `main` or its own branch before merging. Continue to step 7 once every remaining commit belongs.
 
 ### 7. Confirm Vision outcome (before merge)
 
@@ -156,7 +156,7 @@ Follow [branch scope](reference/branch-scope.md): judge each commit in `git log 
 If the issue has no "Why this matters" section (legacy soft path from `/linear:start`), skip silently and continue to step 8.
 
 Otherwise, before drafting any Linear comment in this step, read [Linear card
-language](reference/card-language.md).
+language](reference/cards/card-language.md).
 
 Run a **silent trace check** *before* deciding whether to prompt the user. Inputs (already in context from step 1 and the steps above):
 
@@ -243,9 +243,9 @@ instead of needing a separate PR.
 
 <mark>**This step runs last before the merge**</mark>, after every step that can change the branch, so it judges the card's change exactly as it merges.
 
-Follow [card check](reference/card-check.md), starting from [Before merge: is the record current?](reference/card-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed, Not acted on or Note, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
+Follow [card check](reference/reviews/card-check.md), starting from [Before merge: is the record current?](reference/reviews/card-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed, Not acted on or Note, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/reviews/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
 
-A check run here after an earlier end check is a [late round](reference/card-check.md#only-a-broken-main-promise-stops-a-late-round): write the stop rule before the reviewers start, and fix only what it stops. Every other finding that holds is a `Note` row, which passes and starts no new round.
+A check run here after an earlier end check is a [late round](reference/reviews/card-check.md#only-a-broken-main-promise-stops-a-late-round): write the stop rule before the reviewers start, and fix only what it stops. Every other finding that holds is a `Note` row, which passes and starts no new round.
 
 ### 9. Merge (preserve commits)
 
@@ -306,7 +306,7 @@ An empty log means no local commits are in the way, so the cause is something el
 
 As a `/parallel-sessions` job, skip this step: the session is still running in the worktree, and the coordinator removes it once the session exits.
 
-Otherwise, follow [worktree teardown](reference/worktree.md#teardown) — it removes the worktree and guides the user to close its tab in the current VS Code window. Do this **before** deleting the branch (git won't delete a branch a worktree has checked out). For an inline run with no worktree, it skips silently.
+Otherwise, follow [worktree teardown](reference/git/worktree.md#teardown) — it removes the worktree and guides the user to close its tab in the current VS Code window. Do this **before** deleting the branch (git won't delete a branch a worktree has checked out). For an inline run with no worktree, it skips silently.
 
 **Step 10c — Delete branches:**
 
@@ -333,7 +333,7 @@ Only set Done status. Skip if already Done. Never set any other status.
 
 ### 12. Carry the lessons to the cards still to come
 
-Before the next card starts, carry what this card taught to every card still to come. Follow [carry lessons](reference/carry-lessons.md). Carry the one-line result into the summary in step 17. As a `/parallel-sessions` job, also send that line to the coordinator at once, before step 13, because a card still being built may be about to open its pull request.
+Before the next card starts, carry what this card taught to every card still to come. Follow [carry lessons](reference/cards/carry-lessons.md). Carry the one-line result into the summary in step 17. As a `/parallel-sessions` job, also send that line to the coordinator at once, before step 13, because a card still being built may be about to open its pull request.
 
 ### 13. Check milestone completion
 
@@ -460,4 +460,4 @@ The card is already merged and Done, so nothing here stops the finish. A card wh
 
 ### 17. Summary
 
-Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).
+Read the output focus and apply this command's format from [reference/shared-rules/output-focus.md](reference/shared-rules/output-focus.md).

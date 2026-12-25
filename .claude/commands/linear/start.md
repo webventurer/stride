@@ -6,9 +6,9 @@ description: Implement a Linear issue — branch, code, validate, review, open a
 
 Implement, validate, and open a PR in one headless flow.
 
-Accepts a story ID or an epic ID: `/start PG-205`. An epic argument triggers **[epic iteration](reference/epic-iteration.md)** — on `main` its sub-issues in Todo run as a batch the way `/linear:start` with no card runs Todo, and unattended mode starts a new one each time a slot frees, until none of its cards can start; on any other branch they are worked one at a time, with interactive mode pausing at each PR.
+Accepts a story ID or an epic ID: `/start PG-205`. An epic argument triggers **[epic iteration](reference/batches/epic-iteration.md)** — on `main` its sub-issues in Todo run as a batch the way `/linear:start` with no card runs Todo, and unattended mode starts a new one each time a slot frees, until none of its cards can start; on any other branch they are worked one at a time, with interactive mode pausing at each PR.
 
-Pass `--worktree` to set up the issue in an isolated git worktree and hand off to a new terminal tab in your current VS Code window, instead of working inline — see **[worktree setup](reference/worktree.md#setup)**.
+Pass `--worktree` to set up the issue in an isolated git worktree and hand off to a new terminal tab in your current VS Code window, instead of working inline — see **[worktree setup](reference/git/worktree.md#setup)**.
 
 If no argument is given and the current branch is `main`, run [`/linear:next-steps`](next-steps.md) first: it writes Todo's order to the board, in the order stride will work it, and names the next batch. Skip its own offer to start a card; `/linear:start` acts on the batch instead.
 
@@ -20,16 +20,16 @@ uv run .claude/tools/linear_cli.py start-choice --project "<project>" --branch "
 
 - **`resume`** — the branch name holds a card ID Linear knows, in either case (`wb-123` or `WB-123`): work that card
 - **`ask`** — any other branch but `main`, or a branch whose card ID Linear doesn't know: ask the user which card
-- **`batch`** — on `main`, two or more cards from the top of Todo can run at once: the batch next-steps named. Run them with `/parallel-sessions`, settling its six settings for it: the mission is the cards' own descriptions, the job is `/linear:start <card>`, the items are the batch, how many at once is `parallel-sessions` from `.stride.json`, the mode is one worktree per job, and the model is the skill's suggestion. Interactive mode shows the batch and waits for the user's "go", then stops after the one batch; unattended mode gives the skill its "go" itself, then fills each slot from Todo as it frees, as [Todo run](reference/todo-run.md) sets out
-- **`single`** — on `main`, one card can run: work it as `/linear:start <card>` does. In unattended mode with no card named it runs as a batch of one, as [Todo run](reference/todo-run.md) sets out
-- **`blocked`** — Todo holds cards but none can start: show each card's reason and stop, starting nothing. In a [Todo run](reference/todo-run.md) with cards still running, wait instead; once none is running, it ends the run with the final report
-- **`empty`** — Todo is empty: say so and stop. In a [Todo run](reference/todo-run.md) with cards still running, wait instead; once none is running, it ends the run with the final report
+- **`batch`** — on `main`, two or more cards from the top of Todo can run at once: the batch next-steps named. Run them with `/parallel-sessions`, settling its six settings for it: the mission is the cards' own descriptions, the job is `/linear:start <card>`, the items are the batch, how many at once is `parallel-sessions` from `.stride.json`, the mode is one worktree per job, and the model is the skill's suggestion. Interactive mode shows the batch and waits for the user's "go", then stops after the one batch; unattended mode gives the skill its "go" itself, then fills each slot from Todo as it frees, as [Todo run](reference/batches/todo-run.md) sets out
+- **`single`** — on `main`, one card can run: work it as `/linear:start <card>` does. In unattended mode with no card named it runs as a batch of one, as [Todo run](reference/batches/todo-run.md) sets out
+- **`blocked`** — Todo holds cards but none can start: show each card's reason and stop, starting nothing. In a [Todo run](reference/batches/todo-run.md) with cards still running, wait instead; once none is running, it ends the run with the final report
+- **`empty`** — Todo is empty: say so and stop. In a [Todo run](reference/batches/todo-run.md) with cards still running, wait instead; once none is running, it ends the run with the final report
 
 A `parallel-sessions` value the setting refuses makes the command print the setting's message instead: show it and stop.
 
 Workflow: `/plan-work` → `/start` (includes terminal review) → `/fix` (if GitHub review feedback) → `/finish`
 
-Read [unattended mode](reference/unattended.md) before the first optional
+Read [unattended mode](reference/shared-rules/unattended.md) before the first optional
 prompt. Unattended mode skips the PR review gate and runs `/linear:finish`
 inline only after implementation and validation pass.
 
@@ -65,7 +65,7 @@ Extract from the issue JSON: identifier, title, description, state, labels, `git
 
 Extract from comments: decisions and context added after the description was written.
 
-If a comment is a **Lesson question from** another card, posted by [carry lessons](reference/carry-lessons.md) because a lesson would change what this card is for, and no later comment starts `Answer:`, stop before anything else. Interactive mode shows the question, asks the user, and posts their reply as a comment starting `Answer:`; unattended mode ends the run of a card started by name (a run through Todo leaves such a card out of every batch, so it never starts it), and the user replies on the card with a comment starting `Answer:`. Other comments posted after the question, including stride's own, don't answer it.
+If a comment is a **Lesson question from** another card, posted by [carry lessons](reference/cards/carry-lessons.md) because a lesson would change what this card is for, and no later comment starts `Answer:`, stop before anything else. Interactive mode shows the question, asks the user, and posts their reply as a comment starting `Answer:`; unattended mode ends the run of a card started by name (a run through Todo leaves such a card out of every batch, so it never starts it), and the user replies on the card with a comment starting `Answer:`. Other comments posted after the question, including stride's own, don't answer it.
 
 If the issue is attached to a project milestone, surface it before continuing: `This story is part of *[Milestone name]*`. One line — just enough context that the user knows which milestone the work is feeding.
 
@@ -77,7 +77,7 @@ If the issue is assigned to someone other than the current user, interactive
 mode warns and asks whether to proceed. Unattended mode stops rather than acting
 for another assignee.
 
-**If the argument is itself an epic** — its title starts `Epic: `, or `uv run .claude/tools/linear_cli.py list-by-parent <issue-UUID>` returns sub-issues — don't treat it as a single story. Follow [reference/epic-iteration.md](reference/epic-iteration.md) instead; on `main` it asks stride for the epic's batch, and on any other branch it drives the numbered steps below once per sub-issue, pausing at each PR. An epic with no sub-issues has nothing to work: say so and stop. When every sub-issue is already Done, report the epic is complete and close it as [epic iteration](reference/epic-iteration.md#e4-epic-complete) sets out.
+**If the argument is itself an epic** — its title starts `Epic: `, or `uv run .claude/tools/linear_cli.py list-by-parent <issue-UUID>` returns sub-issues — don't treat it as a single story. Follow [reference/batches/epic-iteration.md](reference/batches/epic-iteration.md) instead; on `main` it asks stride for the epic's batch, and on any other branch it drives the numbered steps below once per sub-issue, pausing at each PR. An epic with no sub-issues has nothing to work: say so and stop. When every sub-issue is already Done, report the epic is complete and close it as [epic iteration](reference/batches/epic-iteration.md#e4-epic-complete) sets out.
 
 ### 2. Vision check, then move the card to Doing
 
@@ -136,13 +136,13 @@ If already Doing, leave unchanged. Never set any other state in this step.
 
 ### 3. Check the card
 
-The card check in step 11 can only be as good as the promises it checks. Before a branch exists or any code is written, three fresh reviewers read the card the way that check will, each through its own lens, and report any promise that cannot be checked, contradicts something, misses an edge case the code plainly has, or no longer fits what has changed: what earlier cards shipped, commits that reached `main` and comments on the card and its sibling cards. [Why the card start reads what changed](reference/card-start-reads-what-changed.md) says why the check looks at what has changed.
+The card check in step 11 can only be as good as the promises it checks. Before a branch exists or any code is written, three fresh reviewers read the card the way that check will, each through its own lens, and report any promise that cannot be checked, contradicts something, misses an edge case the code plainly has, or no longer fits what has changed: what earlier cards shipped, commits that reached `main` and comments on the card and its sibling cards. [Why the card start reads what changed](reference/reviews/card-start-reads-what-changed.md) says why the check looks at what has changed.
 
 A card already checked, by [`/linear:plan-work`](plan-work.md) before it was filed or by an earlier run of this step, holds a check record. Only what changed since that record is checked, and when nothing has, no reviewer runs.
 
 Skip this step when the current branch is already the card's branch, as when resuming inside a worktree: the run that created the branch checked the card first. As a `/parallel-sessions` job, run this step anyway: the skill made the worktree and its branch, and nothing has checked the card yet.
 
-1. **Rewrite an old card first,** following [rewrite an old card](reference/rewrite-old-card.md): a story or bug card without the reader's half is rewritten into the new shape, with a comment saying what became of each part, so the three reviewers read the new shape. A card already in the new shape, an epic, and a card in Done or Canceled are left as they are.
+1. **Rewrite an old card first,** following [rewrite an old card](reference/cards/rewrite-old-card.md): a story or bug card without the reader's half is rewritten into the new shape, with a comment saying what became of each part, so the three reviewers read the new shape. A card already in the new shape, an epic, and a card in Done or Canceled are left as they are.
 
 2. **Note the time and the card as it reads, then fetch `main` once,** so the three reviewers read it as it is on GitHub without fetching it together and colliding, and this check's record can say how old that reading is and which wording it covers:
 
@@ -162,9 +162,9 @@ Skip this step when the current branch is already the card's branch, as when res
    - **`changes`** — something changed since the time in `since`: commits on `main`, or comments on the card or a sibling card. Carry on with item 4, and have each reviewer check only what changed.
    - **`none`** — nothing changed since the time in `since`. Spawn no reviewer, post nothing, report `card start check: nothing changed since <since>, skipped`, and continue to step 4, Load project context. The pull request's check cost line reads `start skipped, nothing changed` in place of the start check's time and counts: save those words to `/tmp/<identifier>/start-cost.txt` for step 17.
 
-   **In a late round, write the stop rule before the reviewers start.** The run is a late round when the card already holds a `**Card checked**` record and `git log origin/main..<card-branch> --oneline` prints a commit, as on a resumed job. `<card-branch>` is the card's local or remote branch, found as step 6 finds it, whatever is checked out; a card with no branch yet has no late round. Save the `Stop rule:` line to `/tmp/<identifier>/stop-rule.txt`, as [card check](reference/card-check.md#only-a-broken-main-promise-stops-a-late-round) sets out. A card with no "The change:" line has no late rounds.
+   **In a late round, write the stop rule before the reviewers start.** The run is a late round when the card already holds a `**Card checked**` record and `git log origin/main..<card-branch> --oneline` prints a commit, as on a resumed job. `<card-branch>` is the card's local or remote branch, found as step 6 finds it, whatever is checked out; a card with no branch yet has no late round. Save the `Stop rule:` line to `/tmp/<identifier>/stop-rule.txt`, as [card check](reference/reviews/card-check.md#only-a-broken-main-promise-stops-a-late-round) sets out. A card with no "The change:" line has no late rounds.
 
-4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), one per lens from the brief's [Read through your lens](reference/card-start-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
+4. **Spawn three reviewers at once.** Use the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), one per lens from the brief's [Read through your lens](reference/reviews/card-start-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens, its parent epic when step 1 surfaced one, and its own output path — never the planning conversation.
 
    Save the card and its comments to files first. The card file holds the card's description exactly as the card holds it, so no reviewer reads a copy retyped into a prompt. The comments file holds every comment on the card, as an empty file when it has none, so a decision recorded in a comment reaches the reviewers as it reaches the end check. Both sit outside the worktree and their path holds the card's identifier, so cards running side by side never share them:
 
@@ -175,23 +175,23 @@ Skip this step when the current branch is already the card's branch, as when res
 
    Then give each reviewer:
 
-   > Read `.claude/commands/linear/reference/card-start-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md` and its comments from `/tmp/<identifier>/comments.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Judge what has changed since `<since-time>`. Check only what changed since `<record-time>`. Write your findings as JSONL to `<output-path>`.
+   > Read `.claude/commands/linear/reference/reviews/card-start-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. The card is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md` and its comments from `/tmp/<identifier>/comments.md`. Its parent epic is `<epic-identifier>`, UUID `<epic-UUID>`. Judge what has changed since `<since-time>`. Check only what changed since `<record-time>`. Write your findings as JSONL to `<output-path>`.
 
    The epic's UUID is the `parent.id` step 1 fetched. Leave out the epic sentence for a card with no parent epic, the `Judge what has changed since` sentence for a card no run has rewritten or when item 3 answers `changes`, and the `Check only what changed since` sentence unless item 3 answered `changes`, where `<record-time>` is its `since`. For a rewritten card `<since-time>` is the time saved in `/tmp/<identifier>/since.txt`, or, in a run that finds the card already rewritten, the `Old description last changed:` time in the rewrite's comment. Read the findings from the JSONL files, not the sub-agents' chat replies. A reviewer that leaves no findings file is run once more; if it leaves none again, stop for the user. Only a file that exists and is empty means that lens found nothing.
 
-5. **Already done** — when all three files hold a `done` finding, the card has nothing left to build: cancel it, in both modes, before any branch exists. Post one comment following [Linear card language](reference/card-language.md) that names, for each promise, the commit, card or file that keeps it, taken from the findings' evidence, then move the card with `uv run .claude/tools/linear_cli.py issue update <issue-id> --state Canceled`. Post the check record (item 10) too, leaving out `--findings` outside a late round, because this check completed. It starts no branch and opens no pull request, and steps 4 to 19 don't run. Report `card start check: already done, card cancelled`. A `done` finding from fewer than all three reviewers cancels nothing: set it aside and read the rest as below. A card that is only partly done is not cancelled: its `stale` findings reword it.
+5. **Already done** — when all three files hold a `done` finding, the card has nothing left to build: cancel it, in both modes, before any branch exists. Post one comment following [Linear card language](reference/cards/card-language.md) that names, for each promise, the commit, card or file that keeps it, taken from the findings' evidence, then move the card with `uv run .claude/tools/linear_cli.py issue update <issue-id> --state Canceled`. Post the check record (item 10) too, leaving out `--findings` outside a late round, because this check completed. It starts no branch and opens no pull request, and steps 4 to 19 don't run. Report `card start check: already done, card cancelled`. A `done` finding from fewer than all three reviewers cancels nothing: set it aside and read the rest as below. A card that is only partly done is not cancelled: its `stale` findings reword it.
 
-   As a `/parallel-sessions` job the card's job has no pull request to report: it messages the coordinator that the card ended in Canceled, then releases its slot and ends its turn at once, as its brief sets out. A card run through Todo leaves the batch and the run carries on, as [Todo run](reference/todo-run.md) sets out. A card that was running alone ends there.
+   As a `/parallel-sessions` job the card's job has no pull request to report: it messages the coordinator that the card ended in Canceled, then releases its slot and ends its turn at once, as its brief sets out. A card run through Todo leaves the batch and the run carries on, as [Todo run](reference/batches/todo-run.md) sets out. A card that was running alone ends there.
 
-6. **Read the levels.** Each finding is a `stop` or a `note`. For a card created in Linear before 2026-10-06 (the `createdAt` step 1 fetched), treat a `mechanism` stop as a note: card language asked for behaviour rather than mechanism only from that date. Then read the three files as one list: findings that quote the same card line, or name the same gap, count as one finding at the stricter level, and are fixed or posted once. In a late round, the [stop rule](reference/card-check.md#only-a-broken-main-promise-stops-a-late-round) then decides what stays a stop: a `stop` the rule names, an `uncheckable` or `contradictory` stop on a line it rests on, or a stop that holds whatever the rule says. Every other stop is a note, so the card isn't reworded for it. Note how long the check took, the slowest of the three reviewers' completion notices, and how many stops and notes the list holds; the pull request's card check record carries them (step 17).
+6. **Read the levels.** Each finding is a `stop` or a `note`. For a card created in Linear before 2026-10-06 (the `createdAt` step 1 fetched), treat a `mechanism` stop as a note: card language asked for behaviour rather than mechanism only from that date. Then read the three files as one list: findings that quote the same card line, or name the same gap, count as one finding at the stricter level, and are fixed or posted once. In a late round, the [stop rule](reference/reviews/card-check.md#only-a-broken-main-promise-stops-a-late-round) then decides what stays a stop: a `stop` the rule names, an `uncheckable` or `contradictory` stop on a line it rests on, or a stop that holds whatever the rule says. Every other stop is a note, so the card isn't reworded for it. Note how long the check took, the slowest of the three reviewers' completion notices, and how many stops and notes the list holds; the pull request's card check record carries them (step 17).
 
 7. **No findings** — post the check record (item 10), report `card start check: nothing to raise` and continue to step 4, Load project context, without a prompt.
 
-8. **Notes only** — post them as one comment on the card and continue to step 4, Load project context, without a prompt, in both modes. That comment is the check record (item 10). Write the notes following [Linear card language](reference/card-language.md): each note's card line, what the reviewer found and its proposed wording.
+8. **Notes only** — post them as one comment on the card and continue to step 4, Load project context, without a prompt, in both modes. That comment is the check record (item 10). Write the notes following [Linear card language](reference/cards/card-language.md): each note's card line, what the reviewer found and its proposed wording.
 
-9. **Stops** — fix them yourself before any branch exists, in both modes. Each stop is a promise the builder would have to guess at, so reword the card until it can be built and judged: use the reviewer's proposed wording, or your own where it fits the card better. Reword both halves in the same edit: a stop on one half that changes what the card promises changes the other half too. A stop raised by a decision recorded in a comment is fixed by writing that decision into the card as the comment states it, never a different answer: the card is catching up with what was already decided, so it is no question for the user. Moving a run on files from [outside the repo](reference/card-start-review.md#inside-the-repo) under "Live check", as the person's to run after the merge, changes how a promise is proved, not what the card is for, so it is no question for the user. Save the card with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`, save it again as item 2 saved it, into `checked.json`, then post one comment, the check record (item 10), written following [Linear card language](reference/card-language.md). It lists each change — the card line, what the reviewer found and the new wording — followed by the notes. Continue to step 4, Load project context.
+9. **Stops** — fix them yourself before any branch exists, in both modes. Each stop is a promise the builder would have to guess at, so reword the card until it can be built and judged: use the reviewer's proposed wording, or your own where it fits the card better. Reword both halves in the same edit: a stop on one half that changes what the card promises changes the other half too. A stop raised by a decision recorded in a comment is fixed by writing that decision into the card as the comment states it, never a different answer: the card is catching up with what was already decided, so it is no question for the user. Moving a run on files from [outside the repo](reference/reviews/card-start-review.md#inside-the-repo) under "Live check", as the person's to run after the merge, changes how a promise is proved, not what the card is for, so it is no question for the user. Save the card with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`, save it again as item 2 saved it, into `checked.json`, then post one comment, the check record (item 10), written following [Linear card language](reference/cards/card-language.md). It lists each change — the card line, what the reviewer found and the new wording — followed by the notes. Continue to step 4, Load project context.
 
-   Ask the user only when a fix would change what the card is for — its purpose or scope, not its wording. Write the question in the four labelled parts in order, as [asking the user](reference/asking-the-user.md) sets out. In unattended mode, post the comment with that question, with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`, and end the run. A run that stops on a question posts no check record.
+   Ask the user only when a fix would change what the card is for — its purpose or scope, not its wording. Write the question in the four labelled parts in order, as [asking the user](reference/shared-rules/asking-the-user.md) sets out. In unattended mode, post the comment with that question, with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`, and end the run. A run that stops on a question posts no check record.
 
 10. **Post the check record,** after any rewording is saved. It names the wording in `checked.json`, so a card someone edits while the check runs is checked in full next time. Outside a late round, leave out `--findings` when there were none. In a late round the findings file opens with the saved `Stop rule:` line, unchanged, so `--findings` is always given:
 
@@ -201,7 +201,7 @@ Skip this step when the current branch is already the card's branch, as when res
 
 ### 4. Load project context
 
-Read project documentation using the paths in [reference/project-docs.md](reference/project-docs.md). Check what exists — only read what is found.
+Read project documentation using the paths in [reference/project/project-docs.md](reference/project/project-docs.md). Check what exists — only read what is found.
 
 Also check for feature docs matching the issue title, labels, or keywords.
 
@@ -216,7 +216,7 @@ git fetch --prune
 git branch -a
 ```
 
-Then run the [clean start](reference/clean-start.md) check: anything uncommitted or unpushed on `main` that this card doesn't describe settles on `main` before a branch exists.
+Then run the [clean start](reference/git/clean-start.md) check: anything uncommitted or unpushed on `main` that this card doesn't describe settles on `main` before a branch exists.
 
 Never work directly on `main`. If the current branch is `main`, proceed to step 6 to create or switch to a feature branch.
 
@@ -231,9 +231,9 @@ Branch priority:
 
 If already on the correct branch (resuming inside a worktree set up earlier with `--worktree`), skip to step 8.
 
-**If `--worktree` was passed**, don't create the branch inline — the worktree creates it. Skip the inline checkout; the worktree setup in step 7 handles branch creation (see [worktree setup](reference/worktree.md#setup)).
+**If `--worktree` was passed**, don't create the branch inline — the worktree creates it. Skip the inline checkout; the worktree setup in step 7 handles branch creation (see [worktree setup](reference/git/worktree.md#setup)).
 
-Otherwise, create the branch inline from the remote's `main` ([clean start](reference/clean-start.md#branch-from-the-remote)):
+Otherwise, create the branch inline from the remote's `main` ([clean start](reference/git/clean-start.md#branch-from-the-remote)):
 
 ```bash
 git switch -c <branch> origin/main
@@ -245,7 +245,7 @@ Continue to step 8 (step 7 runs only with `--worktree`).
 
 Only when `--worktree` was passed. The card is already in Doing from step 2.
 
-Set up the worktree now and hand off — follow [worktree setup](reference/worktree.md#setup). It creates the worktree, prints the handoff, and **exits before step 8**; the fresh `claude` session resumes from there (re-running `/linear:start <issue-id>` without the flag runs steps 1 to 5 again, then step 6 finds it already on the branch and skips to step 8).
+Set up the worktree now and hand off — follow [worktree setup](reference/git/worktree.md#setup). It creates the worktree, prints the handoff, and **exits before step 8**; the fresh `claude` session resumes from there (re-running `/linear:start <issue-id>` without the flag runs steps 1 to 5 again, then step 6 finds it already on the branch and skips to step 8).
 
 ### 8. Plan, then implement
 
@@ -347,7 +347,7 @@ It runs before the commit and PR so accepted deletions reach the final review.
 
    Then give the reviewer:
 
-   > Read `.claude/commands/linear/reference/simplify-review.md` and follow it. Review this branch's change since it left `main`. The issue it must still satisfy is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md`. Write your proposals as JSONL to `<output-path>`.
+   > Read `.claude/commands/linear/reference/reviews/simplify-review.md` and follow it. Review this branch's change since it left `main`. The issue it must still satisfy is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md`. Write your proposals as JSONL to `<output-path>`.
 
    Do not paste the diff, your rationale, or the transcript. The reviewer runs `git diff` itself. Its blindness to why each piece felt necessary is the point.
 
@@ -367,7 +367,7 @@ It runs before the commit and PR so accepted deletions reach the final review.
 
 ### 11. Card check
 
-Follow [card check](reference/card-check.md): three fresh reviewers, each through its own lens, compare the change with the card once, promise by promise, before the pull request opens.
+Follow [card check](reference/reviews/card-check.md): three fresh reviewers, each through its own lens, compare the change with the card once, promise by promise, before the pull request opens.
 
 Keep the verdicts, the fixes, and the checked change once the fixes are committed, for the pull request body in step 17.
 
@@ -375,7 +375,7 @@ Keep the verdicts, the fixes, and the checked change once the fixes are committe
 
 Run this step only when the user explicitly asks to review before committing. Otherwise continue without checking for diffity or prompting.
 
-When asked, launch the working tree following [reference/diffity-review.md](reference/diffity-review.md), but use `diffity --new main` instead of a PR URL. Surface the URL, then ask: **"Eyeball the working diff — anything to fix before I commit?"** If the user flags something, fix it, re-validate (step 9), refresh with `diffity --new main`, and ask again.
+When asked, launch the working tree following [reference/reviews/diffity-review.md](reference/reviews/diffity-review.md), but use `diffity --new main` instead of a PR URL. Surface the URL, then ask: **"Eyeball the working diff — anything to fix before I commit?"** If the user flags something, fix it, re-validate (step 9), refresh with `diffity --new main`, and ask again.
 
 <mark>**diffity absent → skip silently.**</mark> No terminal `git diff` fallback. The step-19 PR review remains the standard review gate.
 
@@ -481,7 +481,7 @@ New tests seen failing before the code: <failing> of <new tests>
 - [ ] <checklist of things to verify>
 
 ## Card check
-<the verdicts from step 11, in the format from reference/card-check.md>
+<the verdicts from step 11, in the format from reference/reviews/card-check.md>
 
 ## Lessons for later cards
 <what building this card taught that a later card would otherwise find out for itself, one line each; leave the section out when there is none>
@@ -510,15 +510,15 @@ When this card runs as a `/parallel-sessions` job, as its brief says, stop here 
 If unattended mode is active, do not launch diffity or ask for approval. Show
 the commit list and the plain-English handoff below, then run `/linear:finish`
 inline. If finish reaches any hard stop from
-[unattended mode](reference/unattended.md), surface it and stop without merging.
-For an epic, continue through [epic iteration](reference/epic-iteration.md)
+[unattended mode](reference/shared-rules/unattended.md), surface it and stop without merging.
+For an epic, continue through [epic iteration](reference/batches/epic-iteration.md)
 after finish succeeds.
 
 The rest of this step is the interactive path.
 
 <mark>**Run `which diffity` before doing anything else in this step.** Do not show the commit list, do not surface the summary, do not ask "does this look right?" — nothing until the diffity check is done.</mark>
 
-**Open the PR in diffity — it is the review surface.** Follow the launch procedure in [reference/diffity-review.md](reference/diffity-review.md); the PR URL is from step 17 (or the existing PR from step 16).
+**Open the PR in diffity — it is the review surface.** Follow the launch procedure in [reference/reviews/diffity-review.md](reference/reviews/diffity-review.md); the PR URL is from step 17 (or the existing PR from step 16).
 
 Then show the commit list for the user to review:
 
@@ -526,7 +526,7 @@ Then show the commit list for the user to review:
 git log origin/main..HEAD --oneline
 ```
 
-Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).
+Read the output focus and apply this command's format from [reference/shared-rules/output-focus.md](reference/shared-rules/output-focus.md).
 
 Before asking for approval, explain the finished card in plain English. Follow
 the [`/clear-speak` standard](../../skills/clear-speak/SKILL.md) and use this

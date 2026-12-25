@@ -29,6 +29,8 @@ const ADDED_TOOL = ".claude/tools/report.py";
 const HOOK = ".claude/hooks/do_commit.sh";
 const OWN_COMMAND = ".claude/commands/linear/mine.md";
 const DROPPED_SKILL = ".claude/skills/fast-tests";
+const FLAT_PAGE = ".claude/commands/linear/reference/card-check.md";
+const GROUPED_PAGE = ".claude/commands/linear/reference/reviews/card-check.md";
 const ASKS_ABOUT_FILES = /Remove |Overwrite /;
 
 const tmp = mkdtempSync("/tmp/stride-upgrade-");
@@ -216,6 +218,43 @@ describe("upgrading an unchanged install", { concurrency: true }, () => {
     ok(codexFiles.length > 0);
     deepStrictEqual(filesUnder(project, join(project, ".codex")), codexFiles);
     for (const rel of codexFiles) ok(recorded(project)[rel], rel);
+  });
+});
+
+describe("upgrading from the flat reference pages", {
+  concurrency: true,
+}, () => {
+  async function flatInstall() {
+    const project = await installed();
+    write(project, FLAT_PAGE, "flat page\n");
+    return project;
+  }
+
+  function onlyTheNewPath(project, result) {
+    finished(result);
+    strictEqual(has(project, FLAT_PAGE), false);
+    ok(has(project, GROUPED_PAGE));
+  }
+
+  it("leaves only the new path with an install record", async () => {
+    const project = await flatInstall();
+    const files = {
+      ...recorded(project),
+      [FLAT_PAGE]: fingerprint(project, FLAT_PAGE),
+    };
+    write(project, RECORD, JSON.stringify({ files }));
+
+    onlyTheNewPath(project, await run(project, ["n", "y"]));
+  });
+
+  it("leaves only the new path with no install record", async () => {
+    const project = await flatInstall();
+    rmSync(join(project, RECORD));
+
+    const result = await run(project, ["y", "n", "y"]);
+
+    match(result.stdout, /Remove these 1 files\?/);
+    onlyTheNewPath(project, result);
   });
 });
 

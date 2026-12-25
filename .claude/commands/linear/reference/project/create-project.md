@@ -1,6 +1,6 @@
 # Create a Linear project
 
-> **What this is**: the shared flow for creating a new Linear project and pinning the repo to it. Linked from [`/linear:setup`](../setup.md) (when a fresh repo has no `.stride.json`) and [`/linear:update-vision`](../update-vision.md) (when the repo isn't pinned yet). Keeping it in one place means both commands reference the same procedure instead of one reaching into the other.
+> **What this is**: the shared flow for creating a new Linear project and pinning the repo to it. Linked from [`/linear:setup`](../../setup.md) (when a fresh repo has no `.stride.json`) and [`/linear:update-vision`](../../update-vision.md) (when the repo isn't pinned yet). Keeping it in one place means both commands reference the same procedure instead of one reaching into the other.
 
 When creating a new Linear project for a repo, first settle which `LINEAR_*_API_KEY` variable in `~/.env` authenticates the workspace. `.stride.json` names it only from step 5 on, so steps 2 to 4 pass it themselves.
 
@@ -30,5 +30,5 @@ When creating a new Linear project for a repo, first settle which `LINEAR_*_API_
    LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @VISION.md
    ```
 
-   `--content @VISION.md` reads the file directly — markdown newlines and special characters never touch the shell ([why](workflow.md#how-skills-talk-to-linear)).
+   `--content @VISION.md` reads the file directly — markdown newlines and special characters never touch the shell ([why](../workflow.md#how-skills-talk-to-linear)).
 5. Write `.stride.json` for the new project and check `.gitignore`, as steps 3 and 4 of [pin the repo to a project](pin-project.md) set out.

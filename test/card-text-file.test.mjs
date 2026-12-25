@@ -22,7 +22,7 @@ const places = [
   },
   {
     name: "card-check.md step 1 (end check)",
-    path: ".claude/commands/linear/reference/card-check.md",
+    path: ".claude/commands/linear/reference/reviews/card-check.md",
     brief: "card-check-review.md",
   },
 ];
@@ -31,7 +31,7 @@ describe("reviewers read the card's exact text from a file", () => {
   for (const { name, path, brief } of places) {
     it(`${name} saves the card to a per-card file and names it in the prompt`, () => {
       const lines = readFileSync(join(strideRoot, path), "utf8").split("\n");
-      const promptStart = "> Read `.claude/commands/linear/reference/";
+      const promptStart = "> Read `.claude/commands/linear/reference/reviews/";
       const prompt = lines.findIndex((line) =>
         line.includes(`${promptStart}${brief}\``),
       );

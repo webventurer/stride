@@ -6,7 +6,7 @@ description: Ship a small change, then file the Linear card in Done after it mer
 
 Ship a small, well-scoped change and file the Linear card *after* it merges — so a copy tweak or padding fix doesn't pay the up-front card-drafting tax. The card lands directly in **Done**, pointing at the merged PR.
 
-Read [unattended mode](reference/unattended.md) before the first optional
+Read [unattended mode](reference/shared-rules/unattended.md) before the first optional
 prompt. Unattended mode skips Diffity, the ship phrase, and bundle deferral after
 all hard checks pass.
 
@@ -59,7 +59,7 @@ Read `VISION.md` from the repo root. If it's missing, stop and suggest `/vision`
 
 ### 2. Find the change
 
-Run `git fetch origin main`, `git status -sb` and `git log origin/main..HEAD --oneline`. On `main`, first run the [clean start](reference/clean-start.md) check: uncommitted changes or unpushed commits that aren't the change you were asked to ship settle on `main` before the branch exists. Then two paths:
+Run `git fetch origin main`, `git status -sb` and `git log origin/main..HEAD --oneline`. On `main`, first run the [clean start](reference/git/clean-start.md) check: uncommitted changes or unpushed commits that aren't the change you were asked to ship settle on `main` before the branch exists. Then two paths:
 
 - **Retrospective** (you made the change first): the working tree has uncommitted changes, or the current branch already has commits ahead of `main`. Use them. If the changes are uncommitted **on `main`**, create `quick/<slug>` and commit them with `/commit` first (never ship from `main`). If they're already on a feature branch, stay on it.
 - **Describe-then-build** (clean tree, description given): create the branch and implement in step 3.
@@ -82,7 +82,7 @@ If the change starts crossing files non-trivially or the diff outgrows one termi
 
 ### 4. Validate
 
-Run the project's required checks, build and tests locally. Fix failures and re-run until clean. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
+Run the project's required checks, build and tests locally. Fix failures and re-run until clean. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/shared-rules/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
 
 Then commit anything uncommitted with `/commit`.
 
@@ -118,7 +118,7 @@ to step 6 after the PR is open and validation is green.
 
 In interactive mode, open the PR in diffity — the visual diff is the review
 surface. Follow the launch procedure in
-[reference/diffity-review.md](reference/diffity-review.md).
+[reference/reviews/diffity-review.md](reference/reviews/diffity-review.md).
 
 Interactive mode then surfaces the URL with the gate prompt: **"PR: \<url\> — ship it? (say `ship` / `ship it` / `quick` / `jfdi` / `go`, or tell me what to change.)"**
 
@@ -126,7 +126,7 @@ If the user requests changes, make them, re-validate and commit (step 4), push t
 
 ### 6. Check scope, trace Vision, then merge
 
-In interactive mode, continue only once the user says a ship phrase. In unattended mode, continue directly from step 5. **First check the branch's scope** with [branch scope](reference/branch-scope.md): every commit must serve this change, and any that serves something else moves to `main` or its own branch before the merge. **Then run the Vision trace check — the same judgement `/linear:finish` makes, not a rubber stamp.** With the diff and commit subjects in hand, read them against the `VISION.md` Success criteria and pick the best-fit criterion:
+In interactive mode, continue only once the user says a ship phrase. In unattended mode, continue directly from step 5. **First check the branch's scope** with [branch scope](reference/git/branch-scope.md): every commit must serve this change, and any that serves something else moves to `main` or its own branch before the merge. **Then run the Vision trace check — the same judgement `/linear:finish` makes, not a rubber stamp.** With the diff and commit subjects in hand, read them against the `VISION.md` Success criteria and pick the best-fit criterion:
 
 - **Match** — the change clearly serves one criterion. Surface a single line and continue to the merge:
 
@@ -151,7 +151,7 @@ gh pr merge <number> --merge --subject "Merge branch 'quick/<slug>'" --body ""
 ### 7. File the card now, or hold it to bundle
 
 Before drafting the card title or description in this step, read [Linear card
-language](reference/card-language.md).
+language](reference/cards/card-language.md).
 
 Unattended mode takes **file** below without asking. Interactive mode asks:
 
@@ -160,7 +160,7 @@ File the card now, or delay to bundle with more changes? (file / delay)
 ```
 
 - **delay** — hold this PR's URL, summary, and confirmed Vision criterion in the session's **pending bundle**, and skip filing. Tell the user it'll fold into the next `file`. The change is already shipped; only the card is deferred. (The bundle lives in this working session — a later `/linear:quick` that files picks it up.)
-- **file** — create one card in **Done** covering this change *and every PR held in the pending bundle*, then attach each PR *(auth per [reference/workflow.md](reference/workflow.md))*. Write the card description to a file first, in the two halves the [story template](reference/templates/story.md) sets out ("For the reader", a horizontal rule, "For the builder"), and pass it with `--description @<file>` — multi-line bodies go through a file, never an inline string ([why](reference/workflow.md#how-skills-talk-to-linear)). A card that bundles several PRs quotes, on its "Serves:" line, the criterion of its main change, and its other changes go under "The change:". The card carries the `Story` type label ([`linear_labels.json`](linear_labels.json)) — quick handles small story-shaped changes, so its cards show as `Story` on the board like any other story:
+- **file** — create one card in **Done** covering this change *and every PR held in the pending bundle*, then attach each PR *(auth per [reference/workflow.md](reference/workflow.md))*. Write the card description to a file first, in the two halves the [story template](reference/cards/templates/story.md) sets out ("For the reader", a horizontal rule, "For the builder"), and pass it with `--description @<file>` — multi-line bodies go through a file, never an inline string ([why](reference/workflow.md#how-skills-talk-to-linear)). A card that bundles several PRs quotes, on its "Serves:" line, the criterion of its main change, and its other changes go under "The change:". The card carries the `Story` type label ([`linear_labels.json`](linear_labels.json)) — quick handles small story-shaped changes, so its cards show as `Story` on the board like any other story:
 
   ```bash
   uv run .claude/tools/linear_cli.py issue create \
