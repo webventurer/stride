@@ -614,14 +614,20 @@ describe("card start check", () => {
     const brief = read(
       ".claude/commands/linear/reference/card-start-review.md",
     );
-    const agility = read(".claude/commands/linear/reference/agility.md");
+    const why = read(
+      ".claude/commands/linear/reference/card-start-reads-what-changed.md",
+    );
 
     ok(brief.includes("issue description-changed-at <card-id>"));
     ok(brief.includes(".claude/tools/main_changes_since.sh <time>"));
     ok(brief.includes("made since that time"));
-    ok(brief.includes("[Agility](agility.md)"));
-    ok(start.includes("[agility](reference/agility.md)"));
-    ok(agility.includes("A plan is a map, not a contract"));
+    ok(brief.includes("[Why the card start reads what changed](card-start-reads-what-changed.md)"));
+    ok(
+      start.includes(
+        "[Why the card start reads what changed](reference/card-start-reads-what-changed.md)",
+      ),
+    );
+    ok(why.includes("A plan is a map, not a contract"));
   });
 
   it("checks the card once, not again on resuming in a worktree", () => {

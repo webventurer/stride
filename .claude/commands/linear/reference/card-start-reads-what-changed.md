@@ -1,4 +1,4 @@
-# Agility
+# Why the card start reads what changed
 
 > **What this is**: why a card's start check reads what has changed since the card was written, before any work on the card begins. [`/linear:start`](../start.md) step 3 runs that check, and [card start review](card-start-review.md) is the reviewer's brief.
 
