@@ -425,6 +425,7 @@ describe("a late round", () => {
     ok(step3.includes("git log origin/main..<card-branch> --oneline"));
     ok(!step3.includes("origin/main..HEAD"));
     ok(!check.includes("origin/main..HEAD"));
+    ok(!section.includes("origin/main..HEAD"));
   });
 
   it("keeps the stop rule in the record of a card found already done", () => {
