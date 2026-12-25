@@ -29,7 +29,7 @@ Provisioning writes to **one** team's board. List the workspace's teams — see 
 
 ### 3. Provision (card-aware)
 
-Run *(auth per [reference/workflow.md](reference/workflow.md))*:
+Run *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py provision-states --team <TEAM-KEY>
@@ -42,7 +42,7 @@ The tool checks whether the team holds any issues and branches:
 
 ### 4. Provision type labels
 
-Run *(auth per [reference/workflow.md](reference/workflow.md))*:
+Run *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py provision-labels
@@ -80,7 +80,7 @@ Applies to either path. These *team* board-view toggles aren't on the team API (
 
 Surface this as a closing note; setup can't do it for them.
 
-*Project* board ordering is a separate, settable concern: the pinned project's board is set to Manual ordering — by `project create` for a new project, and by step 7 for one the repo is already pinned to. The epic path sets it again via `set-project-view-manual`, in case the view was changed by hand — see [reference/cards/epic-flow.md](reference/cards/epic-flow.md). That's project-scoped, not a team toggle.
+*Project* board ordering is a separate, settable concern: the pinned project's board is set to Manual ordering — by `project create` for a new project, and by step 7 for one the repo is already pinned to. The epic path sets it again via `set-project-view-manual`, in case the view was changed by hand — see [reference/cards/epic-planning.md](reference/cards/epic-planning.md). That's project-scoped, not a team toggle.
 
 ### 7. Pin the repo to a Linear project
 

@@ -19,7 +19,7 @@ the deterministic branches named by this command.
 ## Rules
 
 - Never merge if tests fail
-- Never merge a branch whose own change has no passing card check against the card's current wording, unless all that changed since a passing check is [behaviour-neutral](reference/reviews/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check): it touches no promise on the card and changes no behaviour ([favour speed of implementation over exhaustive testing](../../stride/docs/principles/favour-speed-of-implementation-over-exhaustive-testing.md))
+- Never merge a branch whose own change has no passing card check against the card's current wording, unless all that changed since a passing check is [behaviour-neutral](reference/reviews/card-end-check.md#a-behaviour-neutral-change-needs-no-fresh-check): it touches no promise on the card and changes no behaviour ([favour speed of implementation over exhaustive testing](../../stride/docs/principles/favour-speed-of-implementation-over-exhaustive-testing.md))
 - The merge commit message should read as if the work was done right the first time — no mention of rejections, fix cycles, or iterations
 - Use `--merge` (not `--squash`) to preserve atomic commits in the branch
 - Never force-delete branches
@@ -30,7 +30,7 @@ the deterministic branches named by this command.
 
 ### 1. Read the Linear issue
 
-Fetch the issue via `linear_cli.py` *(auth per [reference/workflow.md](reference/workflow.md))*:
+Fetch the issue via `linear_cli.py` *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 uv run .claude/tools/linear_cli.py issue get <issue-id>
@@ -77,7 +77,7 @@ If there are uncommitted changes, warn and stop — suggest `/commit`.
 
 ### 4. Validate
 
-Run the project's required checks, build command (e.g. `pnpm build`) and tests locally. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/shared-rules/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
+Run the project's required checks, build command (e.g. `pnpm build`) and tests locally. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/git/merge-after-local-checks.md): CI runs in the background and is not a Stride waiting gate.
 
 If anything fails, stop — do not merge. Show what failed.
 
@@ -243,9 +243,9 @@ instead of needing a separate PR.
 
 <mark>**This step runs last before the merge**</mark>, after every step that can change the branch, so it judges the card's change exactly as it merges.
 
-Follow [card check](reference/reviews/card-check.md), starting from [Before merge: is the record current?](reference/reviews/card-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed, Not acted on or Note, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/reviews/card-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
+Follow [card end check](reference/reviews/card-end-check.md), starting from [Before merge: is the record current?](reference/reviews/card-end-check.md#before-merge-is-the-record-current). When every recorded verdict is Kept, Fixed, Not acted on or Note, and the pull request's recorded check matches the card's own change and the card's current wording, continue to step 9. When every recorded verdict passes in that way and all that changed since the check is [behaviour-neutral](reference/reviews/card-end-check.md#a-behaviour-neutral-change-needs-no-fresh-check), note it in the pull request's record as that section sets out, then continue to step 9. Otherwise run the check once, fix what it finds, re-run validation (step 4) and record the new verdicts in the pull request before merging.
 
-A check run here after an earlier end check is a [late round](reference/reviews/card-check.md#only-a-broken-main-promise-stops-a-late-round): write the stop rule before the reviewers start, and fix only what it stops. Every other finding that holds is a `Note` row, which passes and starts no new round.
+A check run here after an earlier end check is a [late round](reference/reviews/late-round-stop-rule.md): write the stop rule before the reviewers start, and fix only what it stops. Every other finding that holds is a `Note` row, which passes and starts no new round.
 
 ### 9. Merge (preserve commits)
 
@@ -429,7 +429,7 @@ Then:
      Replace the Linear content and/or subtitle with VISION.md? (y/n)
      ```
 
-5. On `y`, write whichever differs (`--content @/tmp/<identifier>/VISION.md` reads the file directly — no shell quoting in the path ([why](reference/workflow.md#how-skills-talk-to-linear)); the subtitle is a short single-line field, so it stays inline):
+5. On `y`, write whichever differs (`--content @/tmp/<identifier>/VISION.md` reads the file directly — no shell quoting in the path ([why](reference/shared-rules/how-stride-talks-to-linear.md)); the subtitle is a short single-line field, so it stays inline):
    ```bash
    uv run .claude/tools/linear_cli.py update-project-content <project-id> --content @/tmp/<identifier>/VISION.md
    uv run .claude/tools/linear_cli.py project update <project-id> --description "<tagline-from-sub-step-3>"

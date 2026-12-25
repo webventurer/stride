@@ -1,6 +1,6 @@
-# Card check review
+# Card end check reviewer instructions
 
-> The brief for an **independent** reviewer of a finished change. A fresh sub-agent reads this file and judges, promise by promise, whether the change keeps what its card promised — from the card, its comments, the diff and read-only checks on the branch, never from the author's reasoning. Run by the [card check](card-check.md).
+> The brief for an **independent** reviewer of a finished change. A fresh sub-agent reads this file and judges, promise by promise, whether the change keeps what its card promised — from the card, its comments, the diff and read-only checks on the branch, never from the author's reasoning. Run by the [card end check](card-end-check.md).
 
 ---
 

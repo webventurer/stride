@@ -1,31 +1,10 @@
-# Linear setup
+# Connect to Linear
 
 > **AI Assistant Note**: Reference this document when setting up Linear integration for a new project.
 
 This guide covers how to connect Claude Code to Linear using a per-workspace API key in `~/.env`. The `/linear:*` commands talk to Linear's GraphQL API via stride's vendored `linear_cli.py` — no external CLI to install.
 
-## Quick reference
-
 **Prerequisites**: A Linear workspace and a `LINEAR_<WORKSPACE>_API_KEY` in `~/.env` (see the [install guide](https://webventurer.github.io/stride/install)).
-
-**Utility commands:**
-
-| Command | What it does |
-|:--------|:-------------|
-| `/linear:check` | Verify auth — confirm each `LINEAR_<WORKSPACE>_API_KEY` resolves, and the board matches `linear_statuses.json` |
-| `/linear:setup` | Make an empty team's columns match `linear_statuses.json`; on a team that holds cards, list what to change and change nothing |
-| `/linear:list-projects` | List all projects across connected Linear workspaces |
-| `/linear:next-steps` | Review priorities, surface PRs needing fix, recommend what to work on next |
-
-**Workflow commands:**
-
-| Command | What it does |
-|:--------|:-------------|
-| `/linear:plan-work` | Draft and create a Linear issue with optional `--research` and `--craft` flags |
-| `/linear:quick` | Ship a small change first, then file the card after merge (born Done) — for work too small to plan up front |
-| `/linear:start` | Branch, implement, validate, open PR, and review the diff in the terminal |
-| `/linear:fix` | Address GitHub PR review feedback, validate, push, and comment on the PR |
-| `/linear:finish` | Merge an approved PR, delete branches, mark issue Done |
 
 See [workflow.md](../workflow.md) for detailed command docs and typical flow.
 
@@ -80,26 +59,7 @@ The commands resolve the Linear project from a `.stride.json` file in the repo r
 
 - **Team**: resolved from `.stride.json` (or ask the user on first run)
 - **Project**: read from `.stride.json`
-
-### `.stride.json` format
-
-```json
-{
-  "project": "Stride >>>",
-  "api_key_env": "LINEAR_WEBVENTURER_API_KEY",
-  "focus": "outcome",
-  "unattended": false,
-  "parallel-sessions": 3
-}
-```
-
-- `project` — the Linear project name.
-- `api_key_env` — names the env var in `~/.env` that holds the workspace API key. When set, `linear_cli.py` reads the bearer token from that env var automatically, so per-call `LINEAR_API_KEY=$LINEAR_<X>_API_KEY` wraps aren't needed. Workspace-iterating commands (`/linear:check`, `/linear:setup`, `/linear:list-projects`) still use the explicit wrap since they target multiple workspaces.
-- `focus` — controls the abstraction level of command output. `"outcome"` (the materialised default) — commands answer "what shipped, what's different for the user, how have we moved forward?"; `"technical"` — full implementation narrative, decisions, and the torch. `/linear:setup` writes the field into every `.stride.json`, so it's always present after setup; a config that predates the field still reads as `"outcome"` until the next setup run materialises it.
-- `unattended` — controls routine command pauses. `false` keeps interactive review and approval prompts; `true` follows [unattended mode](../shared-rules/unattended.md). A missing field reads as `false` until `/linear:setup` materialises it.
-- `parallel-sessions` — the most cards stride runs at once, a whole number of 1 or more; `1` means one card at a time. A missing field reads as `3` until `/linear:setup` materialises it; any other value is refused with a message naming the field.
-
-Override the resolved token per-call with `LINEAR_API_KEY=<token>`.
+- **Every setting**: [`.stride.json` settings](stride-json-settings.md)
 
 ---
 

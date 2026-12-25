@@ -3,7 +3,7 @@
 > **What this is**: how a command connects a repo that has no `.stride.json` to a project that already exists in Linear. To make a new project, follow [Create a Linear project](create-project.md).
 
 1. Ask which `LINEAR_*_API_KEY` env var in `~/.env` authenticates the workspace.
-2. List its projects and ask the user to choose *(auth per [workflow.md](../workflow.md))*:
+2. List its projects and ask the user to choose *(auth per [how-stride-talks-to-linear.md](../shared-rules/how-stride-talks-to-linear.md))*:
 
    ```bash
    LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py project list

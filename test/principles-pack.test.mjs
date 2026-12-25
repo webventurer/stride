@@ -176,10 +176,10 @@ describe("principles pack", () => {
     }
   });
 
-  it("simplify-review names the README's test", () => {
+  it("simplification-reviewer-instructions names the README's test", () => {
     ok(
       read(
-        ".claude/commands/linear/reference/reviews/simplify-review.md",
+        ".claude/commands/linear/reference/reviews/simplification-reviewer-instructions.md",
       ).includes(`${PACK}/README.md`),
     );
   });

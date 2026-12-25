@@ -32,7 +32,7 @@ describe("unattended Linear flow", () => {
     const start = read(".claude/commands/linear/start.md");
     const quick = read(".claude/commands/linear/quick.md");
     const epic = read(
-      ".claude/commands/linear/reference/batches/epic-iteration.md",
+      ".claude/commands/linear/reference/batches/work-through-an-epic.md",
     );
     ok(start.includes("then run `/linear:finish`"));
     ok(quick.includes("does not require a ship phrase"));
@@ -77,7 +77,7 @@ describe("unattended Linear flow", () => {
   it("materialises the default in new configs", () => {
     for (const path of [
       ".claude/commands/linear/reference/project/pin-project.md",
-      ".claude/commands/linear/reference/project/setup.md",
+      ".claude/commands/linear/reference/project/stride-json-settings.md",
     ]) {
       ok(read(path).includes('"unattended": false'), path);
     }

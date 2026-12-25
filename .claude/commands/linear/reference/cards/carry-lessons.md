@@ -1,6 +1,6 @@
 # Carry lessons
 
-> **What this is**: how [`/linear:finish`](../../finish.md) step 12 carries what a merged card taught to every card still to come, before the next card starts. It is the "learn, apply, then take the next step" part of the agile loop that [why the card start reads what changed](../reviews/card-start-reads-what-changed.md) describes.
+> **What this is**: how [`/linear:finish`](../../finish.md) step 12 carries what a merged card taught to every card still to come, before the next card starts. It is the "learn, apply, then take the next step" part of the agile loop that [why the card start reads what changed](../reviews/why-card-start-reads-what-changed.md) describes.
 
 <mark>**Every finished card teaches the cards still to come.**</mark> A card learns things the next cards need to know: a promise shape that keeps coming back unproven, a rule that clashed with the card, a library default that behaved differently, a shared piece one card owns, an order two cards must merge in. Once stride runs Todo by itself, nothing carries that lesson unless this step does.
 
@@ -48,7 +48,7 @@ Then post one comment on each card a lesson applies to, headed **Lesson from <me
 uv run .claude/tools/linear_cli.py comment create <id> --body @<file>
 ```
 
-A card in Doing, In Review, Backlog or Backburner gets the comment only, so a running build isn't changed under it. Its session reads the comment before its work merges, and its [start check](../reviews/card-start-review.md) reads it when it starts.
+A card in Doing, In Review, Backlog or Backburner gets the comment only, so a running build isn't changed under it. Its session reads the comment before its work merges, and its [start check](../reviews/card-start-check-reviewer-instructions.md) reads it when it starts.
 
 > **Lesson from WB-123**
 >

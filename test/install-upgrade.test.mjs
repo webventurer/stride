@@ -30,7 +30,8 @@ const HOOK = ".claude/hooks/do_commit.sh";
 const OWN_COMMAND = ".claude/commands/linear/mine.md";
 const DROPPED_SKILL = ".claude/skills/fast-tests";
 const FLAT_PAGE = ".claude/commands/linear/reference/card-check.md";
-const GROUPED_PAGE = ".claude/commands/linear/reference/reviews/card-check.md";
+const GROUPED_PAGE =
+  ".claude/commands/linear/reference/reviews/card-end-check.md";
 const ASKS_ABOUT_FILES = /Remove |Overwrite /;
 
 const tmp = mkdtempSync("/tmp/stride-upgrade-");

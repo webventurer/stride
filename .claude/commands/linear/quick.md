@@ -82,7 +82,7 @@ If the change starts crossing files non-trivially or the diff outgrows one termi
 
 ### 4. Validate
 
-Run the project's required checks, build and tests locally. Fix failures and re-run until clean. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/shared-rules/unattended.md#merge-after-local-validation): CI runs in the background and is not a Stride waiting gate.
+Run the project's required checks, build and tests locally. Fix failures and re-run until clean. Reuse a passing run from this task when the relevant files have not changed. Follow the [local validation merge rule](reference/git/merge-after-local-checks.md): CI runs in the background and is not a Stride waiting gate.
 
 Then commit anything uncommitted with `/commit`.
 
@@ -95,9 +95,9 @@ git diff origin/main...HEAD
 git log origin/main..HEAD --oneline
 ```
 
-Then push the branch and open the PR **without merging**, so the change is reviewable on GitHub or pulled into an editor — not terminal-only *(auth per [reference/workflow.md](reference/workflow.md))*:
+Then push the branch and open the PR **without merging**, so the change is reviewable on GitHub or pulled into an editor — not terminal-only *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
-Write the PR body to a file with the editor — never an inline heredoc, since bodies often carry backticks, `$`, or `<placeholders>` that trip shell quoting ([why](reference/workflow.md#how-skills-talk-to-linear)):
+Write the PR body to a file with the editor — never an inline heredoc, since bodies often carry backticks, `$`, or `<placeholders>` that trip shell quoting ([why](reference/shared-rules/how-stride-talks-to-linear.md)):
 
 ```markdown
 ## Summary
@@ -118,7 +118,7 @@ to step 6 after the PR is open and validation is green.
 
 In interactive mode, open the PR in diffity — the visual diff is the review
 surface. Follow the launch procedure in
-[reference/reviews/diffity-review.md](reference/reviews/diffity-review.md).
+[reference/reviews/open-diff-in-diffity.md](reference/reviews/open-diff-in-diffity.md).
 
 Interactive mode then surfaces the URL with the gate prompt: **"PR: \<url\> — ship it? (say `ship` / `ship it` / `quick` / `jfdi` / `go`, or tell me what to change.)"**
 
@@ -160,7 +160,7 @@ File the card now, or delay to bundle with more changes? (file / delay)
 ```
 
 - **delay** — hold this PR's URL, summary, and confirmed Vision criterion in the session's **pending bundle**, and skip filing. Tell the user it'll fold into the next `file`. The change is already shipped; only the card is deferred. (The bundle lives in this working session — a later `/linear:quick` that files picks it up.)
-- **file** — create one card in **Done** covering this change *and every PR held in the pending bundle*, then attach each PR *(auth per [reference/workflow.md](reference/workflow.md))*. Write the card description to a file first, in the two halves the [story template](reference/cards/templates/story.md) sets out ("For the reader", a horizontal rule, "For the builder"), and pass it with `--description @<file>` — multi-line bodies go through a file, never an inline string ([why](reference/workflow.md#how-skills-talk-to-linear)). A card that bundles several PRs quotes, on its "Serves:" line, the criterion of its main change, and its other changes go under "The change:". The card carries the `Story` type label ([`linear_labels.json`](linear_labels.json)) — quick handles small story-shaped changes, so its cards show as `Story` on the board like any other story:
+- **file** — create one card in **Done** covering this change *and every PR held in the pending bundle*, then attach each PR *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*. Write the card description to a file first, in the two halves the [story template](reference/cards/templates/story.md) sets out ("For the reader", a horizontal rule, "For the builder"), and pass it with `--description @<file>` — multi-line bodies go through a file, never an inline string ([why](reference/shared-rules/how-stride-talks-to-linear.md)). A card that bundles several PRs quotes, on its "Serves:" line, the criterion of its main change, and its other changes go under "The change:". The card carries the `Story` type label ([`linear_labels.json`](linear_labels.json)) — quick handles small story-shaped changes, so its cards show as `Story` on the board like any other story:
 
   ```bash
   uv run .claude/tools/linear_cli.py issue create \

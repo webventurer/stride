@@ -24,7 +24,7 @@ function section(text, from, to) {
 
 const start = read(".claude/commands/linear/start.md");
 const reviewer = read(
-  ".claude/commands/linear/reference/reviews/card-start-review.md",
+  ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
 );
 const startCheck = section(
   start,

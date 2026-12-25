@@ -137,7 +137,7 @@ describe("card halves", () => {
 
   it("the start-check brief names all three reader's-half stops", () => {
     const brief = read(
-      ".claude/commands/linear/reference/reviews/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
     );
     const section = brief.slice(
       brief.indexOf("## The reader's half"),
@@ -153,7 +153,7 @@ describe("card halves", () => {
   it("every step that rewords a card rewords both halves", () => {
     for (const path of [
       ".claude/commands/linear/start.md",
-      ".claude/commands/linear/reference/reviews/card-check.md",
+      ".claude/commands/linear/reference/reviews/card-end-check.md",
       ".claude/commands/linear/reference/cards/carry-lessons.md",
       ".claude/commands/linear/reference/cards/card-language.md",
     ]) {

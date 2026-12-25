@@ -34,11 +34,37 @@ function fileLinks(path) {
   const text = prose(readFileSync(join(root, path), "utf8"));
   return [...text.matchAll(/\]\(<?([^)\s>]+)/g)]
     .map(([, target]) => target)
-    .filter((target) => !/^([a-z]+:|#)/i.test(target))
-    .map((target) => ({
-      target,
-      file: resolve(root, dirname(path), decodeURI(target.split("#")[0])),
-    }));
+    .filter((target) => !/^[a-z]+:/i.test(target))
+    .map((target) => {
+      const [name, heading] = target.split("#");
+      const file = name
+        ? resolve(root, dirname(path), decodeURI(name))
+        : join(root, path);
+      return { target, file, heading };
+    });
+}
+
+function headings(file) {
+  const text = prose(readFileSync(file, "utf8"));
+  return [...text.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)].map(([, title]) =>
+    title
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N} _-]/gu, "")
+      .replaceAll(" ", "-"),
+  );
+}
+
+function missingHeadings(pages, wanted = () => true) {
+  return pages.flatMap((path) =>
+    fileLinks(path)
+      .filter(
+        ({ file, heading }) =>
+          heading && file.endsWith(".md") && existsSync(file),
+      )
+      .filter((link) => wanted(link))
+      .filter(({ file, heading }) => !headings(file).includes(heading))
+      .map((link) => `${path}: ${link.target}`),
+  );
 }
 
 function broken(pages, wanted = () => true) {
@@ -68,5 +94,10 @@ describe("markdown links", () => {
   it("open a reference page from every other markdown file", () => {
     ok(otherPages.flatMap(fileLinks).some(namesReferencePage));
     deepStrictEqual(broken(otherPages, namesReferencePage), []);
+  });
+
+  it("name a heading the linked page holds", () => {
+    deepStrictEqual(missingHeadings(stridePages), []);
+    deepStrictEqual(missingHeadings(otherPages, namesReferencePage), []);
   });
 });

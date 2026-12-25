@@ -1,10 +1,10 @@
-# Card start review
+# Card start check reviewer instructions
 
 > The brief for an **independent** reviewer of a card, before any work on it starts. A fresh sub-agent reads this file and judges whether the card's promises are clear, consistent and still worth making — from the card and its comments, the Vision, the current repository and what earlier cards shipped, never from the conversation that planned it. Called from [`/linear:plan-work`](../../plan-work.md) step 12 on a draft before it is filed, and from [`/linear:start`](../../start.md) step 3.
 
 ## Why this file is separate
 
-The person who planned the card knows what each promise was meant to say, so a vague line reads as clear to them. Cards in an epic are often drafted together, before any of them has shipped, so a promise can go stale while it waits. This file runs in a **fresh sub-agent with no memory of the planning**: it reads the card the way the [end check](card-check-review.md) will read it when the work is finished.
+The person who planned the card knows what each promise was meant to say, so a vague line reads as clear to them. Cards in an epic are often drafted together, before any of them has shipped, so a promise can go stale while it waits. This file runs in a **fresh sub-agent with no memory of the planning**: it reads the card the way the [end check](card-end-check-reviewer-instructions.md) will read it when the work is finished.
 
 <mark>**A promise that cannot be shown kept or broken now cannot be shown kept or broken later.** Catch it before code is written against it.</mark>
 
@@ -14,12 +14,12 @@ Answer one question: **can every promise on this card be checked, should it stil
 
 ## What you read
 
-- **The card** you were given: its title and whole description. **Today:** (older cards: "Where things stand") is where it says what it assumes about the code; check that assumption against the repository. Its promises are exactly the ones the end check reads; follow [Find the promises](card-check-review.md#find-the-promises) in the end check's brief, including what it says makes no promise
+- **The card** you were given: its title and whole description. **Today:** (older cards: "Where things stand") is where it says what it assumes about the code; check that assumption against the repository. Its promises are exactly the ones the end check reads; follow [Find the promises](card-end-check-reviewer-instructions.md#find-the-promises) in the end check's brief, including what it says makes no promise
 - **`VISION.md`:** the criterion the card's "Serves:" line (older cards: "Why this matters") claims to serve
 - **The current repository:** the code, tests and documents the card's promises concern, read as they are on `origin/main`, which the orchestrator has just fetched: `git show origin/main:<path>` and `git grep <pattern> origin/main`
 - **The card's comments:** every comment in the comments file you were given, whatever its time, in a full check as in a check of changes. A comment headed **Lesson from** another card that overtakes a promise is a `stale` finding, as a commit that overtakes one is. A comment that records a decision the card doesn't carry, such as an `Answer:` to a question or a choice agreed on the card, is a `stale` stop: the card is the deal the end check reads, so `proposed` writes the decision into the card as the comment states it. Stride's own records carry no decision: a check record, which starts `**Card checked**`, a notes comment, which starts `**Late check notes**`, and a rewrite's comment saying what became of each part
 - **Finished sibling cards**, when you were given a parent epic. List its cards with `uv run .claude/tools/linear_cli.py list-by-parent <epic-UUID>`, using the UUID you were given, read each Done sibling with `uv run .claude/tools/linear_cli.py issue get <id>`, and see what it shipped with `git log origin/main -i --grep=<id>`
-- **What changed since the card's description last changed.** [Why the card start reads what changed](card-start-reads-what-changed.md) says why. Use the time you were given when the card was just rewritten into the new shape, because the rewrite reset the description's change time. Otherwise get that time with `uv run .claude/tools/linear_cli.py issue description-changed-at <card-id>`: the last change to the description, or when the card was created if it never changed. A move between columns, a new place in the column or a new link doesn't move it. Then read:
+- **What changed since the card's description last changed.** [Why the card start reads what changed](why-card-start-reads-what-changed.md) says why. Use the time you were given when the card was just rewritten into the new shape, because the rewrite reset the description's change time. Otherwise get that time with `uv run .claude/tools/linear_cli.py issue description-changed-at <card-id>`: the last change to the description, or when the card was created if it never changed. A move between columns, a new place in the column or a new link doesn't move it. Then read:
   - **Commits that reached `main` since that time**, whichever card they came from, if any. This lists them by when GitHub received them, not the date each commit carries, so a commit made earlier but pushed or merged later is still read. `/linear:start` has already fetched `main` from GitHub, so you read it as it is there:
 
     ```bash
@@ -53,7 +53,7 @@ Judge each check against what that worktree will hold, wherever you run from.
 
 ## Read through your lens
 
-Three reviewers check every card before work starts, and the orchestrator tells each one which lens is theirs. They carry the same names as the end check's lenses in [card check review](card-check-review.md#read-through-your-lens), turned to face a card that isn't built yet. Each lens looks a different way, so together they cover the card three ways rather than one way three times.
+Three reviewers check every card before work starts, and the orchestrator tells each one which lens is theirs. They carry the same names as the end check's lenses in [card end check reviewer instructions](card-end-check-reviewer-instructions.md#read-through-your-lens), turned to face a card that isn't built yet. Each lens looks a different way, so together they cover the card three ways rather than one way three times.
 
 Whatever your lens, read everything under [What you read](#what-you-read), report any finding you meet, and write the same output. Spend most of your effort on your lens.
 
@@ -173,7 +173,7 @@ Two cases are `stop` whatever the answer, because the job would be refused when 
 
 <mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases.</mark>
 
-In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](card-check.md#only-a-broken-main-promise-stops-a-late-round), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
+In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](late-round-stop-rule.md), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
 
 ## Output contract
 

@@ -23,7 +23,9 @@ describe("a card's Vision change", () => {
   });
 
   it("lets the start check accept the line the card adds", () => {
-    const check = read(`${linear}/reference/reviews/card-start-review.md`)
+    const check = read(
+      `${linear}/reference/reviews/card-start-check-reviewer-instructions.md`,
+    )
       .split("## The reader's half")[1]
       .split("\n## ")[0];
 
@@ -79,7 +81,7 @@ describe("a card's Vision change", () => {
   });
 
   it("counts for a criterion with no progress yet", () => {
-    const rule = read(`${linear}/reference/shared-rules/align-to-vision.md`);
+    const rule = read(`${linear}/reference/shared-rules/rank-by-vision.md`);
 
     ok(rule.includes("`### Vision change`"));
     ok(rule.includes("a criterion with no progress yet"));

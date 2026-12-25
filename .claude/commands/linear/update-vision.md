@@ -105,7 +105,7 @@ field differs:
     --description "<tagline-from-step-3>"
   ```
 
-`--content @VISION.md` reads the file directly, so markdown newlines and special characters never touch the shell ([why](reference/workflow.md#how-skills-talk-to-linear)). The subtitle is a short single-line field, so it stays inline.
+`--content @VISION.md` reads the file directly, so markdown newlines and special characters never touch the shell ([why](reference/shared-rules/how-stride-talks-to-linear.md)). The subtitle is a short single-line field, so it stays inline.
 
 If a write fails, show the error and stop; don't retry silently.
 

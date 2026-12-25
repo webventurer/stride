@@ -10,11 +10,11 @@ Workspaces come from `LINEAR_*_API_KEY` env vars in `~/.env`:
 env | grep -oE '^LINEAR_[A-Z0-9_]+_API_KEY' | sort -u
 ```
 
-If none are found, add at least one `LINEAR_<WORKSPACE>_API_KEY` — see [reference/project/setup.md](setup.md).
+If none are found, add at least one `LINEAR_<WORKSPACE>_API_KEY` — see [reference/project/connect-to-linear.md](connect-to-linear.md).
 
 ## List a workspace's teams
 
-Boards are **per-team, not per-workspace** — a workspace can hold several teams, each with its own board. List them, wrapping the call in the workspace's key (the explicit per-workspace wrap, since these commands iterate workspaces rather than reading the single `.stride.json` key — see [How skills talk to Linear](../workflow.md#how-skills-talk-to-linear)):
+Boards are **per-team, not per-workspace** — a workspace can hold several teams, each with its own board. List them, wrapping the call in the workspace's key (the explicit per-workspace wrap, since these commands iterate workspaces rather than reading the single `.stride.json` key — see [How stride talks to Linear](../shared-rules/how-stride-talks-to-linear.md)):
 
 ```bash
 LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py team list

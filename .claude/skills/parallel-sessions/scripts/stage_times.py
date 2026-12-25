@@ -38,8 +38,11 @@ BUILD = "Build"
 MERGE = "Merge"
 WAIT = "Wait on the user"
 REVIEWER_BRIEFS = (
+    ("card-start-check-reviewer-instructions.md", "Start check"),
     ("card-start-review.md", "Start check"),
+    ("simplification-reviewer-instructions.md", "Simplification review"),
     ("simplify-review.md", "Simplification review"),
+    ("card-end-check-reviewer-instructions.md", "Card check"),
     ("card-check-review.md", "Card check"),
     ("skills/commit/REVIEW.md", "Commit review"),
 )

@@ -1,4 +1,4 @@
-# Align to Vision
+# Rank by Vision
 
 > Single source of truth for how stride ranks work against the project's Vision. Linked by every command that ranks Vision-using work — `/linear:next-steps`, `/linear:plan-work`, and any future Vision-using command. Don't restate the rule in command prompts; link this file instead.
 

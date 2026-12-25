@@ -30,7 +30,7 @@ no routine approval gate, so both modes follow the same feedback flow.
 
 ### 1. Read the Linear issue
 
-Fetch the issue via `linear_cli.py` *(auth per [reference/workflow.md](reference/workflow.md))*:
+Fetch the issue via `linear_cli.py` *(auth per [reference/shared-rules/how-stride-talks-to-linear.md](reference/shared-rules/how-stride-talks-to-linear.md))*:
 
 ```bash
 uv run .claude/tools/linear_cli.py issue get <issue-id>
@@ -85,7 +85,7 @@ If there are no review comments, stop — nothing to fix.
 
 ### 5. Load project context
 
-Read project documentation using the paths in [reference/project/project-docs.md](reference/project/project-docs.md). Check what exists — only read what is found.
+Read project documentation using the paths in [reference/project/project-doc-paths.md](reference/project/project-doc-paths.md). Check what exists — only read what is found.
 
 ### 6. Ensure correct branch
 
@@ -137,7 +137,7 @@ Commit the changes with `/commit`, then run `git push`.
 
 ### 10. Comment on PR
 
-Post a concise comment explaining what was fixed. Write the comment body to a file with the editor — never an inline heredoc, since it can carry backticks, `$`, or `<placeholders>` that trip shell quoting ([why](reference/workflow.md#how-skills-talk-to-linear)):
+Post a concise comment explaining what was fixed. Write the comment body to a file with the editor — never an inline heredoc, since it can carry backticks, `$`, or `<placeholders>` that trip shell quoting ([why](reference/shared-rules/how-stride-talks-to-linear.md)):
 
 ```markdown
 <brief paragraph explaining what changed in response to the review>

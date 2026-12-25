@@ -58,7 +58,7 @@ Before saving, check: could a 16-year-old use this card to predict what happens 
 
 ## Every promise can be marked right or wrong
 
-The end check judges every line it counts as a promise ([Find the promises](../reviews/card-check-review.md#find-the-promises)). Each of those lines must pass two tests:
+The end check judges every line it counts as a promise ([Find the promises](../reviews/card-end-check-reviewer-instructions.md#find-the-promises)). Each of those lines must pass two tests:
 
 1. Someone holding the finished change can answer it yes or no.
 2. The answer is no if the change was made but doesn't work.
@@ -73,7 +73,7 @@ A line that fails test 2 is an edit when it describes something the change does.
 | A fact about how things are today | Move it to "Today:" in the reader's half | "The brief says nothing about other checks" |
 | An edit, which passes test 1 but not test 2 | Rewrite it as the result the edit is for | "Add a row to the table" becomes what a reader of the table now finds |
 
-The [card start check](../reviews/card-start-review.md) applies the same two tests before work starts.
+The [card start check](../reviews/card-start-check-reviewer-instructions.md) applies the same two tests before work starts.
 
 ## Where it applies
 

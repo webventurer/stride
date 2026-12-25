@@ -1,4 +1,4 @@
-# Simplification review
+# Simplification reviewer instructions
 
 > The brief for an **independent** reviewer of a finished implementation. A fresh sub-agent reads this file and judges the change from the diff and the issue alone — never from the author's reasoning for writing it that way. Called from [`/linear:start`](../../start.md) step 10, before the human sees the diff.
 

@@ -18,7 +18,7 @@ LINEAR_REFERENCE = REPO_ROOT / ".claude" / "commands" / "linear" / "reference"
 TEMPLATE = LINEAR_REFERENCE / "shared-rules" / "asking-the-user.md"
 
 SIX_PLACES = (
-    LINEAR_REFERENCE / "reviews" / "card-check.md",
+    LINEAR_REFERENCE / "reviews" / "card-end-check.md",
     REPO_ROOT / ".claude" / "commands" / "linear" / "start.md",
     LINEAR_REFERENCE / "cards" / "carry-lessons.md",
     LINEAR_REFERENCE / "batches" / "todo-run.md",
