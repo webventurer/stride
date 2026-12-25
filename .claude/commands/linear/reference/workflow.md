@@ -50,7 +50,7 @@ Project-scoped commands read the bearer token from `.stride.json`'s `api_key_env
 LINEAR_API_KEY=$LINEAR_<WORKSPACE>_API_KEY uv run .claude/tools/linear_cli.py <verb> ...
 ```
 
-Substitute `<WORKSPACE>` with the workspace name you're driving against (e.g. `LINEAR_ORG1_API_KEY`). The per-workspace variables live in `~/.env` per [setup.md](setup.md). One stride install can drive multiple Linear workspaces — the env-var-per-workspace pattern is how you switch between them per invocation.
+Substitute `<WORKSPACE>` with the workspace name you're driving against (e.g. `LINEAR_ORG1_API_KEY`). The per-workspace variables live in `~/.env` per [setup.md](project/setup.md). One stride install can drive multiple Linear workspaces — the env-var-per-workspace pattern is how you switch between them per invocation.
 
 **JSON for agents:** `linear_cli.py` always outputs JSON, so the agent can parse with `jq` without a flag.
 

@@ -6,7 +6,7 @@ description: Verify Linear auth, workflow states, and type labels. Use when Line
 
 Verify stride can authenticate against every configured Linear workspace, then confirm each team's board carries the workflow states stride uses and the workspace carries stride's type labels.
 
-Read [unattended mode](reference/unattended.md) before running. Every check is
+Read [unattended mode](reference/shared-rules/unattended.md) before running. Every check is
 read-only. The one write is the repair offer in step 5, which materialises a
 missing config default.
 
@@ -14,7 +14,7 @@ missing config default.
 
 ### 1. Find configured workspaces
 
-Discover the configured workspaces — see [Workspaces and teams → Find configured workspaces](reference/workspaces-and-teams.md#find-configured-workspaces). `check` tests **every** workspace found (where `/linear:setup` targets one).
+Discover the configured workspaces — see [Workspaces and teams → Find configured workspaces](reference/project/workspaces-and-teams.md#find-configured-workspaces). `check` tests **every** workspace found (where `/linear:setup` targets one).
 
 ### 2. Test each workspace
 
@@ -41,7 +41,7 @@ If a workspace fails, show the error and suggest checking:
 
 The state names stride uses (`Doing`, `In Review`, `Done`, `Backlog`, …) live in one place: [`linear_statuses.json`](linear_statuses.json). A name that doesn't exist on the board silently no-ops — e.g. a board state named `In Progress` when stride uses `Doing`. This step confirms every state stride declares actually exists on the live board.
 
-For each connected workspace, list its teams — see [Workspaces and teams → List a workspace's teams](reference/workspaces-and-teams.md#list-a-workspaces-teams). Check **every** team, not just the first.
+For each connected workspace, list its teams — see [Workspaces and teams → List a workspace's teams](reference/project/workspaces-and-teams.md#list-a-workspaces-teams). Check **every** team, not just the first.
 
 Then run the drift check **once per team**, passing the team key. Without `--team` the tool checks only the workspace's first team, so a multi-team workspace would silently skip the rest:
 
@@ -83,7 +83,7 @@ If a workspace drifts, point the user at [`/linear:setup`](setup.md) — `provis
 
 ### 5. Verify the repo's config
 
-`/linear:setup` pins a repo to a Linear project by writing `.stride.json` (its [create-project step](reference/create-project.md)). This confirms that pin still resolves, and that the config says what mode the repo is in.
+`/linear:setup` pins a repo to a Linear project by writing `.stride.json` (its [create-project step](reference/project/create-project.md)). This confirms that pin still resolves, and that the config says what mode the repo is in.
 
 Read `.stride.json` at the repo root:
 
@@ -137,7 +137,7 @@ say nothing: a complete config is the common path and earns no prompt.
 
 Linear only honours a manually pinned `sortOrder` — like an epic placed at the top of its project — when the board view is sorted by **Manual**. Under Created / Priority / Updated ordering the pin is ignored and the epic won't visibly move, even though the API write succeeded.
 
-stride sets Manual ordering on a *project's* board automatically — when `project create` makes the project or `/linear:setup` runs against a pinned one, and again via `set-project-view-manual` when it pins an epic there (see [reference/epic-flow.md](reference/epic-flow.md)). What stays a manual UI step is the **team / work board view** you sequence day-to-day work in: Linear's API neither sets nor reports that view's sort mode, so `check` can't verify it and reminds instead:
+stride sets Manual ordering on a *project's* board automatically — when `project create` makes the project or `/linear:setup` runs against a pinned one, and again via `set-project-view-manual` when it pins an epic there (see [reference/cards/epic-flow.md](reference/cards/epic-flow.md)). What stays a manual UI step is the **team / work board view** you sequence day-to-day work in: Linear's API neither sets nor reports that view's sort mode, so `check` can't verify it and reminds instead:
 
 > *"Can't read board sort order — if you sequence work by hand on a board view, confirm it's set to Manual, or stride's ordering looks scrambled. (Project boards set up by stride are already Manual.)"*
 

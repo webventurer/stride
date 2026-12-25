@@ -1,6 +1,6 @@
 # Card check
 
-> Checks a finished change against its card, promise by promise, before it merges. Run by [`/linear:start`](../start.md) step 11 before the pull request opens, and by [`/linear:finish`](../finish.md) step 8 before the merge. Its [late-round rule](#only-a-broken-main-promise-stops-a-late-round) also governs [`/linear:start`](../start.md) step 3. Both modes follow it; [unattended mode](unattended.md) changes nothing here.
+> Checks a finished change against its card, promise by promise, before it merges. Run by [`/linear:start`](../../start.md) step 11 before the pull request opens, and by [`/linear:finish`](../../finish.md) step 8 before the merge. Its [late-round rule](#only-a-broken-main-promise-stops-a-late-round) also governs [`/linear:start`](../../start.md) step 3. Both modes follow it; [unattended mode](../shared-rules/unattended.md) changes nothing here.
 
 The card is the agreement about what the work will do. The simplification, atomicity and Vision reviews each ask a different question, so a change can pass them all and still miss a promise. This check asks the one they don't: **does the change do what the card said?**
 
@@ -16,7 +16,7 @@ Every rewording used to send the reviewers through the card again, and each roun
 
 - The start check run again on a resumed job, after an earlier `**Card checked**` record
 - The end check run again after a rewording (see [When the card is the problem](#when-the-card-is-the-problem))
-- A fresh end check at [`/linear:finish`](../finish.md) step 8 that follows an earlier end check
+- A fresh end check at [`/linear:finish`](../../finish.md) step 8 that follows an earlier end check
 
 A first start check and a first end check are never late, wherever they run. A card with no "The change:" line has no late rounds.
 
@@ -31,7 +31,7 @@ A first start check and a first end check are never late, wherever they run. A c
 
 A lost picture is fixed. A duplicate picture is a note.
 
-**Where notes go.** In an end check each note that holds gets a `Note` row in the [record's table](#3-record-the-result-in-the-pull-request), and one comment on the card lists them. It starts `**Late check notes**`, so [`issue check-scope`](../start.md#3-check-the-card) and the start reviewers read it as stride's own record. Post it with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`, following [Linear card language](card-language.md). In a start check each note is a line in the check record, which is the one comment listing them.
+**Where notes go.** In an end check each note that holds gets a `Note` row in the [record's table](#3-record-the-result-in-the-pull-request), and one comment on the card lists them. It starts `**Late check notes**`, so [`issue check-scope`](../../start.md#3-check-the-card) and the start reviewers read it as stride's own record. Post it with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`, following [Linear card language](../cards/card-language.md). In a start check each note is a line in the check record, which is the one comment listing them.
 
 A `Note` is a finding that is real but outside the stop rule. `Not acted on` is still a finding that turned out not to hold. A note starts no round: it rewords nothing and changes no code, so there is nothing new to check.
 
@@ -41,7 +41,7 @@ A `Note` is a finding that is real but outside the stop rule. `Not acted on` is 
 
 Commit all work on the branch with `/commit` first, so the reviewers read exactly what will merge.
 
-Spawn three fresh sub-agents at once with the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), each with its own output path and its own lens from the brief's [Read through your lens](card-check-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens and its output path — never your reasoning, the plan checklist or this conversation.
+Spawn three fresh sub-agents at once with the Task tool (`general-purpose`, model `sonnet`, effort `high`, [why this setting](../../../../skills/parallel-sessions/reference/chain-of-command-config.md#sonnet-at-high-effort-is-the-soldiers-sweet-spot)), each with its own output path and its own lens from the brief's [Read through your lens](card-check-review.md#read-through-your-lens): the first "Promise by promise", the second "Try to break it", the third "Prove it". Give each **only** the card's title, its file and comments file, its lens and its output path — never your reasoning, the plan checklist or this conversation.
 
 In a [late round](#only-a-broken-main-promise-stops-a-late-round), save the stop rule before anything else.
 
@@ -52,11 +52,11 @@ mkdir -p /tmp/<identifier> && uv run .claude/tools/linear_cli.py issue get <issu
 uv run .claude/tools/linear_cli.py comment save <issue-id> --to /tmp/<identifier>/comments.md
 ```
 
-Then compute the [card fingerprint](#3-record-the-result-in-the-pull-request) with `git hash-object -w --stdin` and keep it for the record. `-w` stores the exact wording being checked in the repository, so a later [`/linear:finish`](../finish.md) can read it back.
+Then compute the [card fingerprint](#3-record-the-result-in-the-pull-request) with `git hash-object -w --stdin` and keep it for the record. `-w` stores the exact wording being checked in the repository, so a later [`/linear:finish`](../../finish.md) can read it back.
 
 Then give each reviewer:
 
-> Read `.claude/commands/linear/reference/card-check-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. Review this branch's change since it left `main`. The card is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md` and its comments from `/tmp/<identifier>/comments.md`. Write your verdicts as JSONL to `<output-path>`.
+> Read `.claude/commands/linear/reference/reviews/card-check-review.md` and follow it. Your lens is <Promise by promise | Try to break it | Prove it>. Review this branch's change since it left `main`. The card is: `<identifier> — <title>`. Read its exact description from `/tmp/<identifier>/card.md` and its comments from `/tmp/<identifier>/comments.md`. Write your verdicts as JSONL to `<output-path>`.
 
 Do not paste the diff. The reviewers run `git diff` themselves; their blindness to why the change looks the way it does is the point.
 
@@ -86,17 +86,17 @@ An unclear verdict, an empty file, a promise the user would rather drop, or a br
 
 ### When the fix leaves behaviour as it is today
 
-A rewording that leaves behaviour as it is today and keeps every ask doesn't stop, in both modes. Today means `main` before this card: the new wording describes what `main` already does, so it can't hide a promise the branch broke, and every change the card asks for is still promised. Reword both halves in the same edit, so "The change:" never describes the old behaviour. Apply it with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`, then note it on the card with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`: which promise changed, from what to what, and that it leaves behaviour as it is on `main` and keeps every ask. Write the comment following [Linear card language](card-language.md). Then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round).
+A rewording that leaves behaviour as it is today and keeps every ask doesn't stop, in both modes. Today means `main` before this card: the new wording describes what `main` already does, so it can't hide a promise the branch broke, and every change the card asks for is still promised. Reword both halves in the same edit, so "The change:" never describes the old behaviour. Apply it with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`, then note it on the card with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`: which promise changed, from what to what, and that it leaves behaviour as it is on `main` and keeps every ask. Write the comment following [Linear card language](../cards/card-language.md). Then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round).
 
 ### When the fix settles an edge case of the user's decision
 
-A rewording that settles an edge case of a decision the user has already made, such as a promise quoting their decision, keeps their intent, so it doesn't stop either, in both modes. It is settled as [an edge case of a decision you've already made](asking-the-user.md#an-edge-case-of-a-decision-youve-already-made) sets out. Apply and note it as above, saying which decision it extends and how, then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round).
+A rewording that settles an edge case of a decision the user has already made, such as a promise quoting their decision, keeps their intent, so it doesn't stop either, in both modes. It is settled as [an edge case of a decision you've already made](../shared-rules/asking-the-user.md#an-edge-case-of-a-decision-youve-already-made) sets out. Apply and note it as above, saying which decision it extends and how, then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round).
 
 A fix that changes what the card is for, its purpose or scope, still stops for the user.
 
 ### How to ask
 
-Ask in the four labelled parts in order and nothing more, as [asking the user](asking-the-user.md) sets out.
+Ask in the four labelled parts in order and nothing more, as [asking the user](../shared-rules/asking-the-user.md) sets out.
 
 Around the shape:
 
@@ -109,7 +109,7 @@ Around the shape:
 
 ### What the answer does
 
-- **Yes** — apply only the wording the user gives or approves, rewording both halves in the same edit so "The change:" never describes the old behaviour, with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`. Then record the change on the card with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`: which promise changed, from what to what, why, and that the user signed off. Write the comment following [Linear card language](card-language.md). Then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round)
+- **Yes** — apply only the wording the user gives or approves, rewording both halves in the same edit so "The change:" never describes the old behaviour, with `uv run .claude/tools/linear_cli.py issue update <issue-id> --description @<file>`. Then record the change on the card with `uv run .claude/tools/linear_cli.py comment create <issue-id> --body @<file>`: which promise changed, from what to what, why, and that the user signed off. Write the comment following [Linear card language](../cards/card-language.md). Then run the check from step 1 against the new wording, as a [late round](#only-a-broken-main-promise-stops-a-late-round)
 - **Fix the code instead** — continue from step 2 with the user's direction
 
 <mark>**No card changes silently, in unattended mode too: a change to what the card does waits for the user's yes, and only tidied wording or a settled edge case of the user's own decision gets a comment on the card instead.**</mark> Unattended mode fixes code without asking; it never decides what the card should promise.
@@ -168,7 +168,7 @@ git fetch origin main
 .claude/tools/late_change.sh <checked-change>
 ```
 
-- **`no fresh check: the card's own change is as checked`, same card, every verdict Kept, Fixed, Not acted on or Note** — the check is current. Push any commit GitHub doesn't have yet, so what merges is what step 4 of [`/linear:finish`](../finish.md) validated, and continue to the merge
+- **`no fresh check: the card's own change is as checked`, same card, every verdict Kept, Fixed, Not acted on or Note** — the check is current. Push any commit GitHub doesn't have yet, so what merges is what step 4 of [`/linear:finish`](../../finish.md) validated, and continue to the merge
 - **Any other line from the script, or a different card, every verdict Kept, Fixed, Not acted on or Note** — judge what moved as the next section sets out
 - **No `## Card check` section, or any other verdict** — the change never passed the check. Run the check once from step 1, then record the new result. With a section already there, that run is a [late round](#only-a-broken-main-promise-stops-a-late-round)
 
@@ -176,7 +176,7 @@ A record that holds `Checked tree:` instead of `Checked change:` names the whole
 
 ## A behaviour-neutral change needs no fresh check
 
-A change made after a passing check that touches no promise on the card and changes no behaviour gives three reviewers nothing to judge, so it merges without them, as [favour speed of implementation over exhaustive testing](../../../stride/docs/principles/favour-speed-of-implementation-over-exhaustive-testing.md) sets out. Anything else gets a fresh check, and so does any doubt. Both parts must pass:
+A change made after a passing check that touches no promise on the card and changes no behaviour gives three reviewers nothing to judge, so it merges without them, as [favour speed of implementation over exhaustive testing](../../../../stride/docs/principles/favour-speed-of-implementation-over-exhaustive-testing.md) sets out. Anything else gets a fresh check, and so does any doubt. Both parts must pass:
 
 1. **The files.** List the files and folders the card's promises name or depend on, as paths from the repository root. From the branch, give them to the script after the record's checked change, or its checked tree:
 
@@ -187,7 +187,7 @@ A change made after a passing check that touches no promise on the card and chan
    Given a checked change, the script judges only the files where the card's own change differs from what was checked, never files that only `main` changed. `fresh check: <reason>` means run the check; a merge from `main` that clashed with the checked change, or a record it can't read or replay, prints this. `no fresh check: <files>` passes this part only when you are also sure that no promise depends on what those files now say, and that nothing behaves differently because of them.
 2. **The card.** When the card fingerprint differs, read the checked wording with `git cat-file -p <checked-card>` and compare it with the card now. This part passes only when every line asks what it asked before. A promise added, dropped or changed in meaning, or wording git can't read back, means run the check.
 
-When both pass, push the late commits and run [`/linear:finish`](../finish.md) step 4's validation on them; a failure stops the merge. Then add this line under the record's table, replacing any earlier one:
+When both pass, push the late commits and run [`/linear:finish`](../../finish.md) step 4's validation on them; a failure stops the merge. Then add this line under the record's table, replacing any earlier one:
 
 ```markdown
 Not checked again: <what changed> in <the files, or the card's wording> — it touches no promise on the card and changes no behaviour

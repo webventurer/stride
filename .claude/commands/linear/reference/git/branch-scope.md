@@ -22,7 +22,7 @@ git log origin/main..HEAD --format='%h %s'
 
 <mark>**Compare against `origin/main`, never local `main`.**</mark> A commit made on local `main` and never pushed sits under every branch cut from it, and `main..HEAD` hides it — so it rides into the PR unseen. Measured against the remote, it shows up and is judged like any other commit.
 
-Read each commit's subject and diff (`git show <sha>`). A commit belongs when removing it would leave the purpose incomplete. That is the [coherence test](../../../skills/commit/SKILL.md#the-coherence-test) applied to the branch instead of the commit.
+Read each commit's subject and diff (`git show <sha>`). A commit belongs when removing it would leave the purpose incomplete. That is the [coherence test](../../../../skills/commit/SKILL.md#the-coherence-test) applied to the branch instead of the commit.
 
 These do not make a commit belong: sharing a file or directory with the work, being made in the same session, or fixing something noticed while doing the work. A `VISION.md` commit made by the command's own Vision trace step does belong; that step puts it on the branch deliberately. So does the builder's commit that makes the card's own `### Vision change`, removing any line it replaces or folds.
 
@@ -67,10 +67,10 @@ A rebase conflict or a refused lease is a hard stop: abort the rebase (`git reba
 
 ## Modes
 
-Read [unattended mode](unattended.md). Interactive mode lists the stray commits with the destination each would take and asks `move / keep / abort`. **keep** merges them as they are; **abort** stops without merging.
+Read [unattended mode](../shared-rules/unattended.md). Interactive mode lists the stray commits with the destination each would take and asks `move / keep / abort`. **keep** merges them as they are; **abort** stops without merging.
 
-Unattended mode moves a commit only when it plainly serves a different purpose. When it is unclear whether a commit belongs, stop and ask; that is the ambiguous-scope stop in [unattended mode](unattended.md#always-stop).
+Unattended mode moves a commit only when it plainly serves a different purpose. When it is unclear whether a commit belongs, stop and ask; that is the ambiguous-scope stop in [unattended mode](../shared-rules/unattended.md#always-stop).
 
 ## What this does not catch
 
-This check moves whole commits. A single commit that carries two purposes is split by [`/commit`](../../../skills/commit/SKILL.md) before it reaches the branch.
+This check moves whole commits. A single commit that carries two purposes is split by [`/commit`](../../../../skills/commit/SKILL.md) before it reaches the branch.

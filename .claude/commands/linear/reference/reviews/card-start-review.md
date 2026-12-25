@@ -1,6 +1,6 @@
 # Card start review
 
-> The brief for an **independent** reviewer of a card, before any work on it starts. A fresh sub-agent reads this file and judges whether the card's promises are clear, consistent and still worth making — from the card and its comments, the Vision, the current repository and what earlier cards shipped, never from the conversation that planned it. Called from [`/linear:plan-work`](../plan-work.md) step 12 on a draft before it is filed, and from [`/linear:start`](../start.md) step 3.
+> The brief for an **independent** reviewer of a card, before any work on it starts. A fresh sub-agent reads this file and judges whether the card's promises are clear, consistent and still worth making — from the card and its comments, the Vision, the current repository and what earlier cards shipped, never from the conversation that planned it. Called from [`/linear:plan-work`](../../plan-work.md) step 12 on a draft before it is filed, and from [`/linear:start`](../../start.md) step 3.
 
 ## Why this file is separate
 
@@ -34,7 +34,7 @@ Answer one question: **can every promise on this card be checked, should it stil
 1. Someone holding the finished change can answer it yes or no.
 2. The answer is no if the change was made but doesn't work.
 
-A line that fails test 2 is a `mechanism` finding when it describes something the change does, such as an edit. It is `uncheckable` when it is true or false whatever the change does, such as a fact about today, an opinion or a guess. [Linear card language](card-language.md#every-promise-can-be-marked-right-or-wrong) gives card writers the same two tests.
+A line that fails test 2 is a `mechanism` finding when it describes something the change does, such as an edit. It is `uncheckable` when it is true or false whatever the change does, such as a fact about today, an opinion or a guess. [Linear card language](../cards/card-language.md#every-promise-can-be-marked-right-or-wrong) gives card writers the same two tests.
 
 ## Inside the repo
 
@@ -43,7 +43,7 @@ A card's job, its sub-agents included, works inside the repo it is built in, and
 **Inside the repo** means what a fresh worktree of the card's branch holds. That is the narrowest place a card can be built, so every card is judged against it, whether or not it is later started with `--worktree`. It holds:
 
 - **What the card's branch tracks,** and files the repo's own tests make when they run, in the system's temporary folder too
-- **What stride links in from the main checkout:** stride's install, `.stride.json`, `.claude/settings.local.json`, the project's `.venv` or `venv` and the `worktree-links` paths, as `.claude/commands/linear/reference/worktree.md` sets out. A Python environment kept outside the worktree, such as Poetry's, Pipenv's or Conda's, is not linked in, and is outside
+- **What stride links in from the main checkout:** stride's install, `.stride.json`, `.claude/settings.local.json`, the project's `.venv` or `venv` and the `worktree-links` paths, as `.claude/commands/linear/reference/git/worktree.md` sets out. A Python environment kept outside the worktree, such as Poetry's, Pipenv's or Conda's, is not linked in, and is outside
 
 **Allowed outside the repo,** because it is stride's plumbing rather than the card's work: the shared slot store; stride's scratch files, under `/tmp/<identifier>` for a card and `/tmp/plan-work.XXXXXX/` for a draft; the files an orchestrator hands a reviewer, and the reviewer's own output path; Linear; GitHub; and the tools the repo's own commands run, such as `uv`, `node` and `pnpm`, with the packages they install, such as `uv run --with`.
 
@@ -98,7 +98,7 @@ Then read whatever those changes touch. Raise only a finding one of those change
 
 ## The reader's half
 
-Run these three checks only on a card that opens with "For the reader". A card that doesn't, such as a card already on the board, is read as before. [Linear card language](card-language.md#open-every-card-with-a-part-for-the-reader) sets out the halves. Each fault is a `contradictory` stop, because the card breaks its own template's rule, and its `proposed` rewords both halves in the same edit:
+Run these three checks only on a card that opens with "For the reader". A card that doesn't, such as a card already on the board, is read as before. [Linear card language](../cards/card-language.md#open-every-card-with-a-part-for-the-reader) sets out the halves. Each fault is a `contradictory` stop, because the card breaks its own template's rule, and its `proposed` rewords both halves in the same edit:
 
 1. **A promise the builder's half doesn't make.** The reader's **The change:** or **Example:** promises something the builder's half doesn't. `evidence` names both lines. **Serves:**, **Today:** and **The problem:** give context and are not checked this way.
 2. **A "Serves:" line that doesn't match the Vision.** The quote passes when it matches, character for character, `VISION.md` as you are told to read it (on `origin/main`, or the working tree for a first Vision not yet on GitHub), or the line in the card's own `### Vision change` section. A quote matching neither is this fault. A cross-project card's "Vision anchoring deferred" line is exempt. When the quote matches an earlier wording of the same criterion, `proposed` is the current line.
@@ -116,7 +116,7 @@ Run these three checks only on a card that opens with "For the reader". A card t
 | `missing` | The current repository plainly has an edge case on the card's path that the card does not mention | The file and line where the edge case lives, and the situation that triggers it |
 | `stale` | A promise or the Vision trace no longer fits, given what a finished sibling card shipped, a commit that reached `main` since the card's description last changed, or a comment on an open sibling card since then. Also a comment on the card that records a decision the card doesn't carry | The sibling, commit or comment, what it changed, and why the promise no longer fits |
 | `mechanism` | A promise fails test 2 by describing something the change does: it is met by making a particular edit or using a particular mechanism, whether or not the result it serves holds — "move the retry logic into its own file", "add a page from the template", "use a lock" | The promise, and why the edit landing would read as kept even if the result failed |
-| `long` | A story or bug description plainly runs past the 6,000-character aim its [story](templates/story.md) or [bug](templates/bug.md) template sets. Write at most one `long` line | What makes the card long, such as the lines that repeat each other |
+| `long` | A story or bug description plainly runs past the 6,000-character aim its [story](../cards/templates/story.md) or [bug](../cards/templates/bug.md) template sets. Write at most one `long` line | What makes the card long, such as the lines that repeat each other |
 
 Only promises about a result on `main` count towards `done`: a "What we won't do" line, a "How to test it" line and the "Live check" neither count nor stop a `done` finding, because each is true or untestable on `main` before any work. A card with no promise about a result on `main` gets no `done` finding. A card that is only partly done gets no `done` finding either: report each promise that no longer fits as `stale`.
 

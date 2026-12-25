@@ -4,7 +4,7 @@
 >
 > **Why it exists**: Users often describe work loosely — "add error handling" or "fix the dashboard". Running this through CRAFT produces a structured brief (a plain-English part for the reader, then what we'll do and the expected outcome for the builder) that gives the code check (step 8) precise targets and the drafting (step 10) concrete material to work with.
 >
-> **Where it comes from**: The [CRAFT framework](../../../../skills/craft/SKILL.md) (Context, Role, Action, Format, Target audience) — a meta-prompting technique for generating structured, high-quality LLM outputs.
+> **Where it comes from**: The [CRAFT framework](../../../../../skills/craft/SKILL.md) (Context, Role, Action, Format, Target audience) — a meta-prompting technique for generating structured, high-quality LLM outputs.
 
 ---
 
@@ -110,7 +110,7 @@ ACTION:
    and 6, passes two tests: someone holding the finished change
    can answer it yes or no, and the answer is no if the change
    was made but doesn't work. Rewrite or move a line that fails,
-   following the table in `reference/card-language.md`
+   following the table in `reference/cards/card-language.md`
 6. Describe how to test it — expected behaviour, edge cases,
    error conditions (omit for docs, config, or exploratory work)
 7. Flag any ambiguities or assumptions that need confirming

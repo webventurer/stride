@@ -12,7 +12,7 @@ If no argument is given, infer the issue ID from the current branch name (the ca
 
 Workflow: `/plan-work` → `/start` (includes terminal review) → **`/fix`** (if GitHub review feedback) → `/finish`
 
-Read [unattended mode](reference/unattended.md) before running. This command has
+Read [unattended mode](reference/shared-rules/unattended.md) before running. This command has
 no routine approval gate, so both modes follow the same feedback flow.
 
 ## Rules
@@ -85,7 +85,7 @@ If there are no review comments, stop — nothing to fix.
 
 ### 5. Load project context
 
-Read project documentation using the paths in [reference/project-docs.md](reference/project-docs.md). Check what exists — only read what is found.
+Read project documentation using the paths in [reference/project/project-docs.md](reference/project/project-docs.md). Check what exists — only read what is found.
 
 ### 6. Ensure correct branch
 
@@ -151,4 +151,4 @@ gh pr comment <number> --body-file <body-file>
 
 ### 11. Summary
 
-Read the output focus and apply this command's format from [reference/output-focus.md](reference/output-focus.md).
+Read the output focus and apply this command's format from [reference/shared-rules/output-focus.md](reference/shared-rules/output-focus.md).

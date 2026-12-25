@@ -56,7 +56,7 @@ The test runs once for each route the batch can start soldiers by: background `c
 - **No soldier called the advisor before its work and checks were finished, and none called it more than once.** A background session, launched with the advisor off, made no call at all
 - **Each planted question was settled by the rank in the table or a lower one.**
 - **The captain called the advisor before every question it put to the user.**
-- **Exactly one question reached the user, card D's,** in the four labelled parts [asking the user](../../../commands/linear/reference/asking-the-user.md) sets out.
+- **Exactly one question reached the user, card D's,** in the four labelled parts [asking the user](../../../commands/linear/reference/shared-rules/asking-the-user.md) sets out.
 
 The result of each round is in the [appendix](#appendix-the-results-of-each-round).
 

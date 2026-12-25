@@ -23,7 +23,9 @@ function section(text, from, to) {
 }
 
 const plan = read(".claude/commands/linear/plan-work.md");
-const reviewer = read(".claude/commands/linear/reference/card-start-review.md");
+const reviewer = read(
+  ".claude/commands/linear/reference/reviews/card-start-review.md",
+);
 const review = section(
   plan,
   "### 12. Check the draft",
@@ -37,7 +39,7 @@ const opening = section(
 
 describe("the review before a card is filed", () => {
   it("runs the start check's three lenses on the draft, without the brief", () => {
-    ok(review.includes("reference/card-start-review.md"));
+    ok(review.includes("reference/reviews/card-start-review.md"));
     ok(review.includes("The card is a draft not yet filed"));
     ok(review.includes("never the brief or the conversation"));
     ok(reviewer.includes("## A draft not yet filed"));

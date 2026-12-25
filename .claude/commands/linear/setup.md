@@ -6,7 +6,7 @@ description: Provision a Linear team's workflow states and type labels for strid
 
 Make a Linear team's board match the workflow states stride needs ([`linear_statuses.json`](linear_statuses.json)) — so `/linear:start` / `/linear:finish` transitions land instead of silently no-opping on a missing or misnamed column. It also provisions the type labels stride tags cards with ([`linear_labels.json`](linear_labels.json)), so a card's shape shows on the board. When the repo isn't yet pinned to a Linear project, setup also offers to create one and write `.stride.json` (step 7) — so a fresh repo reaches a working board in a single command.
 
-Read [unattended mode](reference/unattended.md) when `.stride.json` exists.
+Read [unattended mode](reference/shared-rules/unattended.md) when `.stride.json` exists.
 Setup never guesses a workspace, team, or destructive board change; unattended
 mode stops on those choices instead of answering them.
 
@@ -21,11 +21,11 @@ Two Linear constraints worth knowing:
 
 ### 1. Pick the workspace
 
-Discover the configured workspaces — see [Workspaces and teams → Find configured workspaces](reference/workspaces-and-teams.md#find-configured-workspaces). Provisioning targets **one**: if exactly one is set, use it. If several exist, interactive mode asks which workspace to use; unattended mode lists them and stops rather than guessing.
+Discover the configured workspaces — see [Workspaces and teams → Find configured workspaces](reference/project/workspaces-and-teams.md#find-configured-workspaces). Provisioning targets **one**: if exactly one is set, use it. If several exist, interactive mode asks which workspace to use; unattended mode lists them and stops rather than guessing.
 
 ### 2. Pick the team
 
-Provisioning writes to **one** team's board. List the workspace's teams — see [Workspaces and teams → List a workspace's teams](reference/workspaces-and-teams.md#list-a-workspaces-teams). If exactly one team exists, use its key. If several, interactive mode asks which team to target; unattended mode lists them and stops. <mark>**Never assume the first.**</mark> Capture the chosen team **key** (e.g. `WB`) for the `--team` flag below.
+Provisioning writes to **one** team's board. List the workspace's teams — see [Workspaces and teams → List a workspace's teams](reference/project/workspaces-and-teams.md#list-a-workspaces-teams). If exactly one team exists, use its key. If several, interactive mode asks which team to target; unattended mode lists them and stops. <mark>**Never assume the first.**</mark> Capture the chosen team **key** (e.g. `WB`) for the `--team` flag below.
 
 ### 3. Provision (card-aware)
 
@@ -61,7 +61,7 @@ These are the labels stride applies at card creation (`/linear:plan-work`, `/lin
 A freshly provisioned board has no issues, so Linear renders a blank screen. **If `mode` was `provisioned`**, create one sample card so the columns are visible:
 
 Before writing the sample card's title and description, read [Linear card
-language](reference/card-language.md).
+language](reference/cards/card-language.md).
 
 ```bash
 LINEAR_API_KEY="$LINEAR_<WORKSPACE>_API_KEY" uv run .claude/tools/linear_cli.py issue create -t <TEAM-KEY> --state Backlog \
@@ -80,7 +80,7 @@ Applies to either path. These *team* board-view toggles aren't on the team API (
 
 Surface this as a closing note; setup can't do it for them.
 
-*Project* board ordering is a separate, settable concern: the pinned project's board is set to Manual ordering — by `project create` for a new project, and by step 7 for one the repo is already pinned to. The epic path sets it again via `set-project-view-manual`, in case the view was changed by hand — see [reference/epic-flow.md](reference/epic-flow.md). That's project-scoped, not a team toggle.
+*Project* board ordering is a separate, settable concern: the pinned project's board is set to Manual ordering — by `project create` for a new project, and by step 7 for one the repo is already pinned to. The epic path sets it again via `set-project-view-manual`, in case the view was changed by hand — see [reference/cards/epic-flow.md](reference/cards/epic-flow.md). That's project-scoped, not a team toggle.
 
 ### 7. Pin the repo to a Linear project
 
@@ -115,7 +115,7 @@ Then check for `.stride.json` at the repo root:
   ```
 
   The call is idempotent, so re-running setup is safe. Setup never re-creates a project.
-- **Missing** → the repo is genuinely unpinned. Ask whether to create a Linear project for this repo now. If the user declines, skip. If they accept, follow [Create a Linear project](reference/create-project.md), using the chosen team from step 2 — it creates the project, seeds `VISION.md` when present, writes `.stride.json` (`project`, `api_key_env`, `focus`, `unattended` and `parallel-sessions`), and updates `.gitignore`.
+- **Missing** → the repo is genuinely unpinned. Ask whether to create a Linear project for this repo now. If the user declines, skip. If they accept, follow [Create a Linear project](reference/project/create-project.md), using the chosen team from step 2 — it creates the project, seeds `VISION.md` when present, writes `.stride.json` (`project`, `api_key_env`, `focus`, `unattended` and `parallel-sessions`), and updates `.gitignore`.
 
 ### 8. Summary
 

@@ -25,7 +25,7 @@ function cardTextWriters() {
 
 describe("Linear card language", () => {
   it("keeps clear-speak canonical without losing technical detail", () => {
-    const reference = read("reference/card-language.md");
+    const reference = read("reference/cards/card-language.md");
 
     ok(reference.includes("../../../skills/clear-speak/SKILL.md"));
     ok(
@@ -51,7 +51,7 @@ describe("Linear card language", () => {
       "start.md",
     ]);
     for (const name of writers) {
-      ok(read(name).includes("reference/card-language.md"), name);
+      ok(read(name).includes("reference/cards/card-language.md"), name);
     }
   });
 });

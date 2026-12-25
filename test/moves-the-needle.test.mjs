@@ -12,7 +12,7 @@ function read(path) {
 
 describe("moves the needle", () => {
   it("is a shared reference that keeps recurring learnings and names one-offs in one line", () => {
-    const path = ".claude/commands/linear/reference/moves-the-needle.md";
+    const path = ".claude/commands/linear/reference/shared-rules/moves-the-needle.md";
 
     ok(existsSync(join(strideRoot, path)));
     const reference = read(path);
@@ -27,7 +27,7 @@ describe("moves the needle", () => {
 
     ok(check > plan.indexOf("### 8. Check the code"));
     ok(check < plan.indexOf("### 10. Draft the issue"));
-    ok(plan.includes("reference/moves-the-needle.md"));
+    ok(plan.includes("reference/shared-rules/moves-the-needle.md"));
     ok(plan.includes("In unattended mode, file nothing and report the reason"));
     ok(plan.includes("recommend not filing"));
     ok(plan.includes("In interactive mode the person can overrule the recommendation"));
@@ -53,13 +53,13 @@ describe("moves the needle", () => {
     ok(plan.includes("beside the cross-project line"));
 
     for (const name of ["story", "bug", "epic"]) {
-      const template = read(`.claude/commands/linear/reference/templates/${name}.md`);
+      const template = read(`.claude/commands/linear/reference/cards/templates/${name}.md`);
       ok(template.includes("what happens if nothing is done"), name);
     }
   });
 
   it("is where carry-lessons and /vision-evolve send the same judgement", () => {
-    const carry = read(".claude/commands/linear/reference/carry-lessons.md");
+    const carry = read(".claude/commands/linear/reference/cards/carry-lessons.md");
     const evolve = read(".claude/skills/vision-evolve/SKILL.md");
 
     ok(carry.includes("moves-the-needle.md"));
@@ -67,14 +67,14 @@ describe("moves the needle", () => {
   });
 
   it("leaves a one-off lesson and a one-off learning as they were", () => {
-    const carry = read(".claude/commands/linear/reference/carry-lessons.md");
+    const carry = read(".claude/commands/linear/reference/cards/carry-lessons.md");
     const evolve = read(".claude/skills/vision-evolve/SKILL.md");
 
     ok(carry.includes("no card in Todo is reworded for it"));
     for (const path of [
-      ".claude/commands/linear/reference/carry-lessons.md",
-      ".claude/commands/linear/reference/output-focus.md",
-      ".claude/commands/linear/reference/todo-run.md",
+      ".claude/commands/linear/reference/cards/carry-lessons.md",
+      ".claude/commands/linear/reference/shared-rules/output-focus.md",
+      ".claude/commands/linear/reference/batches/todo-run.md",
     ]) {
       ok(read(path).includes("one-off lessons named and left"), path);
     }

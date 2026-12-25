@@ -18,7 +18,7 @@ function inOrder(text, markers) {
   });
 }
 
-const brief = read(".claude/commands/linear/reference/card-start-review.md");
+const brief = read(".claude/commands/linear/reference/reviews/card-start-review.md");
 const start = read(".claude/commands/linear/start.md");
 const step3 = start.slice(
   start.indexOf("### 3. Check the card"),
@@ -93,7 +93,7 @@ describe("a card whose work is already done", () => {
 
 describe("a cancelled card in a batch", () => {
   const jobBrief = read(".claude/skills/parallel-sessions/BRIEF.md");
-  const todoRun = read(".claude/commands/linear/reference/todo-run.md");
+  const todoRun = read(".claude/commands/linear/reference/batches/todo-run.md");
 
   it("tells the coordinator it ended in Canceled, in place of a pull request, and ends at once", () => {
     ok(

@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const strideRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const templatesRoot = ".claude/commands/linear/reference/templates";
+const templatesRoot = ".claude/commands/linear/reference/cards/templates";
 const readerLines = [
   "**Serves:**",
   "**Today:**",
@@ -137,7 +137,7 @@ describe("card halves", () => {
 
   it("the start-check brief names all three reader's-half stops", () => {
     const brief = read(
-      ".claude/commands/linear/reference/card-start-review.md",
+      ".claude/commands/linear/reference/reviews/card-start-review.md",
     );
     const section = brief.slice(
       brief.indexOf("## The reader's half"),
@@ -153,9 +153,9 @@ describe("card halves", () => {
   it("every step that rewords a card rewords both halves", () => {
     for (const path of [
       ".claude/commands/linear/start.md",
-      ".claude/commands/linear/reference/card-check.md",
-      ".claude/commands/linear/reference/carry-lessons.md",
-      ".claude/commands/linear/reference/card-language.md",
+      ".claude/commands/linear/reference/reviews/card-check.md",
+      ".claude/commands/linear/reference/cards/carry-lessons.md",
+      ".claude/commands/linear/reference/cards/card-language.md",
     ]) {
       ok(/both halves/.test(read(path)), path);
     }

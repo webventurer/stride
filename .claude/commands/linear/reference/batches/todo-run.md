@@ -1,8 +1,8 @@
 # Todo run
 
-> How [`/linear:start`](../start.md) works through Todo when no card is named and [unattended mode](unattended.md) is on: it starts a new card each time a place frees up, until no card is running and none in Todo can start. Interactive mode runs one batch and stops, as `start.md` says.
+> How [`/linear:start`](../../start.md) works through Todo when no card is named and [unattended mode](../shared-rules/unattended.md) is on: it starts a new card each time a place frees up, until no card is running and none in Todo can start. Interactive mode runs one batch and stops, as `start.md` says.
 
-<mark>**The run keeps its slots filled instead of waiting for a batch to finish.**</mark> The cards started together run through [`/parallel-sessions`](../../../skills/parallel-sessions/SKILL.md) as one batch, and the same coordinator looks after every batch.
+<mark>**The run keeps its slots filled instead of waiting for a batch to finish.**</mark> The cards started together run through [`/parallel-sessions`](../../../../skills/parallel-sessions/SKILL.md) as one batch, and the same coordinator looks after every batch.
 
 ## The run keeps a list of the cards it has started
 
@@ -12,7 +12,7 @@ Start the list empty. Add each card when it starts, whether or not it later merg
 
 A fill is one look at Todo that starts cards into the free slots. The first happens as the run starts, with every slot free. After that, a card leaves its slot when it merges, ends Canceled, fails, stops on a question, or is released while held, and the coordinator fills the free slots without waiting for the rest of the cards.
 
-- **A merged card:** the fill waits for the one-line lesson result its job sends from `/linear:finish` step 12, not for the merge or the Done status, because step 12 rewords Todo cards and posts lesson questions after the card is already Done. Pass the lessons to the cards still running first, as [`/parallel-sessions`](../../../skills/parallel-sessions/SKILL.md#5-watch-and-check) sets out.
+- **A merged card:** the fill waits for the one-line lesson result its job sends from `/linear:finish` step 12, not for the merge or the Done status, because step 12 rewords Todo cards and posts lesson questions after the card is already Done. Pass the lessons to the cards still running first, as [`/parallel-sessions`](../../../../skills/parallel-sessions/SKILL.md#5-watch-and-check) sets out.
 - **A card that ended Canceled, failed or stopped on a question:** the fill follows its job's report.
 - **No report or lesson result:** the session's exit counts as its card leaving, merged or not, so no card counts as running for ever. The exception is a session that the launcher (after a lost connection) or the coordinator (as `/parallel-sessions` step 5 resumes an exited job) is going to resume: its card counts as running until it reports or its row in `progress.md` says failed. A held card is not one of these: it left its slot when it was released.
 
@@ -56,7 +56,7 @@ A blocker that sits in Backlog or Cancelled never becomes Done in this run eithe
 
 ## A question for the user
 
-A question carries the four labelled parts in order, as [asking the user](asking-the-user.md) sets out. It is posted on its card as a comment as it arises, whether a job's start check raised it or a lesson raised it, and the run holds it. No batch's report puts a question to the user, and the run stops for none: the cards that don't wait on an answer keep running. A lesson question leaves only its own card out of later fills, because `start-choice` reads the card's comments: the question is open while no later comment starts `Answer:`.
+A question carries the four labelled parts in order, as [asking the user](../shared-rules/asking-the-user.md) sets out. It is posted on its card as a comment as it arises, whether a job's start check raised it or a lesson raised it, and the run holds it. No batch's report puts a question to the user, and the run stops for none: the cards that don't wait on an answer keep running. A lesson question leaves only its own card out of later fills, because `start-choice` reads the card's comments: the question is open while no later comment starts `Answer:`.
 
 ## The final report
 
@@ -67,5 +67,5 @@ The run's last message to the user lists, in this order:
 - **Failed:** each card that failed, with the check that failed or the decision it needs.
 - **Waiting:** each card still in Todo that isn't listed as failed, with the reason `start-choice` gave, and each card still held at merge time, with its pull request and what it waits for.
 - **Lessons:** for each merged card, the lesson it carried and the cards it commented on and reworded, the one-off lessons named and left, or "no lesson for cards to come", read from its `/linear:finish` summary.
-- **Decisions:** every line from the `decisions.md` of every batch in the run, with the note on overruling from [a batch's report](../../../skills/parallel-sessions/SKILL.md#6-report). When none was settled, say so.
+- **Decisions:** every line from the `decisions.md` of every batch in the run, with the note on overruling from [a batch's report](../../../../skills/parallel-sessions/SKILL.md#6-report). When none was settled, say so.
 - **Questions:** every question held during the run, each in the four labelled parts with its card. This comes last, so the user's answer is the last thing asked for. The user answers on the card, in a comment starting `Answer:`.

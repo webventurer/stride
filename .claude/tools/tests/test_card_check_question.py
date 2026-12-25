@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-CARD_CHECK = REPO_ROOT / ".claude" / "commands" / "linear" / "reference" / "card-check.md"
+CARD_CHECK = REPO_ROOT / ".claude" / "commands" / "linear" / "reference" / "reviews" / "card-check.md"
 CONVENTION = REPO_ROOT / "docs" / "conventions" / "check-the-card-at-the-start-and-the-end.md"
 
 REVIEWER_WORDS = ("kept-unproven", "broken", "unclear", "verdict")

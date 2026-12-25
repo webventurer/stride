@@ -1,6 +1,6 @@
 # Rewrite an old card
 
-> **What this is**: how [`/linear:start`](../start.md) step 3 rewrites a card that was filed before the new shape into the new shape, before the card start check reads it.
+> **What this is**: how [`/linear:start`](../../start.md) step 3 rewrites a card that was filed before the new shape into the new shape, before the card start check reads it.
 >
 > **Why it exists**: an old card is hardest to read at exactly the moment it is about to be built, and rewriting every old card at once would spend effort on cards that may never be worked. The rewrite happens only for a card `/linear:start` is starting.
 
@@ -12,7 +12,7 @@ uv run .claude/tools/linear_cli.py issue rewrite-template <issue-id>
 
 It prints `"story"`, `"bug"` or `"none"`. `none` means the card already opens with "For the reader", is an epic, is in Done or Canceled, or has no description: leave the card exactly as it is and go on to the card start check. Epics are never rewritten here; their sub-issues are rewritten when they are started. `story` or `bug` names the template to write the new card into.
 
-A rewrite counts as a change that leaves behaviour as it is and keeps every ask, so it needs no sign-off, in interactive and unattended mode alike. If writing the new card would need to change what the card is for, stop and ask the user, in the four labelled parts [asking the user](asking-the-user.md) sets out. In unattended mode, post that question as a comment on the card and end the run.
+A rewrite counts as a change that leaves behaviour as it is and keeps every ask, so it needs no sign-off, in interactive and unattended mode alike. If writing the new card would need to change what the card is for, stop and ask the user, in the four labelled parts [asking the user](../shared-rules/asking-the-user.md) sets out. In unattended mode, post that question as a comment on the card and end the run.
 
 ## 2. Keep what the card start check needs from the old card
 

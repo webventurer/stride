@@ -73,7 +73,7 @@ Never inflate implementation work into fake product impact to fill the Outcome o
 
 ## Command output shapes
 
-> **Plain language throughout.** Every "plain-English sentence" in the templates below follows the [`/clear-speak` skill](../../../skills/clear-speak/SKILL.md) — stride's canonical standard for what counts as jargon and how to replace it. Write each summary so a non-engineer can scan it top-to-bottom.
+> **Plain language throughout.** Every "plain-English sentence" in the templates below follows the [`/clear-speak` skill](../../../../skills/clear-speak/SKILL.md) — stride's canonical standard for what counts as jargon and how to replace it. Write each summary so a non-engineer can scan it top-to-bottom.
 
 ### `/linear:start` step 19 (review) and `/linear:fix` step 11 (summary)
 
@@ -82,7 +82,7 @@ person, not a changelog: one simple sentence saying what the feature does,
 concrete bullets saying exactly what changed, then a short paragraph explaining
 how it works. This three-part shape is mandatory and overrides brevity or
 compression modes, including Ponytail and Caveman. Follow the
-[`/clear-speak` skill](../../../skills/clear-speak/SKILL.md) and write so a
+[`/clear-speak` skill](../../../../skills/clear-speak/SKILL.md) and write so a
 16-year-old who does not know the codebase can understand it on the first read.
 
 **Outcome mode:**
