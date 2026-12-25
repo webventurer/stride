@@ -85,7 +85,7 @@ Plus the stride-specific flat commands: `search-by-project`, `list-by-project-st
 LINEAR_API_KEY=$LINEAR_ACME_API_KEY \
   uv run .claude/tools/linear_cli.py search-by-project --project "Stride >>>" --text "epic"
 LINEAR_API_KEY=$LINEAR_ACME_API_KEY \
-  uv run .claude/tools/linear_cli.py issue get WB-453
+  uv run .claude/tools/linear_cli.py issue get WB-123
 LINEAR_API_KEY=$LINEAR_ACME_API_KEY \
   uv run .claude/tools/linear_cli.py project get "Stride >>>"
 LINEAR_API_KEY=$LINEAR_ACME_API_KEY \

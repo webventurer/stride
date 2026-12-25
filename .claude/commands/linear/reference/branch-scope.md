@@ -26,7 +26,7 @@ Read each commit's subject and diff (`git show <sha>`). A commit belongs when re
 
 These do not make a commit belong: sharing a file or directory with the work, being made in the same session, or fixing something noticed while doing the work. A `VISION.md` commit made by the command's own Vision trace step does belong; that step puts it on the branch deliberately. So does the builder's commit that makes the card's own `### Vision change`, removing any line it replaces or folds.
 
-**Example.** A branch whose purpose is "list the skill's sources in one file and reconcile the Activity Log" carries `docs: Run Premium Alerts in its own environment`. Removing it leaves the sources list and the reconciliation complete, so it does not belong.
+**Example.** A branch whose purpose is "list the export formats in one file" carries `docs: Run the search service in its own environment`. Removing it leaves the list of formats complete, so it does not belong.
 
 When every commit belongs, report nothing and continue.
 

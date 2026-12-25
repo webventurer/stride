@@ -36,22 +36,22 @@ A useful completion test:
 
 ```text
 # ❌ Responsibility spread by mechanism
-app/bitunix/
-  exchange_client.py
-  exchange_reconcile.py
+app/courier/
+  courier_client.py
+  courier_reconcile.py
   polling_helpers.py
-  trade_utils.py
+  order_utils.py
 ```
 
-Four files, no directory that owns "keep the exchange matching the plan".
+Four files, no directory that owns "keep the courier matching the order".
 
 ### After
 
 ```text
 # ✅ One directory owns it
-app/bitunix/trade_plan_execution/
+app/courier/order_delivery/
   __init__.py        # the responsibility statement, and the public handoff
-  exchange.py
+  courier.py
   polling.py
   account_facts.py
   reconciliation/
@@ -59,13 +59,13 @@ app/bitunix/trade_plan_execution/
 
 ```python
 """
-Take an accepted TradePlan and keep Bitunix aligned with it until the plan ends.
+Take an accepted Order and keep the courier aligned with it until delivery ends.
 
-The package reads exchange facts, places entries, reconciles live state,
-applies corrections, and records terminal outcomes.
+The package reads courier facts, books collections, reconciles live state,
+applies corrections, and records final outcomes.
 
-It owns exchange-side execution after plan acceptance; signal decisions, plan
-construction, and operator reporting remain with Premium.
+It owns courier-side delivery after an order is accepted; payment, order
+building, and customer notices remain with the shop.
 """
 ```
 

@@ -1,7 +1,7 @@
 """Guard the one template every question stride asks the user follows (WB-1021).
 
-`asking-the-user.md` names the four parts in order, holds the WB-1017
-example and says what to leave out. Each of the six places that put a
+`asking-the-user.md` names the four parts in order, holds an example
+question and says what to leave out. Each of the six places that put a
 question to the user points at it and says its questions carry the four
 labelled parts in order.
 
@@ -36,12 +36,12 @@ def test_template_names_the_four_parts_in_order():
     assert positions == sorted(positions)
 
 
-def test_template_holds_the_wb_1017_example_word_for_word():
+def test_template_holds_the_example_question_word_for_word():
     text = TEMPLATE.read_text()
-    assert "> **Context:** stride runs a few jobs at once, and each job needs one of a limited number of slots, like tickets for a ride." in text
-    assert "> **The gap:** that fix only covers a job's first run." in text
-    assert "> **The question:** should WB-1017 also make restarted jobs wait for a free slot before they start, the same way first runs now do?" in text
-    assert "> **My answer:** yes. Otherwise WB-1017 brings back the waiting WB-1018 just got rid of. It's a small addition to the same card." in text
+    assert "> **Context:** stride runs a few jobs at once, and each job needs one of a limited number of slots, like tickets for a ride. Until now, a job's session was started first and then sat there waiting for a slot, wasting effort. The card that made first runs wait fixed that: a job's session now starts only once its slot is free." in text
+    assert "> **The gap:** that fix only covers a job's first run. When a job gets cut off, say by a lost connection, and is restarted, it's back to starting first and then waiting." in text
+    assert "> **The question:** should the card that adds restarts also make restarted jobs wait for a free slot before they start, the same way first runs now do?" in text
+    assert "> **My answer:** yes. Otherwise the card that adds restarts brings the waiting back, just after the card that made first runs wait got rid of it. It's a small addition to the same card." in text
 
 
 def test_template_says_to_leave_out_file_names_and_class_names_and_explain_stride_terms():

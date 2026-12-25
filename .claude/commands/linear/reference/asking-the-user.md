@@ -27,17 +27,17 @@ A lesson question's heading, **Lesson question from <card>**, stays as the first
 
 Write for a reader of about 16 who doesn't know the code. Leave out file names and class names. Explain any stride term in the same sentence it first appears in, as the example explains "slot" with "like tickets for a ride".
 
-## The question that settled this shape
+## An example question
 
-On WB-1017, word for word:
+On the card that adds restarts:
 
-> **Context:** stride runs a few jobs at once, and each job needs one of a limited number of slots, like tickets for a ride. Until now, a job's session was started first and then sat there waiting for a slot, wasting effort. WB-1018 fixed that: a job's session now starts only once its slot is free.
+> **Context:** stride runs a few jobs at once, and each job needs one of a limited number of slots, like tickets for a ride. Until now, a job's session was started first and then sat there waiting for a slot, wasting effort. The card that made first runs wait fixed that: a job's session now starts only once its slot is free.
 >
-> **The gap:** that fix only covers a job's first run. When a job gets cut off, say by a lost connection, and is restarted, it's back to starting first and then waiting. WB-1017 is the card that adds restarting cut-off jobs.
+> **The gap:** that fix only covers a job's first run. When a job gets cut off, say by a lost connection, and is restarted, it's back to starting first and then waiting.
 >
-> **The question:** should WB-1017 also make restarted jobs wait for a free slot before they start, the same way first runs now do?
+> **The question:** should the card that adds restarts also make restarted jobs wait for a free slot before they start, the same way first runs now do?
 >
-> **My answer:** yes. Otherwise WB-1017 brings back the waiting WB-1018 just got rid of. It's a small addition to the same card.
+> **My answer:** yes. Otherwise the card that adds restarts brings the waiting back, just after the card that made first runs wait got rid of it. It's a small addition to the same card.
 
 ## What this does not cover
 

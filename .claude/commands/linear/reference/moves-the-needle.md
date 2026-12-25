@@ -36,9 +36,7 @@ A case with no occurrences named and no cost named is a thin case, however stron
 
 ## Worked examples
 
-The first two come from 8 November 2026, when 19 follow-up cards were filed from one batch of 33 recordings and the same agent later recommended cancelling 7 of them. The last two are made-up illustrations of the other two cases.
-
-- **Worth acting on:** slide matching failed on recording after recording. The card names the recordings and the cost of each failure.
-- **Named in one line and left:** a meeting layout changed on one recording of 33, and the job coped. The output says: "Left out: second crop for layout changes, one recording, job coped."
+- **Worth acting on (illustration):** slide matching failed on recording after recording. The card names the recordings and the cost of each failure.
+- **Named in one line and left (illustration):** a meeting layout changed on one recording among many, and the job coped. The output says: "Left out: second crop for layout changes, one recording, job coped."
 - **Acted on though seen once (illustration):** a job drops a recording's audio and says nothing. It happened once, but work was lost silently, so it earns a card.
 - **Left though it recurred (illustration):** the same cosmetic wording slip in three logs, with nothing a reader loses. Three occurrences and no cost add up to a thin case.

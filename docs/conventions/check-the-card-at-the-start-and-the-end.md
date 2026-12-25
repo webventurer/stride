@@ -33,9 +33,9 @@ Before work starts on a card, and again before the change merges, ask:
 
 A card is the agreement about what a piece of work will do: its expected outcome, its edge cases, its constraints, how to test it. The reviews that run before merge each ask something else. Is the code as simple as it can be? Is each commit one change? Does the work fit the Vision? None of them reads the card's promises against the finished change, so a change can pass all of them and still break a promise.
 
-That is what happened in the premium-alerts story MM-961. The only comparison of the finished work with its card ran after the merge. It found two ways the code reports a signal's history as complete when the card says it must not, and the simplification, atomicity and naming reviews had all passed it. With unattended mode on, there is no human approval step either, so nothing stood between the broken promise and `main`.
+Take a made-up card that promises exported slides keep every picture. Say the only comparison of the finished work with its card runs after the merge. It finds two ways the export drops a picture and says nothing, after the simplification, atomicity and naming reviews have all passed it. With unattended mode on, there is no human approval step either, so nothing stands between the broken promise and `main`.
 
-The end check can only be as good as the promises it reads. A promise like "the history is reliable" can never be shown kept or broken, so it passes whatever the code does. Cards in an epic are usually drafted together at planning time, before any of them has shipped, so a promise can also go stale while it waits: an earlier card changes the code, and the later card still promises something that no longer fits.
+The end check can only be as good as the promises it reads. A promise like "the export is reliable" can never be shown kept or broken, so it passes whatever the code does. Cards in an epic are usually drafted together at planning time, before any of them has shipped, so a promise can also go stale while it waits: an earlier card changes the code, and the later card still promises something that no longer fits.
 
 The tempting repair is the dangerous one. When code and card disagree, rewriting the card to match the code makes the check pass and the agreement worthless.
 
@@ -102,13 +102,13 @@ For a card promising that exported slides keep every picture, the stop rule is "
 
 ## Example
 
-The end verdicts come from the post-merge review of MM-961; the start finding is illustrative.
+The card and every finding in this example are made up.
 
 ### Before
 
 ```text
 # ❌ No one reads the card, at either end
-"The history is reliable" rides along from planning, untested
+"The export is reliable" rides along from planning, untested
 simplification review: nothing to remove
 commit atomicity: all atomic
 Vision trace: verified
@@ -119,24 +119,24 @@ Vision trace: verified
 
 ```text
 # ✅ At the start: every promise must be checkable
-"The history is reliable"
+"The export is reliable"
   → uncheckable: nothing in the finished work could show it false
-    proposed: "complete is true only when every row since the
-    plan-added row is held"
-"covered_until is the newest report time on the latest page in an
- unbroken run, never the time a page was fetched"
+    proposed: "exported slides keep every picture, and any picture
+    that can't be exported is listed"
+"The exported file opens in the slide viewer"
   → no finding: it can be shown kept or broken
 
 # ✅ At the end: each promise gets a verdict before merge
-"The API reads while cron writes; a reader never sees a half-written file"
-  → kept: a test shows the history is written to a temporary file
+"A failed export never leaves a half-written file"
+  → kept: a test shows the file is written to a temporary file
     and swapped in
-"Concurrent reads"
+"Two people can export the same deck at once"
   → kept, unproven: correct, but no test exercises it, so a later change
-    could make a second reader wait for ever with nothing failing
-"A per-signal page without [the plan-added row] proves nothing, however short"
-  → broken: a 1-row signal page with no plan-added row, fetched after a gap,
-    turns the signal complete: true
+    could make the second export wait for ever with nothing failing
+"Exported slides keep every picture, and any picture that can't be
+ exported is listed"
+  → broken: a slide with a background picture exports blank,
+    and the list doesn't name it
 → merge refused until the broken promise is fixed and the proof added
 ```
 

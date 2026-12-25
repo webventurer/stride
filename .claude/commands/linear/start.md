@@ -18,7 +18,7 @@ Then, on any branch, ask stride what to do and follow its answer:
 uv run .claude/tools/linear_cli.py start-choice --project "<project>" --branch "$(git branch --show-current)"
 ```
 
-- **`resume`** — the branch name holds a card ID Linear knows, in either case (`wb-945` or `WB-945`): work that card
+- **`resume`** — the branch name holds a card ID Linear knows, in either case (`wb-123` or `WB-123`): work that card
 - **`ask`** — any other branch but `main`, or a branch whose card ID Linear doesn't know: ask the user which card
 - **`batch`** — on `main`, two or more cards from the top of Todo can run at once: the batch next-steps named. Run them with `/parallel-sessions`, settling its six settings for it: the mission is the cards' own descriptions, the job is `/linear:start <card>`, the items are the batch, how many at once is `parallel-sessions` from `.stride.json`, the mode is one worktree per job, and the model is the skill's suggestion. Interactive mode shows the batch and waits for the user's "go", then stops after the one batch; unattended mode gives the skill its "go" itself, then fills each slot from Todo as it frees, as [Todo run](reference/todo-run.md) sets out
 - **`single`** — on `main`, one card can run: work it as `/linear:start <card>` does. In unattended mode with no card named it runs as a batch of one, as [Todo run](reference/todo-run.md) sets out
