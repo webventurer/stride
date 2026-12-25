@@ -83,7 +83,7 @@ When the orchestrator says the card is a draft not yet filed, read it as above, 
 - **It has no card number,** so skip [What changed](#what-you-read) and the card's comments, and run no Linear command for the card itself
 - **Read the repository as it is on `main`,** which the orchestrator has just fetched: `git show origin/main:<path>` and `git grep <pattern> origin/main`, `VISION.md` included. When the orchestrator says the Vision has just changed, read `VISION.md` from the working tree instead
 - **Write every `missing` finding's `proposed` as the line that puts the edge case on the card,** because each one is written into the draft, whatever its level
-- **A draft for another project** is judged against that project's `origin/main` when the orchestrator gives its path (`git -C <path>`), with no check of its "Serves:" line or its Vision trace. What is [inside the repo](#inside-the-repo) then means inside that project's repo. When its code is not on this machine, judge only the wording: the two tests, and lines that contradict each other
+- **A draft for another project** is judged against that project's `origin/main` when the orchestrator gives its path (`git -C <path>`), with no check of its Vision trace. [The reader's half](#the-readers-half) applies to it as to any draft. What is [inside the repo](#inside-the-repo) then means inside that project's repo. When its code is not on this machine, judge only the wording: the two tests, lines that contradict each other, and the reader's half
 
 ## A check of changes only
 
@@ -98,13 +98,18 @@ Then read whatever those changes touch. Raise only a finding one of those change
 
 ## The reader's half
 
-Run these three checks only on a card that opens with "For the reader". A card that doesn't, such as a card already on the board, is read as before. [Linear card language](../cards/card-language.md#open-every-card-with-a-part-for-the-reader) sets out the halves. Each fault is a `contradictory` stop, because the card breaks its own template's rule, and its `proposed` rewords both halves in the same edit:
+Run these three checks on every draft not yet filed, labelled or not, and on a card already filed when it opens with "For the reader". A filed card that doesn't is read as before: it gets no stop for a missing label and none of these checks. [Linear card language](../cards/card-language.md#open-every-card-with-a-part-for-the-reader) sets out the halves. Each fault here is a `contradictory` stop, whether or not a promise is at risk, because the card breaks its own template's rule, and its `proposed` rewords both halves in the same edit:
 
 1. **A promise the builder's half doesn't make.** The reader's **The change:** or **Example:** promises something the builder's half doesn't. `evidence` names both lines. **Serves:**, **Today:** and **The problem:** give context and are not checked this way.
 2. **A "Serves:" line that doesn't match the Vision.** The quote passes when it matches, character for character, `VISION.md` as you are told to read it (on `origin/main`, or the working tree for a first Vision not yet on GitHub), or the line in the card's own `### Vision change` section. A quote matching neither is this fault. A cross-project card's "Vision anchoring deferred" line is exempt. When the quote matches an earlier wording of the same criterion, `proposed` is the current line.
 
    A card with a `### Vision change` section has three further rules, read from the card because no branch exists yet. When its new line is already on `main` word for word, the card passes and its builder makes no Vision commit, whether or not the lines it replaced or folded are still there. Otherwise a line it replaces or folds that is no longer on `main` word for word is a `stale` stop. Its new line is one sentence of 25 words or fewer with no full stop before its end.
 3. **A line over two sentences.** A **Today:**, **The problem:**, **The change:** or **Example:** line longer than two sentences. **Serves:** has no limit.
+
+A draft not yet filed that breaks the layout gets a `contradictory` stop too:
+
+- **A label missing or out of place.** `**For the reader**` is the description's first line, above `### Why this matters`. `**For the builder**` is the first line after the horizontal rule that ends the reader's half. `proposed` puts the label there.
+- **A reader's half in the old layout.** It lacks any of the five labelled lines: **Serves:**, **Today:**, **The problem:**, **The change:**, **Example:**. `proposed` rewrites it into the five lines, not only adds the labels.
 
 ## The seven kinds of finding
 
@@ -171,7 +176,7 @@ Two cases are `stop` whatever the answer, because the job would be refused when 
 | `mechanism` | `note` when the card states elsewhere the result the edit serves, naming that line in `evidence`. `stop` when the edit is the only statement of that result |
 | `long` | Always `note`: length is an aim, and every decision and exclusion on the card comes before it |
 
-<mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases.</mark>
+<mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases and a fault under [The reader's half](#the-readers-half).</mark>
 
 In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](late-round-stop-rule.md), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
 
@@ -199,7 +204,7 @@ Rules for the file:
 - Do not change the branch, the working tree, the index or the stash list: no `git checkout`, `git switch`, `git stash` or `git reset`, and no other command that changes them, such as `git restore`, `git clean`, `git merge`, `git rebase`, `git cherry-pick`, `git apply` or `git pull`. Read the base version of a file with `git show $(git merge-base origin/main HEAD):<file>` instead
 - Do not propose new scope; a `missing` finding names an edge case on the card's own path, never a feature
 - Do not raise a finding you cannot pin to evidence
-- Do not raise a `stop` you cannot tie to a promise the builder would have to guess at or the end check could not judge, apart from a run the card asks of the job that needs a file from outside the repo
+- Do not raise a `stop` you cannot tie to a promise the builder would have to guess at or the end check could not judge, apart from a run the card asks of the job that needs a file from outside the repo, or for a fault under [The reader's half](#the-readers-half)
 
 ## The governing principle
 

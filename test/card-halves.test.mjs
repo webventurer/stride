@@ -14,6 +14,9 @@ const readerLines = [
   "**Example:**",
 ];
 const instructionFolders = [".claude/commands", ".claude/stride/docs", "docs"];
+const cardLanguage = ".claude/commands/linear/reference/cards/card-language.md";
+const startCheck =
+  ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md";
 
 function read(path) {
   return readFileSync(join(strideRoot, path), "utf8");
@@ -26,6 +29,15 @@ function markdownFiles(folder) {
       if (entry.isDirectory()) return markdownFiles(path);
       return entry.name.endsWith(".md") ? [path] : [];
     },
+  );
+}
+
+function readerHalfBrief() {
+  const brief = read(startCheck);
+
+  return brief.slice(
+    brief.indexOf("## The reader's half"),
+    brief.indexOf("## The seven kinds of finding"),
   );
 }
 
@@ -136,18 +148,99 @@ describe("card halves", () => {
   });
 
   it("the start-check brief names all three reader's-half stops", () => {
-    const brief = read(
-      ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
-    );
-    const section = brief.slice(
-      brief.indexOf("## The reader's half"),
-      brief.indexOf("## The seven kinds of finding"),
-    );
+    const section = readerHalfBrief();
 
     ok(section.includes("A promise the builder's half doesn't make"));
     ok(section.includes('A "Serves:" line that doesn\'t match the Vision'));
     ok(section.includes("A line over two sentences"));
     ok(section.includes("`contradictory` stop"));
+  });
+
+  it("plan-work step 10 asks for both labels where the templates put them", () => {
+    const plan = read(".claude/commands/linear/plan-work.md");
+    const step = plan.slice(
+      plan.indexOf("### 10. Draft the issue"),
+      plan.indexOf("### 11."),
+    );
+    const half = step.slice(step.indexOf("**Write the reader's half**"));
+    const positions = [
+      "`**For the reader**` as the description's first line, above the `### Why this matters` heading",
+      ...readerLines.map((line) => `"${line.replaceAll("*", "")}"`),
+      "a horizontal rule, then `**For the builder**`",
+    ].map((marker) => half.indexOf(marker));
+
+    ok(
+      positions.every(
+        (position, i) =>
+          position >= 0 && (i === 0 || position > positions[i - 1]),
+      ),
+      "step 10 is missing a label or has them out of place",
+    );
+    ok(
+      half.includes("story, bug and epic drafts, cross-project ones included"),
+    );
+  });
+
+  it("the start-check brief stops an unfiled draft that breaks the layout", () => {
+    const section = readerHalfBrief();
+
+    ok(section.includes("**A label missing or out of place.**"));
+    ok(section.includes("**A reader's half in the old layout.**"));
+    ok(section.includes("lacks any of the five labelled lines"));
+    ok(section.includes("rewrites it into the five lines"));
+    ok(section.includes("breaks the layout gets a `contradictory` stop too"));
+  });
+
+  it("the start-check brief's general rules don't turn a layout stop into a note", () => {
+    const brief = read(startCheck);
+
+    ok(readerHalfBrief().includes("whether or not a promise is at risk"));
+    ok(brief.includes("apart from those two cases and a fault under"));
+    ok(brief.includes("or for a fault under [The reader's half]"));
+  });
+
+  it("the start-check brief checks every unfiled draft, other projects' too", () => {
+    const section = readerHalfBrief();
+
+    ok(section.includes("every draft not yet filed, labelled or not"));
+    ok(
+      read(startCheck).includes(
+        "[The reader's half](#the-readers-half) applies to it as to any draft",
+      ),
+    );
+    ok(
+      read(startCheck).includes("contradict each other, and the reader's half"),
+    );
+    ok(!section.includes("only on a card that opens with"));
+    ok(!read(startCheck).includes('no check of its "Serves:" line'));
+  });
+
+  it("the start-check brief leaves a card already filed as it is", () => {
+    ok(
+      readerHalfBrief().includes(
+        "gets no stop for a missing label and none of these checks",
+      ),
+    );
+  });
+
+  it("card language excuses only a card already filed", () => {
+    const language = read(cardLanguage);
+
+    ok(language.includes("A card already filed that doesn't open with"));
+    ok(language.includes("A draft not yet filed is never excused"));
+  });
+
+  it("card language and the templates put the reader's label above the heading", () => {
+    for (const path of [
+      cardLanguage,
+      ...["story", "bug", "epic"].map((name) => `${templatesRoot}/${name}.md`),
+      "docs/reference/issue-template.md",
+    ]) {
+      const text = read(path);
+
+      ok(text.includes("above the `### Why this matters` heading"), path);
+      ok(!text.includes("under the `### Why this matters` heading"), path);
+    }
   });
 
   it("every step that rewords a card rewords both halves", () => {
