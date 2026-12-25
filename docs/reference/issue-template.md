@@ -61,7 +61,7 @@ Sections 7, 9, 10 and 11 are optional — omit them when they don't add value. E
 
 ### The reader's half
 
-The five lines are one or two sentences each (**Serves:** is as long as the Vision line is), written in plain words for a reader of about 16: no file names and no commands in backticks outside the **Serves:** quote, and any stride term explained in the same sentence. The reader's half promises nothing the builder's half doesn't also promise, and whoever rewords one half rewords the other in the same edit. There is no "Where things stand" section: what happens now goes in **Today:**. A story or bug card already on the board without the reader's half is rewritten into this shape when `/linear:start` starts it, and left as it is until then.
+The five lines are one or two sentences each (**Serves:** is as long as the Vision line is), written in plain words for a reader of about 16: no file names and no commands in backticks outside the **Serves:** quote, and any stride term explained in the same sentence. The reader's half promises nothing the builder's half doesn't also promise, and whoever rewords one half rewords the other in the same edit. There is no "Where things stand" section: what happens now goes in **Today:**. A story or bug card already on the board without the reader's half is rewritten into this shape only when you run `/linear:plan-work WB-123` on it, and left as it is until then. `/linear:start` doesn't start one still waiting in Backlog, Backburner or Todo, and names that command instead.
 
 A bug card keeps the same reader's half, and its builder's half holds its symptoms, repro, expected vs actual, suspected causes, what we won't do, acceptance, regression test and live check instead of the story sections.
 

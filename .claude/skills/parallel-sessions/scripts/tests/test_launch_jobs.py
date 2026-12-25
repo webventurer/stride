@@ -356,7 +356,7 @@ class ResumeTest(unittest.TestCase):
         )
 
     def test_a_row_already_merged_or_canceled_keeps_its_state(self):
-        for state in ("merged", "canceled"):
+        for state in ("merged", "canceled", "sent back to planning"):
             with self.subTest(state=state):
                 self.progress.write_text(
                     f"| holder | state |\n| job-0 | {state} |\n"
@@ -598,7 +598,12 @@ class StallTest(unittest.TestCase):
     def test_a_row_already_merged_canceled_or_failed_is_not_marked_stalled(
         self,
     ):
-        for state in ("merged", "canceled", "failed"):
+        for state in (
+            "merged",
+            "canceled",
+            "sent back to planning",
+            "failed",
+        ):
             with self.subTest(state=state):
                 self.progress.write_text(
                     f"| holder | state |\n| job-0 | {state} |\n"

@@ -1,6 +1,6 @@
 # Simplification reviewer instructions
 
-> The brief for an **independent** reviewer of a finished implementation. A fresh sub-agent reads this file and judges the change from the diff and the issue alone — never from the author's reasoning for writing it that way. Called from [`/linear:start`](../../start.md) step 10, before the human sees the diff.
+> The brief for an **independent** reviewer of a finished implementation. A fresh sub-agent reads this file and judges the change from the diff, the issue and its comments alone — never from the author's reasoning for writing it that way. Called from [`/linear:start`](../../start.md) step 10, before the human sees the diff.
 
 ---
 
@@ -8,7 +8,7 @@
 
 The author who wrote the code holds the reasoning that made each piece feel necessary, so a speculative abstraction reads as justified rather than provisional. This file runs in a **fresh sub-agent with no memory of that reasoning** — the same reset a cold *"is this the simplest thing that works?"* gives. The separation is the mechanism, not a formality.
 
-<mark>**Judge only what a stranger can see: the diff and the issue. If the reason a piece exists lives only in the author's head or the chat history, it does not exist for you.**</mark>
+<mark>**Judge only what a stranger can see: the diff, the issue and its comments. If the reason a piece exists lives only in the author's head or the chat history, it does not exist for you.**</mark>
 
 ---
 
@@ -83,7 +83,7 @@ Propose removals only for what this change adds or modifies. Pre-existing code y
 
    Diffing from the point the branch left `main` covers committed and uncommitted work on the branch, and nothing `main` gained afterwards — so a commit that lands on `main` mid-branch never reads as this branch removing it. It does **not** show untracked files — read every `??` path from `git status --porcelain` in full.
 
-2. **Read the issue** you were given. It defines what the change must still do after your removals.
+2. **Read the issue and its comments** you were given. They define what the change must still do after your removals: read each promise together with its clarifying comments, as [which comments clarify a card](../cards/comment-or-send-back.md#which-comments-clarify-a-card) sets out, and leave in anything one of them asks for.
 3. **Walk each added piece** against the shapes above.
 4. **Drop every proposal you cannot pin to a consequence.**
 5. **Apply the readability veto** to what's left — drop anything that would leave the result harder to follow.
@@ -108,7 +108,7 @@ Rules for the file:
 
 ## What you must not do
 
-- Do not read or ask for the author's rationale — judge the diff and the issue alone
+- Do not read or ask for the author's rationale — judge the diff, the issue and its comments alone
 - Do not open a path outside the repository, even when the card names it. You may open: a path inside the repository, including what stride links into the worktree and every uncommitted and untracked file in the checkout you are told to review; the files the orchestrator hands you, such as the card and its comments under `/tmp/<identifier>`, or a draft under `/tmp/plan-work.XXXXXX/`; and your own output path. Don't open, copy or run anything else outside; judge an outside path from the card's own words
 - Do not search outside the repository: find a file you weren't given with `git ls-files --cached --others --exclude-standard` or `git grep --untracked`, which both include files the change added but hasn't committed, and never start a search from `/` or the home folder. A search of the whole disk runs until the command time limit stops it
 - Do not edit, stage, or commit anything — you report, the author acts
@@ -120,4 +120,4 @@ Rules for the file:
 
 ## The governing principle
 
-> A stranger reading only the diff and the issue should reach your proposal. If the only defence of a piece is the author's story, the piece has not earned its place — and if removing it costs that stranger a re-read, it has.
+> A stranger reading only the diff, the issue and its comments should reach your proposal. If the only defence of a piece is the author's story, the piece has not earned its place — and if removing it costs that stranger a re-read, it has.

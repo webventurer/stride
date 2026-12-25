@@ -8,7 +8,7 @@
 
 The author knows what they meant each piece to do, so a change reads as keeping a promise when it only comes close. This file runs in a **fresh sub-agent with no memory of that reasoning**: it sees the card's words, its comments and the change, the same things anyone checking the work later would see.
 
-<mark>**Judge only what a stranger can see: the card, the diff, what a read-only check run on the branch prints, and, for a promise that says its proof is posted on the card, the card's comments. If the proof that a promise is kept lives only in the author's head or the chat history, it is not proof.**</mark>
+<mark>**Judge only what a stranger can see: the card, the diff, what a read-only check run on the branch prints, and the card's comments, for how to read a promise and for a promise that says its proof is posted on the card. If the proof that a promise is kept lives only in the author's head or the chat history, it is not proof.**</mark>
 
 ---
 
@@ -38,6 +38,8 @@ Split a bullet that makes two claims into two promises. Quote each promise in th
 
 The reader's half (under "Why this matters"), "Assumptions to confirm" and "Live check" give context; they make no promise of their own. On an older card, "Where things stand" does the same.
 
+**Read each promise together with its clarifying comments.** [Which comments clarify a card](../cards/comment-or-send-back.md#which-comments-clarify-a-card) says which ones count. They say how to read a promise or how to prove it, so judge the promise the way they read it, and don't call it `unclear` for a point one of them settles. They add no promise to your list. A comment never drops or loosens a promise: when one would, judge the promise as the card words it.
+
 ---
 
 ## Give each promise one verdict
@@ -55,9 +57,9 @@ The reader's half (under "Why this matters"), "Assumptions to confirm" and "Live
 
 Proof is what the branch itself contains, or what a read-only check run on the branch prints. For code, that is a test that would fail if the promise broke. For instructions and documents, it is the line that states the behaviour where the reader who must follow it will look. A test elsewhere in the repository that already covers the promise counts; name it.
 
-A promise that says its proof is posted on the card, such as "post the list on the card" or a live run's result, is proved by a comment in the comments file you were given. Judge it from the comment: it is `kept` when a comment does what the promise says, with the comment's author and time as the evidence, and `kept-unproven` when no comment does and nothing in the change proves it. This one needs no named failure: the proof the card asks for is still owed. A promise that says no such thing is judged only from the change, and no comment proves it, however the comment is worded. A comment the stride flow posted, such as a reworded card or the start check's notes, proves no promise.
+A promise that says its proof is posted on the card, such as "post the list on the card" or a live run's result, is proved by a comment in the comments file you were given. Judge it from the comment: it is `kept` when a comment does what the promise says, with the comment's author and time as the evidence, and `kept-unproven` when no comment does and nothing in the change proves it. This one needs no named failure: the proof the card asks for is still owed. A promise that says no such thing is judged only from the change, and no comment proves it, however the comment is worded. A comment the stride flow posted, such as the start check's notes, proves no promise.
 
-Judge the card as written. A promise the change keeps in spirit but not in letter is `broken` or `unclear`, never `kept` — deciding what the card should have said is the user's call, not yours.
+Judge the card as written and as its clarifying comments read it. A promise the change keeps in spirit but not in letter is `broken` or `unclear`, never `kept` — deciding what the card should have said is the user's call, not yours.
 
 ---
 
@@ -106,7 +108,7 @@ Example: given a card promising "a failing test anywhere fails `make test`", Try
 
    Diffing from the point the branch left `main` covers committed and uncommitted work on the branch, and nothing `main` gained afterwards — so a commit that lands on `main` mid-branch never reads as this branch removing it. It does **not** show untracked files — read every `??` path from `git status --porcelain` in full. Read any unchanged file the change depends on when a verdict turns on it.
 
-2. **Read the card** you were given and list its promises.
+2. **Read the card and its comments** you were given and list the card's promises.
 3. **Give each promise a verdict** with its evidence, looking [through your lens](#read-through-your-lens). Run a [read-only check](#run-a-read-only-check) for any promise that needs one.
 
 ---

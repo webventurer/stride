@@ -1,6 +1,6 @@
 # Card start check reviewer instructions
 
-> The brief for an **independent** reviewer of a card, before any work on it starts. A fresh sub-agent reads this file and judges whether the card's promises are clear, consistent and still worth making — from the card and its comments, the Vision, the current repository and what earlier cards shipped, never from the conversation that planned it. Called from [`/linear:plan-work`](../../plan-work.md) step 12 on a draft before it is filed, and from [`/linear:start`](../../start.md) step 3.
+> The brief for an **independent** reviewer of a card, before any work on it starts. A fresh sub-agent reads this file and judges whether the card's promises are clear, consistent and still worth making — from the card and its comments, the Vision, the current repository and what earlier cards shipped, never from the conversation that planned it. Called from [`/linear:plan-work`](../../plan-work.md) step 12 on a draft before it is filed or a revision before it is saved, and from [`/linear:start`](../../start.md) step 3.
 
 ## Why this file is separate
 
@@ -17,9 +17,9 @@ Answer one question: **can every promise on this card be checked, should it stil
 - **The card** you were given: its title and whole description. **Today:** (older cards: "Where things stand") is where it says what it assumes about the code; check that assumption against the repository. Its promises are exactly the ones the end check reads; follow [Find the promises](card-end-check-reviewer-instructions.md#find-the-promises) in the end check's brief, including what it says makes no promise
 - **`VISION.md`:** the criterion the card's "Serves:" line (older cards: "Why this matters") claims to serve
 - **The current repository:** the code, tests and documents the card's promises concern, read as they are on `origin/main`, which the orchestrator has just fetched: `git show origin/main:<path>` and `git grep <pattern> origin/main`
-- **The card's comments:** every comment in the comments file you were given, whatever its time, in a full check as in a check of changes. A comment headed **Lesson from** another card that overtakes a promise is a `stale` finding, as a commit that overtakes one is. A comment that records a decision the card doesn't carry, such as an `Answer:` to a question or a choice agreed on the card, is a `stale` stop: the card is the deal the end check reads, so `proposed` writes the decision into the card as the comment states it. Stride's own records carry no decision: a check record, which starts `**Card checked**`, a notes comment, which starts `**Late check notes**`, and a rewrite's comment saying what became of each part
+- **The card's comments:** every comment in the comments file you were given, whatever its time, in a full check as in a check of changes. A comment headed **Lesson from** another card that overtakes a promise is a `stale` finding, as a commit that overtakes one is. **Read each promise together with its clarifying comments**: [which comments clarify a card](../cards/comment-or-send-back.md#which-comments-clarify-a-card) says which ones count, such as an `Answer:` to a question or an edge case agreed on the card, and which are stride's own records, such as a check record, which starts `**Card checked**`, or a notes comment, which starts `**Late check notes**`. Don't raise a point a comment already settles, at either level, and never ask for a comment to be written into the card: the builder and the end check read it where it is. A comment that asks for a promise to be added, dropped or changed settles nothing, because a comment can't do that: it is a `stale` stop, naming the promise and the comment
 - **Finished sibling cards**, when you were given a parent epic. List its cards with `uv run .claude/tools/linear_cli.py list-by-parent <epic-UUID>`, using the UUID you were given, read each Done sibling with `uv run .claude/tools/linear_cli.py issue get <id>`, and see what it shipped with `git log origin/main -i --grep=<id>`
-- **What changed since the card's description last changed.** [Why the card start reads what changed](why-card-start-reads-what-changed.md) says why. Use the time you were given when the card was just rewritten into the new shape, because the rewrite reset the description's change time. Otherwise get that time with `uv run .claude/tools/linear_cli.py issue description-changed-at <card-id>`: the last change to the description, or when the card was created if it never changed. A move between columns, a new place in the column or a new link doesn't move it. Then read:
+- **What changed since the card's description last changed.** [Why the card start reads what changed](why-card-start-reads-what-changed.md) says why. Get that time with `uv run .claude/tools/linear_cli.py issue description-changed-at <card-id>`: the last change to the description, or when the card was created if it never changed. A move between columns, a new place in the column or a new link doesn't move it. Then read:
   - **Commits that reached `main` since that time**, whichever card they came from, if any. This lists them by when GitHub received them, not the date each commit carries, so a commit made earlier but pushed or merged later is still read. `/linear:start` has already fetched `main` from GitHub, so you read it as it is there:
 
     ```bash
@@ -71,7 +71,7 @@ For each promise, work out what would prove it at the end — a test, a line, or
 
 Raise an `uncheckable` stop for each of these, judged against what is [inside the repo](#inside-the-repo):
 
-- **A promise whose only proof needs a file from outside the repo.** `proposed` proves it with test files in the repo and moves the run on real files under "Live check" as the person's to run after the merge
+- **A promise whose only proof needs a file from outside the repo.** `proposed` proves it with test files in the repo and makes the run on real files the person's to do after the merge, under "Live check" on a draft and in the clarifying comment on a filed card
 - **A live check the job would run, or any other run the card asks of the job, that needs outside files,** though it makes no promise. `proposed` marks it as the person's to run after the merge
 
 A "Live check" line already marked as the person's to run after the merge is what the rule asks for, so it is no finding.
@@ -80,9 +80,10 @@ A "Live check" line already marked as the person's to run after the merge is wha
 
 When the orchestrator says the card is a draft not yet filed, read it as above, with these differences:
 
-- **It has no card number,** so skip [What changed](#what-you-read) and the card's comments, and run no Linear command for the card itself
+- **It has no card number,** unless it is a revision, so skip [What changed](#what-you-read) and the card's comments, and run no Linear command for the card itself
 - **Read the repository as it is on `main`,** which the orchestrator has just fetched: `git show origin/main:<path>` and `git grep <pattern> origin/main`, `VISION.md` included. When the orchestrator says the Vision has just changed, read `VISION.md` from the working tree instead
 - **Write every `missing` finding's `proposed` as the line that puts the edge case on the card,** because each one is written into the draft, whatever its level
+- **A revision of a card on the board** is a draft too, so everything under [The reader's half](#the-readers-half) applies to it, the labels and the five lines included. You are also given the card's comments file and its number. The revision should already carry what still applies from the comments, so a decision or lesson it leaves out is a `stale` stop, and `proposed` is the line that puts it in. That is the one place a comment is written into a card. Read what changed on `main` since the card's description last changed as [What you read](#what-you-read) sets out
 - **A draft for another project** is judged against that project's `origin/main` when the orchestrator gives its path (`git -C <path>`), with no check of its Vision trace. [The reader's half](#the-readers-half) applies to it as to any draft. What is [inside the repo](#inside-the-repo) then means inside that project's repo. When its code is not on this machine, judge only the wording: the two tests, lines that contradict each other, and the reader's half
 
 ## A check of changes only
@@ -94,11 +95,11 @@ When the orchestrator says to check only what changed since a time, the card as 
 
 A comment on this card or on any sibling card that overtakes a promise is a `stale` finding, as a commit that overtakes one is.
 
-Then read whatever those changes touch. Raise only a finding one of those changes causes; one that would have held at the earlier check stays unraised. Name the commit or comment in `evidence`.
+Then read whatever those changes touch. Raise only a finding one of those changes causes; one that would have held at the earlier check stays unraised, and so does a point a comment settles. Name the commit or comment in `evidence`.
 
 ## The reader's half
 
-Run these three checks on every draft not yet filed, labelled or not, and on a card already filed when it opens with "For the reader". A filed card that doesn't is read as before: it gets no stop for a missing label and none of these checks. [Linear card language](../cards/card-language.md#open-every-card-with-a-part-for-the-reader) sets out the halves. Each fault here is a `contradictory` stop, whether or not a promise is at risk, because the card breaks its own template's rule, and its `proposed` rewords both halves in the same edit:
+Run these three checks on every draft not yet filed, labelled or not, and on a card already filed when it opens with "For the reader". A filed card that doesn't is read as before: it gets no stop for a missing label and none of these checks. [Linear card language](../cards/card-language.md#open-every-card-with-a-part-for-the-reader) sets out the halves. Each fault here is a `contradictory` stop, whether or not a promise is at risk, because the card breaks its own template's rule. On a draft its `proposed` changes both halves in the same edit; on a filed card it says how to read the two halves together:
 
 1. **A promise the builder's half doesn't make.** The reader's **The change:** or **Example:** promises something the builder's half doesn't. `evidence` names both lines. **Serves:**, **Today:** and **The problem:** give context and are not checked this way.
 2. **A "Serves:" line that doesn't match the Vision.** The quote passes when it matches, character for character, `VISION.md` as you are told to read it (on `origin/main`, or the working tree for a first Vision not yet on GitHub), or the line in the card's own `### Vision change` section. A quote matching neither is this fault. A cross-project card's "Vision anchoring deferred" line is exempt. When the quote matches an earlier wording of the same criterion, `proposed` is the current line.
@@ -109,7 +110,7 @@ Run these three checks on every draft not yet filed, labelled or not, and on a c
 A draft not yet filed that breaks the layout gets a `contradictory` stop too:
 
 - **A label missing or out of place.** `**For the reader**` is the description's first line, above `### Why this matters`. `**For the builder**` is the first line after the horizontal rule that ends the reader's half. `proposed` puts the label there.
-- **A reader's half in the old layout.** It lacks any of the five labelled lines: **Serves:**, **Today:**, **The problem:**, **The change:**, **Example:**. `proposed` rewrites it into the five lines, not only adds the labels.
+- **A reader's half in the old layout.** It lacks any of the five labelled lines: **Serves:**, **Today:**, **The problem:**, **The change:**, **Example:**. `proposed` rewrites it into the five lines, not only adds the labels. A missing **Serves:** is no fault on a revision of an old-layout card that names no Vision outcome, as [rewrite an old card](../cards/rewrite-old-card.md) sets out.
 
 ## The seven kinds of finding
 
@@ -119,13 +120,13 @@ A draft not yet filed that breaks the layout gets a `contradictory` stop too:
 | `uncheckable` | A promise fails test 1 — a vague quality such as "works well" or "is robust", a process line, a risk rating — or fails test 2 while being true or false whatever the change does — an opinion, a guess, a fact about today. Also a claim only a run against a real service could show, such as "the API accepts this filter", that sits outside "Live check". Also the two outside-the-repo cases under [Prove it](#prove-it) | Which test the line fails, and why. For a claim only a real run can prove, `proposed` moves it under "Live check". For a file from outside the repo, the file and the line that needs it |
 | `contradictory` | Two promises cannot both hold, or the current repository already makes a promise impossible | Both lines, or the promise and the file and line that rules it out |
 | `missing` | The current repository plainly has an edge case on the card's path that the card does not mention | The file and line where the edge case lives, and the situation that triggers it |
-| `stale` | A promise or the Vision trace no longer fits, given what a finished sibling card shipped, a commit that reached `main` since the card's description last changed, or a comment on an open sibling card since then. Also a comment on the card that records a decision the card doesn't carry | The sibling, commit or comment, what it changed, and why the promise no longer fits |
+| `stale` | A promise or the Vision trace no longer fits, given what a finished sibling card shipped, a commit that reached `main` since the card's description last changed, or a comment on an open sibling card since then. Also a comment on the card that asks for a promise to be added, dropped or changed, and, on a revision, a comment whose decision it leaves out | The sibling, commit or comment, what it changed, and why the promise no longer fits |
 | `mechanism` | A promise fails test 2 by describing something the change does: it is met by making a particular edit or using a particular mechanism, whether or not the result it serves holds — "move the retry logic into its own file", "add a page from the template", "use a lock" | The promise, and why the edit landing would read as kept even if the result failed |
 | `long` | A story or bug description plainly runs past the 6,000-character aim its [story](../cards/templates/story.md) or [bug](../cards/templates/bug.md) template sets. Write at most one `long` line | What makes the card long, such as the lines that repeat each other |
 
 Only promises about a result on `main` count towards `done`: a "What we won't do" line, a "How to test it" line and the "Live check" neither count nor stop a `done` finding, because each is true or untestable on `main` before any work. A card with no promise about a result on `main` gets no `done` finding. A card that is only partly done gets no `done` finding either: report each promise that no longer fits as `stale`.
 
-Every other finding proposes new wording for the card in `proposed`: a rewritten line that can be shown kept or broken, or the line to add or remove. A `done` finding's `proposed` is the words "cancel the card". The orchestrator applies or rewords the others; your wording is a starting point, not a decision.
+Every other finding proposes wording in `proposed`. On a draft it is the new line: one that can be shown kept or broken, or the line to add or remove. On a filed card, whose text stays as it is, it is the comment that says how to read or prove the promise, or, when no comment can settle it, what has to change about the promise. A `done` finding's `proposed` is the words "cancel the card". The orchestrator uses or rewords the others; your wording is a starting point, not a decision.
 
 <mark>**A finding without evidence is not a finding.**</mark> "Could be clearer" is not uncheckable; "the history is reliable" is, because nothing in the finished work could show it false. When you cannot name the evidence, say nothing.
 
@@ -159,8 +160,8 @@ The level says what `/linear:start` does with the finding:
 
 | Level | What happens |
 |:------|:-------------|
-| `stop` | The card is reworded before work starts, and each change is recorded in a comment on the card |
-| `note` | Work starts. The finding is left on the card as a comment, and the card's wording stays as it is |
+| `stop` | It is settled before work starts, and the card's text stays as it is: a [clarifying comment](../cards/comment-or-send-back.md) when every promise still asks what it asked, otherwise the card goes back to planning. A draft is rewritten instead |
+| `note` | Work starts. The finding is left on the card as a comment |
 
 Ask one question: **if work started on the card as written, would the builder have to guess what done means, or would the end check be unable to give a promise a verdict that means anything?** Yes is `stop`. No is `note`.
 
@@ -170,13 +171,13 @@ Two cases are `stop` whatever the answer, because the job would be refused when 
 |:--------|:------|
 | `uncheckable` | Always `stop`: the end check would return `unclear` on it, after the code is written, or the job would be refused the outside file |
 | `contradictory` | Always `stop`: the builder would have to choose which promise to break |
-| `done` | Always `stop`: the card is cancelled when all three reviewers report it, and is reworded or built as it stands when they don't, so write it only when you are sure |
-| `stale` | `stop` when a promise no longer fits. `note` when only the Vision trace no longer fits, because `/linear:finish` judges the trace again before merge |
+| `done` | Always `stop`: the card is cancelled when all three reviewers report it, and is built as it stands or sent back when they don't, so write it only when you are sure |
+| `stale` | `stop` when a promise no longer fits, when a comment asks for a promise to be added, dropped or changed, or when a revision leaves out a decision or lesson from its comments. `note` when only the Vision trace no longer fits, because `/linear:finish` judges the trace again before merge |
 | `missing` | `note`, unless how the edge case is handled decides whether a stated promise is kept; then `stop`, and name that promise in `evidence` |
 | `mechanism` | `note` when the card states elsewhere the result the edit serves, naming that line in `evidence`. `stop` when the edit is the only statement of that result |
 | `long` | Always `note`: length is an aim, and every decision and exclusion on the card comes before it |
 
-<mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases and a fault under [The reader's half](#the-readers-half).</mark>
+<mark>**A note never stops the run.** When you cannot name the promise a finding puts at risk, it is a note, apart from those two cases and a fault under [The reader's half](#the-readers-half), or a comment the `stale` row makes a stop.</mark>
 
 In a late round, such as a check on a resumed job, the orchestrator sorts the findings by a [stop rule](late-round-stop-rule.md), and a `stop` it doesn't stop becomes a note. You aren't given the rule: read the whole card, and report and level every finding as above.
 
@@ -204,7 +205,7 @@ Rules for the file:
 - Do not change the branch, the working tree, the index or the stash list: no `git checkout`, `git switch`, `git stash` or `git reset`, and no other command that changes them, such as `git restore`, `git clean`, `git merge`, `git rebase`, `git cherry-pick`, `git apply` or `git pull`. Read the base version of a file with `git show $(git merge-base origin/main HEAD):<file>` instead
 - Do not propose new scope; a `missing` finding names an edge case on the card's own path, never a feature
 - Do not raise a finding you cannot pin to evidence
-- Do not raise a `stop` you cannot tie to a promise the builder would have to guess at or the end check could not judge, apart from a run the card asks of the job that needs a file from outside the repo, or for a fault under [The reader's half](#the-readers-half)
+- Do not raise a `stop` you cannot tie to a promise the builder would have to guess at or the end check could not judge, apart from a run the card asks of the job that needs a file from outside the repo, or for a fault under [The reader's half](#the-readers-half), or for a comment the `stale` row makes a stop
 
 ## The governing principle
 

@@ -36,9 +36,9 @@ The reader's half is for the person who decides what goes in Todo. The rules for
 - It promises nothing the builder's half doesn't also promise. **The change:** and **Example:** are the lines that promise, and the start check stops a card whose promise has nothing behind it in the builder's half. **Serves:**, **Today:** and **The problem:** give context and need no counterpart.
 - **Today:** holds what happens now, including any fact the builder can't find in the code, such as something seen in another project. There is no "Where things stand" section.
 
-Whoever rewords one half of a card rewords both halves in the same edit: the start check when it fixes a stop, the end check when it rewords a card itself, a lesson carried from another card, and the user's own approved wording. A reword of "What we'll do" that leaves **The change:** describing the old behaviour is refused.
+Only [`/linear:plan-work`](../../plan-work.md) writes a card's title or description, for a new card and for one it revises. It changes both halves in the same edit: a reword of "What we'll do" that leaves **The change:** describing the old behaviour is refused. Every other step [comments or sends the card back](comment-or-send-back.md).
 
-A draft not yet filed is never excused: the rules above apply to it whether or not it carries the labels. A card already filed that doesn't open with "For the reader" is judged as it is today: the rules above don't apply to it. `/linear:start` rewrites it into the new shape when it starts the card, as [rewrite an old card](rewrite-old-card.md) sets out, and nothing else rewrites it.
+A draft not yet filed is never excused: the rules above apply to it whether or not it carries the labels, and a revision of a card on the board counts as a draft. A card already filed that doesn't open with "For the reader" is judged as it is today: the rules above don't apply to it. `/linear:plan-work WB-123` moves it into the new layout, as [rewrite an old card](rewrite-old-card.md) sets out, and nothing else rewrites it. `/linear:start` doesn't start a story or bug still in the old layout.
 
 ## Explain the solution before the implementation
 

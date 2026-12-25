@@ -193,7 +193,7 @@ describe("a /parallel-sessions job running a stride card", () => {
         "release its slot at once",
         "An idle notice releases nothing",
         "exited, waiting to be resumed",
-        "a job already marked merged, failed or canceled keeps that state",
+        "a job already marked merged, failed, canceled or sent back to planning keeps that state",
         "tells it to claim a slot before it carries on",
         "resume an exited job only when `slots.py status` shows a free slot",
         "give the go to a card whose job holds a slot",
@@ -439,7 +439,7 @@ describe("an unattended run through Todo", () => {
     ok(
       inOrder(todoRun, [
         "## A card leaving its slot starts a fill",
-        "merges, ends Canceled, fails, stops on a question, or is released while held",
+        "merges, ends Canceled, fails, is sent back to planning, stops on a question, or is released while held",
         "without waiting for the rest",
         "`parallel-sessions` minus the cards still running",
       ]),

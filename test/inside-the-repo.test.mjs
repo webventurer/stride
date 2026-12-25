@@ -101,8 +101,8 @@ describe("a card's checks stay inside the repo", () => {
   });
 
   it("keeps the start check from asking the user to move a run", () => {
-    holds(section(start, "9. **Stops**", "10. **Post the check record,**"), [
-      "changes how a promise is proved, not what the card is for",
+    holds(section(start, "8. **Stops**", "9. **Post the check record.**"), [
+      "changes how a promise is proved, not what it promises",
     ]);
   });
 

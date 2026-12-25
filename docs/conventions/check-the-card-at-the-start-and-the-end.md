@@ -7,7 +7,7 @@
 Think of it like homework. The agent puts it this way:
 
 - The card is the homework question. It says what the work has to do.
-- The start check happens before any work. Three helpers read the question at once, each looking a different way, and make sure it's clear enough to answer. If a bit is vague, the question gets reworded first. They do this when the question is written, and look again at the start only if something has changed since.
+- The start check happens before any work. Three helpers read the question at once, each looking a different way, and make sure it's clear enough to answer. They do this when the question is written, and a vague bit is reworded then. They look again at the start only if something has changed since. By then the question stays as it is: a note beside it says how to read a vague bit, and a question that can't be answered goes back to be written again.
 - The end check happens after the work is done. Three markers read the answer and say where it misses what the question asked.
 - Then I go through what the markers said. If a marker is right, I fix the work. If I think a marker is wrong, I write "Not acted on" next to it, with my reason.
 
@@ -43,10 +43,10 @@ The tempting repair is the dangerous one. When code and card disagree, rewriting
 
 ### At the start
 
-- **When it runs.** `/linear:plan-work` runs it on a draft before the card is filed. `/linear:start` runs it again right after the Vision check, before a branch exists or any code is written — for each card as it is started, never for a whole epic at once, so a later card is checked against what the earlier ones actually shipped
-- **How much it checks.** Each completed check leaves a record on the card: when `main` was read and which wording passed. At the start, a card whose record still matches its wording is checked only against what changed since: commits on `main` and comments on the card and its sibling cards. With nothing changed, no reviewer runs. A card with no record, or reworded since, is checked in full
-- **Who checks.** Three fresh reviewers at once, each through its own lens — Promise by promise, Try to break it and Prove it — reading the card, `VISION.md`, the current code and, for a card in an epic, what its finished sibling cards shipped and what changed since the card was written; never the conversation that planned it. Their findings are read as one list
-- **What it reports.** Only problems, each naming the card's line and proposing new wording
+- **When it runs.** `/linear:plan-work` runs it on a draft before the card is filed, and on a revision before it is saved. `/linear:start` runs it again right after the Vision check, before a branch exists or any code is written — for each card as it is started, never for a whole epic at once, so a later card is checked against what the earlier ones actually shipped
+- **How much it checks.** Each completed check leaves a record on the card: when `main` was read and which wording passed. At the start, a card whose record still matches its wording is checked only against what changed since: commits on `main` and comments on the card and its sibling cards. With nothing changed, no reviewer runs. A card with no record, or whose text has changed since, is checked in full
+- **Who checks.** Three fresh reviewers at once, each through its own lens — Promise by promise, Try to break it and Prove it — reading the card with its comments, `VISION.md`, the current code and, for a card in an epic, what its finished sibling cards shipped and what changed since the card was written; never the conversation that planned it. Their findings are read as one list
+- **What it reports.** Only problems, each naming the card's line and proposing how to settle it. A point a comment on the card already settles isn't raised again
 
 | Finding | Meaning | A stop when |
 |:--------|:--------|:-------------------|
@@ -58,44 +58,47 @@ The tempting repair is the dangerous one. When code and card disagree, rewriting
 | **Done** | Everything the card promises already holds on `main` | Always. When all three reviewers agree, the card is cancelled |
 | **Long** | The description runs past its template's length | Never |
 
-Each finding is a **stop** or a **note**. A stop is a promise the builder would have to guess at, or that the end check couldn't judge; anything else is a note. The check is the agent reviewing its own card, so the agent fixes what it finds and carries on.
+Each finding is a **stop** or a **note**. A stop is a promise the builder would have to guess at, or that the end check couldn't judge; anything else is a note. A draft's stops are fixed in the draft. On a card already filed, the agent settles what it finds without touching the card's text:
 
 - **No findings:** work starts without a prompt
 - **Notes only:** they're posted in the check record on the card and work starts, in both modes
-- **Any stop:** before a branch exists, the agent rewords the card so each promise can be built and judged, lists every change and the notes in the check record, and work starts, in both modes. It asks the user only when a fix would change what the card is for — its purpose or scope, not its wording
+- **A stop that leaves every promise asking what it asked:** the agent adds a line to the check record saying how to read or prove the promise, and work starts, in both modes
+- **A stop that means a promise can't be kept, or has to be added, dropped or changed:** the card [goes back to planning](#only-planning-changes-the-card), in both modes, before a branch exists
 
 The start check feeds the end check. Every promise that survives it can be shown kept or broken, so the verdicts at the end mean something: a kept promise has proof, or nothing about it could fail unseen, and a broken one has a real scenario.
 
 ### At the end
 
-- **When it runs.** `/linear:start` runs the check after validation and the simplification review, before it opens the pull request. `/linear:finish` runs it again before merging when the card's own change or its wording has moved since the last passing check, so a fix pushed or a promise changed after the check is checked too. The card's own change is what differs between the branch and the point it last left `main`: pulling in other cards' work without a clash leaves it as it was, while a clash with the card's change is checked again. Whether the card works alongside that other work is left to the project's build and tests
-- **When a later change skips it.** A change that touches no promise on the card and changes no behaviour merges without a new check. Only `VISION.md`, `README.md` and pages under `docs/` that no promise rests on can count, and card lines reworded to ask the same thing. Code, tests, config, agent instructions and any case in doubt are checked again. The pull request says what changed and why no new check ran
-- **Who checks.** Three fresh reviewers at once, each seeing only the card, its comments and the change — never the author's reasoning, the plan or the conversation. The comments count only as proof of a promise that says its proof is posted on the card. Each promise takes the worst verdict any of them gives.
+- **When it runs.** `/linear:start` runs the check after validation and the simplification review, before it opens the pull request. `/linear:finish` runs it again before merging when the card's own change, its wording or the comments that clarify it have moved since the last passing check, so a fix pushed or a promise clarified after the check is checked too. The card's own change is what differs between the branch and the point it last left `main`: pulling in other cards' work without a clash leaves it as it was, while a clash with the card's change is checked again. Whether the card works alongside that other work is left to the project's build and tests
+- **When a later change skips it.** A change that touches no promise on the card and changes no behaviour merges without a new check. Only `VISION.md`, `README.md` and pages under `docs/` that no promise rests on can count, card lines reworded to ask the same thing, and a comment that says nothing about how to read or prove a promise. Code, tests, config, agent instructions and any case in doubt are checked again. The pull request says what changed and why no new check ran
+- **Who checks.** Three fresh reviewers at once, each seeing only the card, its comments and the change — never the author's reasoning, the plan or the conversation. A comment says how to read a promise, and counts as proof only of a promise that says its proof is posted on the card. Each promise takes the worst verdict any of them gives.
 - **What it returns.** Every promise on the card — each expected outcome, edge case, constraint and test scenario — with one verdict
-- **Where the result lives.** The pull request carries the verdict table, one row per promise, with a record of the card's own change and a fingerprint of the card wording that were checked
+- **Where the result lives.** The pull request carries the verdict table, one row per promise, with a record of the card's own change and a fingerprint of the card wording, its clarifying comments included, that were checked
 
 | Verdict | Meaning | What happens |
 |:--------|:--------|:-------------|
 | **Kept** | The change does it, and a named test, line or read-only check proves it, or the reviewer could name no failure that would go unseen without proof | Nothing |
 | **Kept, unproven** | The change appears to do it, nothing proves it, and the reviewer names what would go wrong unseen. Proof the card asks to have posted on it needs no named failure until it's posted | The author adds the proof |
-| **Broken** | A concrete scenario shows the change does not do it | The author fixes the code |
-| **Unclear** | The card's wording cannot be checked, or contradicts itself | Stop and ask the user |
+| **Broken** | A concrete scenario shows the change does not do it | The author fixes the code. When no fix can keep the promise, the card goes back to planning |
+| **Unclear** | The card's wording cannot be checked, or contradicts itself | A comment settles how to read it, or the card goes back to planning |
 
-The check runs once. The author checks each finding against the branch and fixes the ones that hold, without asking, in unattended mode too. The pull request records each fix, and each finding that did not hold with the reason, so the user's review is the second look. A card that makes no checkable promise stops the run rather than passing silently.
+The check runs once. The author checks each finding against the branch and fixes the ones that hold, without asking, in unattended mode too. The pull request records each fix, and each finding that did not hold with the reason, so the user's review is the second look. A card that makes no checkable promise goes back to planning rather than passing silently.
 
-### Never quietly rewrite the card
+### Only planning changes the card
 
-- The agent never edits a card to make a verdict go away. At the start, before any code exists, it rewords weak promises in the open, recorded in a comment on the card; a reworded promise then cannot hide a broken one, because nothing has been built against it yet
-- When the card looks wrong at the end, the run stops and asks the user in four labelled parts: Context, The gap, The question and My answer. The user decides whether to fix the code or change the card, in interactive and unattended mode alike
-- Two kinds of change go ahead without stopping, with a comment on the card. Tidied wording describes what `main` already does before this card and drops nothing the card asks for. A settled edge case keeps the intent of a decision the user has already made, and the run also lists it in its final report
-- A changed card gets a comment on the card saying what changed, why, and either that the user said yes, that it only tidies the wording, or which of the user's decisions it settles an edge case of. The check then runs again against the new wording, as a [late round](#late-rounds)
+Once a card has been planned, only `/linear:plan-work` changes its title or description. Both checks, the builder, a lesson from another card and a batch's coordinator do one of two things instead, in interactive and unattended mode alike:
+
+- **Comment,** when every promise still asks what it asked. That covers clearer wording, an edge case of a decision the user has already made, a lesson, and how a promise is proved. The builder and every later check read the comment with the promise. One added during or after the end check runs the check again, as a [late round](#late-rounds)
+- **Send the card back to planning,** when a promise can't be kept, or has to be added, dropped or changed. The card moves to Backlog with its text unchanged and one comment in four labelled parts: Context, The gap, The question and My answer. Nothing merges for it, and other cards carry on. `/linear:plan-work WB-123` then revises the card, and shows you a revision that changes what the card does before saving it
+
+A comment never drops or loosens a promise, so it can't hide a broken one.
 
 ### Late rounds
 
 Once work on a card has started, checking it again can find a smaller edge case every time. So before a late round, the agent writes one sentence saying what would break the card's main promise, taken from the card's "The change:" line. This is the stop rule, and it isn't changed once the findings are read.
 
-- **Which rounds are late.** The start check run again on a resumed job, the end check run again after a rewording, and a fresh end check before merge that follows an earlier one. Each applies once the card's branch holds work. A first check is never late, and a card with no "The change:" line is judged as before
-- **What stops.** A finding the stop rule names, and a promise it rests on that can't be judged. So do a check reaching outside the repo, a card all three reviewers find already done, a decision in a comment that the card doesn't carry, and a reviewer that returns nothing
+- **Which rounds are late.** The start check run again on a resumed job, the end check run again after a clarifying comment, and a fresh end check before merge that follows an earlier one. Each applies once the card's branch holds work. A first check is never late, and a card with no "The change:" line is judged as before
+- **What stops.** A finding the stop rule names, and a promise it rests on that can't be judged. So do a check reaching outside the repo, a card all three reviewers find already done, a comment that asks for a promise to be added, dropped or changed, and a reviewer that returns nothing
 - **Everything else is a note.** It is listed on the card and in the check's record, changes neither the card nor the code, and starts no new round. In the pull request's table it reads `Note`, which passes; `Not acted on` still means the finding did not hold
 
 For a card promising that exported slides keep every picture, the stop rule is "a picture is lost and the check doesn't list it". A lost picture is fixed. A duplicate picture gets a note.
@@ -153,7 +156,7 @@ Vision trace: verified
 
 - `/linear:quick` work, which has no card until after it merges
 - Discovery spikes whose purpose is to learn what the result should be — there is nothing to keep yet
-- As a substitute for writing a good card. The start check fixes weak wording; deciding what the card is for stays with the user
+- As a substitute for writing a good card. The start check settles how to read weak wording; deciding what the card is for stays with the user
 
 ## Related conventions
 

@@ -70,7 +70,7 @@ describe("moves the needle", () => {
     const carry = read(".claude/commands/linear/reference/cards/carry-lessons.md");
     const evolve = read(".claude/skills/vision-evolve/SKILL.md");
 
-    ok(carry.includes("no card in Todo is reworded for it"));
+    ok(carry.includes("every lesson is commented on each card it applies to"));
     for (const path of [
       ".claude/commands/linear/reference/cards/carry-lessons.md",
       ".claude/commands/linear/reference/shared-rules/output-focus.md",

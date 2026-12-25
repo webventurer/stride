@@ -1,8 +1,8 @@
 # Moves the needle
 
-> **What this is**: the one judgement stride uses to decide whether something learned from the work is worth acting on. [`/linear:plan-work`](../../plan-work.md) asks it before filing a card, [carry lessons](../cards/carry-lessons.md) asks it before rewording a card in Todo or asking a card a question, and [`/vision-evolve`](../../../../skills/vision-evolve/SKILL.md) asks it before adding a line to the Vision.
+> **What this is**: the one judgement stride uses to decide whether something learned from the work is worth acting on. [`/linear:plan-work`](../../plan-work.md) asks it before filing a card, [carry lessons](../cards/carry-lessons.md) asks it to tell a one-off lesson from one that matters in its report, and [`/vision-evolve`](../../../../skills/vision-evolve/SKILL.md) asks it before adding a line to the Vision.
 
-Acting on a learning always costs the person running stride some attention: a card to read and judge, a card in Todo that changed under them, a Vision line to keep true. The judgement is whether the learning earns that attention.
+Acting on a learning always costs the person running stride some attention: a card to read and judge, a lesson in the report to weigh up, a Vision line to keep true. The judgement is whether the learning earns that attention.
 
 ## A learning that recurs and points to a better way of working earns action
 

@@ -820,6 +820,7 @@ def min_backlog_sort_order(project_id: str) -> float | None:
 def list_todo_cards(project: str) -> list[dict]:
     fields = (
         "id identifier title description priority sortOrder "
+        "labels { nodes { name } } state { name } "
         f"parent {{ identifier }} {BLOCKER_FIELDS}"
     )
     query = (

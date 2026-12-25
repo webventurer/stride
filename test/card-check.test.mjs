@@ -72,7 +72,7 @@ describe("card check", () => {
     ok(brief.includes("Do not suggest new wording for the card"));
   });
 
-  it("never rewrites the card without the user's sign-off", () => {
+  it("never edits the card, and sends it back when a promise can't be kept", () => {
     const check = read(
       ".claude/commands/linear/reference/reviews/card-end-check.md",
     );
@@ -80,27 +80,23 @@ describe("card check", () => {
     ok(check.includes("Never edit the card to make a verdict pass"));
     ok(
       check.includes(
-        "No card changes silently, in unattended mode too: a change to what the card does waits for the user's yes",
+        "Its text stays as it is, in both modes",
       ),
     );
-    ok(check.includes("that the user signed off"));
+    ok(check.includes("comment-or-send-back.md#sending-a-card-back"));
     ok(check.includes("reference/reviews/card-end-check-reviewer-instructions.md"));
   });
 
-  it("fixes the card itself when the fix leaves behaviour as it is on main", () => {
+  it("clarifies the card in a comment when every promise still asks what it asked", () => {
     const check = read(
       ".claude/commands/linear/reference/reviews/card-end-check.md",
     );
 
-    ok(check.includes("Today means `main` before this card"));
+    ok(check.includes("### When every promise still asks what it asked"));
+    ok(check.includes("so the record covers the comment"));
     ok(
       check.includes(
-        "that it leaves behaviour as it is on `main` and keeps every ask",
-      ),
-    );
-    ok(
-      check.includes(
-        "A fix that changes what the card is for, its purpose or scope, still stops for the user",
+        "A promise the change breaks is never settled by a comment",
       ),
     );
   });
@@ -245,8 +241,8 @@ describe("card check", () => {
     );
     ok(
       inOrder(check, [
-        "linear_cli.py comment save",
         "git hash-object -w --stdin",
+        "linear_cli.py comment save",
         "## A behaviour-neutral change needs no fresh check",
         ".claude/tools/late_change.sh <checked-change> <promised-path>",
         "git cat-file -p <checked-card>",
@@ -288,7 +284,7 @@ describe("card check", () => {
     );
     ok(
       brief.includes(
-        "A comment the stride flow posted, such as a reworded card or the start check's notes, proves no promise",
+        "A comment the stride flow posted, such as the start check's notes, proves no promise",
       ),
     );
     ok(convention.includes("seeing only the card, its comments and the change"));
@@ -328,7 +324,7 @@ describe("card check", () => {
       inOrder(convention, [
         "### At the start",
         "### At the end",
-        "### Never quietly rewrite the card",
+        "### Only planning changes the card",
       ]),
     );
     for (const finding of [
@@ -383,7 +379,7 @@ describe("a late round", () => {
       "`unclear`, `uncheckable` or `contradictory`",
       "outside the repo",
       "`done` finding from all three reviewers",
-      "decision recorded in a comment that the card doesn't carry",
+      "comment that asks for a promise to be added, dropped or changed",
       "empty verdicts file",
     ]) {
       ok(section.includes(phrase), phrase);
@@ -432,7 +428,7 @@ describe("a late round", () => {
     const start = read(".claude/commands/linear/start.md");
     const done = start
       .split("\n")
-      .find((line) => line.startsWith("5. **Already done**"));
+      .find((line) => line.startsWith("4. **Already done**"));
 
     ok(done.includes("leaving out `--findings` outside a late round"));
   });
@@ -480,33 +476,19 @@ describe("carrying a merged card's lesson to Todo", () => {
     );
   });
 
-  it("rewords with old and new lines, asks on purpose, and says when there's nothing", () => {
+  it("comments without rewording or asking, and says when there's nothing", () => {
     const brief = read(".claude/commands/linear/reference/cards/carry-lessons.md");
     const unattended = read(".claude/commands/linear/reference/shared-rules/unattended.md");
 
-    ok(brief.includes("Old line:"));
-    ok(brief.includes("New line:"));
+    ok(!brief.includes("Old line:"));
+    ok(brief.includes("Post no question of your own about a lesson"));
     ok(brief.includes("no lesson for cards to come"));
-    ok(
-      brief.includes(
-        "A run through Todo leaves only that card out of its later batches",
-      ),
-    );
     ok(unattended.includes("A lesson question open on a card started by name"));
     ok(unattended.includes("A run through Todo doesn't stop for it"));
-    ok(
-      brief.includes(
-        "A card started by name stops there, before the next card starts",
-      ),
-    );
     ok(brief.includes("a card with no check record is read from the pull request alone"));
     ok(brief.includes("whose verdict is Fixed, Not acted on or Note, as one rule"));
     ok(brief.includes('cards-to-come <issue-id> --project "<project>"'));
-    ok(
-      brief.includes(
-        "never adds or removes a card, or moves one between columns",
-      ),
-    );
+    ok(brief.includes("never adds or removes a card"));
   });
 
   it("keeps a card with an open lesson question from being built", () => {
@@ -514,7 +496,7 @@ describe("carrying a merged card's lesson to Todo", () => {
     const brief = read(".claude/commands/linear/reference/cards/carry-lessons.md");
     const focus = read(".claude/commands/linear/reference/shared-rules/output-focus.md");
 
-    ok(brief.includes("**Lesson question from <merged card>**"));
+    ok(brief.includes("still waits for its answer"));
     ok(
       start.includes(
         "no later comment starts `Answer:`, stop before anything else",
@@ -602,7 +584,7 @@ describe("card start check", () => {
     );
   });
 
-  it("fixes its own findings and asks only about the card's purpose", () => {
+  it("settles its own findings and sends back a card whose promise can't be kept", () => {
     const start = read(".claude/commands/linear/start.md");
     const brief = read(
       ".claude/commands/linear/reference/reviews/card-start-check-reviewer-instructions.md",
@@ -615,13 +597,13 @@ describe("card start check", () => {
     );
     ok(
       start.includes(
-        "**Stops** — fix them yourself before any branch exists, in both modes",
+        "**Stops** — settle them yourself before any branch exists, in both modes",
       ),
     );
-    ok(start.includes("lists each change"));
+    ok(start.includes("the card's text stays as it is"));
     ok(
       start.includes(
-        "Ask the user only when a fix would change what the card is for",
+        "That ends the run in both modes: no branch, no pull request and no check record",
       ),
     );
     ok(brief.includes("you report, the orchestrator acts"));

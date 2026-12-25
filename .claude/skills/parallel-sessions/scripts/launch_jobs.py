@@ -42,7 +42,7 @@ from slots import (
 
 DEFAULT_POLL_SECONDS = 15
 DEFAULT_RESUME_TRIES = 5
-FINAL_STATES = ("merged", "canceled", "failed")
+FINAL_STATES = ("merged", "canceled", "sent back to planning", "failed")
 DEFAULT_RESUME_WAIT_SECONDS = 300
 WAIT_GROWTH = 3
 CONNECTION_MESSAGES = ("Can't reach the API server", "Unable to connect to API")

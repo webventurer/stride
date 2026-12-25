@@ -37,7 +37,7 @@ Five steps, in order. The first three are conversation, and the work they do is 
 
 ### 1. Shape the cards in conversation
 
-Talk the work through with Claude until you know what you want, then file the cards with [`/linear:plan-work`](/skills/linear). Keep going back and forth: each answer you give changes what the cards say, and every change goes onto the card the same turn, so the cards stay the one record of what was decided.
+Talk the work through with Claude until you know what you want, then file the cards with [`/linear:plan-work`](/skills/linear). Keep going back and forth: each answer you give changes what the cards say, and every change goes onto the card the same turn, with `/linear:plan-work` and the card's number, so the cards stay the one record of what was decided. Once the run starts, nothing else changes a card's text.
 
 ### 2. Hear the plan explained back
 

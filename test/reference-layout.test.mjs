@@ -15,6 +15,7 @@ const LAYOUT = {
   cards: [
     "card-language",
     "carry-lessons",
+    "comment-or-send-back",
     "epic-planning",
     "rewrite-old-card",
   ],

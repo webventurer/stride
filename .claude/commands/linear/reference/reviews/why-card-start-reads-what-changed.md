@@ -9,10 +9,10 @@ A card is written before the work around it happens. Cards in an epic are often 
 So every card start begins with the agile loop:
 
 1. **Find out where you are.** Read what changed since the card's description last changed: commits that reached `main`, and comments on the epic's open sibling cards.
-2. **Adjust your understanding.** Any promise the change has overtaken is a `stale` finding, naming the change and proposing new wording.
-3. **Take the small step.** Build the card as it now reads.
+2. **Adjust your understanding.** Any promise the change has overtaken is a `stale` finding, naming the change. It is settled by a comment when every promise still asks what it asked, and otherwise the card [goes back to planning](../cards/comment-or-send-back.md).
+3. **Take the small step.** Build the card as it now reads, with its comments.
 4. **Repeat.** The next card starts the same way, with this one's work as part of the ground it reads.
 
 ## An example
 
-Say a story in an epic has the coordinator write a set of hidden tests. While the story waits and a sibling card is still open, a pattern doc lands on `main` that has a fresh writer session write them instead, so the coordinator never reads them. A start check that reads only finished siblings can't see that doc. One that reads what reached `main` since the card's description last changed finds it, and the card is reworded before anyone builds the old plan.
+Say a story in an epic has the coordinator write a set of hidden tests. While the story waits and a sibling card is still open, a pattern doc lands on `main` that has a fresh writer session write them instead, so the coordinator never reads them. A start check that reads only finished siblings can't see that doc. One that reads what reached `main` since the card's description last changed finds it, and the card goes back to planning before anyone builds the old plan.

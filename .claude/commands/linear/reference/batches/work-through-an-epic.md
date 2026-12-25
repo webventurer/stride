@@ -21,7 +21,7 @@ Follow its answer:
 - **`blocked`** — show each sub-issue's reason and stop, starting nothing. Ending an unattended run, it opens the final report below
 - **`empty`** — say no sub-issue of the epic is in Todo and stop. Ending an unattended run, it opens the final report below
 
-`linear_cli.py next-batch --project "<project>" --epic "<epic-identifier>"` shows every sub-issue it looked at and why each one is out.
+`linear_cli.py next-batch --project "<project>" --epic "<epic-identifier>"` shows every sub-issue it looked at and why each one is out. A sub-issue still in the old layout is out until `/linear:plan-work <card>` has revised it.
 
 On `main`, E1 to E4 are not entered in either mode. On any other branch, work the sub-issues one at a time, as E1 to E4 say.
 
@@ -33,12 +33,13 @@ The run is the [Todo run](todo-run.md), with each fill asking stride about the e
 uv run .claude/tools/linear_cli.py start-choice --project "<project>" --branch main --epic "<epic-identifier>" --started <card> --started <card>
 ```
 
-It ends when no card is running and `start-choice` says `blocked` or `empty`: no card of the epic left in Todo can start. A card outside the epic is never started, and a blocker outside the epic is never started either, so a card it blocks waits. Held cards, failed cards, held questions and lessons are handled as the Todo run sets them out.
+It ends when no card is running and `start-choice` says `blocked` or `empty`: no card of the epic left in Todo can start. A card outside the epic is never started, and a blocker outside the epic is never started either, so a card it blocks waits. Held cards, failed cards, cards sent back to planning, held questions and lessons are handled as the Todo run sets them out.
 
 The run's last message lists the epic's cards that were in Todo when it began:
 
 - **Done:** each card that merged.
 - **Canceled:** each card that ended in Canceled because its work was already done, with the reason its comment gives.
+- **Sent back:** each card sent back to planning, with what can't be kept and the command to run, `/linear:plan-work <card>`.
 - **Failed:** each card that failed, with the check that failed or the decision it needs.
 - **Waiting:** each card still in Todo that isn't listed as failed, with the reason `start-choice` gave, and each card still held at merge time, with its pull request and what it waits for.
 
@@ -74,6 +75,11 @@ The call is idempotent. If it fails (older API, missing key), fall back to a one
 ## E2. Work the next unfinished sub-issue
 
 Pick the first sub-issue that isn't already `In Review` or `Done`. Run the full per-story flow — `/linear:start` steps 1–19 — for that sub-issue: branch, implement, validate, PR, status → In Review, terminal review. Sub-issues already In Review or Done are skipped (named in the disclosure, not re-worked).
+
+Two more are passed over, and the next one is worked instead:
+
+- **One still in the old layout,** which `/linear:start` step 1 doesn't start. Name it with the command to run first, `/linear:plan-work <SUB-X>`
+- **One [sent back to planning](../cards/comment-or-send-back.md#sending-a-card-back) in this run,** now in Backlog. It is not a hard stop: the other sub-issues carry on, and the run's last message lists it with the same command
 
 ## E3. Stop at the PR — every time
 

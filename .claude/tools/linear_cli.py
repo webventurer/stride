@@ -27,7 +27,8 @@ from card_check_record import (  # noqa: E402
     main_commits_since,
     record_body,
 )
-from card_comments import comments_text  # noqa: E402
+from card_comments import card_wording, comments_text  # noqa: E402
+from card_revision import revision_refusal  # noqa: E402
 from cards_to_come import cards_to_come, epic_id  # noqa: E402
 from hand_work import files_in_hand, main_folder  # noqa: E402
 from legacy import (  # noqa: E402
@@ -65,6 +66,7 @@ from linear import (  # noqa: E402
     milestone_open_issues,
     min_backlog_sort_order,
     parallel_session_limit,
+    project_config,
     project_content,
     provision_labels,
     provision_states,
@@ -298,7 +300,14 @@ def list_considered_todo_cards(
     ordered = cards_in_work_order(list_todo_cards(project))
     if epic:
         ordered = cards_of_epic(ordered, epic.upper())
-    asked = [c | {"waits_on_answer": waits_for_answer(c)} for c in ordered]
+    asked = [
+        c
+        | {
+            "waits_on_answer": waits_for_answer(c),
+            "old_layout": rewrite_template(c) != "none",
+        }
+        for c in ordered
+    ]
     in_hand = frozenset(files_in_hand(main_folder()))
     return considered_cards(
         asked, size, frozenset(s.upper() for s in started), in_hand
@@ -478,6 +487,56 @@ def issue_rewrite_template_cmd(identifier: str):
     if not issue:
         raise click.ClickException(f"Issue not found: {identifier}")
     echo_json(rewrite_template(issue))
+
+
+@issue_group.command("wording")
+@click.argument("identifier")
+def issue_wording_cmd(identifier: str):
+    api = bearer_token()
+    issue = get_issue(api, identifier)
+    if not issue:
+        raise click.ClickException(f"Issue not found: {identifier}")
+    echo_json(card_wording(issue, list_comments(api, identifier)))
+
+
+@issue_group.command("can-revise")
+@click.argument("identifier")
+def issue_can_revise_cmd(identifier: str):
+    _, refusal = card_to_revise(bearer_token(), identifier)
+    echo_json({"can_revise": refusal is None, "reason": refusal})
+
+
+@issue_group.command("revise")
+@click.argument("identifier")
+@click.option(
+    "--title",
+    required=True,
+    help="Inline text, @path to read a file, or - to read stdin",
+)
+@click.option(
+    "--description",
+    required=True,
+    help="Inline text, @path to read a file, or - to read stdin",
+)
+def issue_revise_cmd(identifier: str, title: str, description: str):
+    api = bearer_token()
+    new_title = read_text_arg(title).strip()
+    new_description = read_text_arg(description)
+    issue, refusal = card_to_revise(api, identifier)
+    if refusal:
+        raise click.ClickException(refusal)
+    echo_json(
+        update_issue(
+            api, issue["id"], title=new_title, description=new_description
+        )
+    )
+
+
+def card_to_revise(api: str, identifier: str) -> tuple[dict, str | None]:
+    issue = get_issue(api, identifier)
+    if not issue:
+        raise click.ClickException(f"Issue not found: {identifier}")
+    return issue, revision_refusal(issue, project_config().get("project"))
 
 
 @issue_group.command("block")

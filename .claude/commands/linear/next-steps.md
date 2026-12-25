@@ -134,6 +134,7 @@ Cards that don't depend on each other can run side by side, so next-steps names 
 
 - **Blockers:** a card is out while any card blocking it is not Done, wherever that blocker sits. A blocker that is Done doesn't count.
 - **Answers:** a card is out while a lesson question on it has no answer.
+- **Layout:** a story or bug still in the old layout, filed before cards opened with a part for the reader, is out until `/linear:plan-work <card>` has revised it. The reason names that command.
 
 A file name that two cards share never holds one out: each card runs in its own worktree, and the merge, one card at a time, sorts out a shared file.
 
