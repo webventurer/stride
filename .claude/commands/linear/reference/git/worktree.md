@@ -94,6 +94,14 @@ The paths linked are:
 - **`.claude/settings.local.json`**, where stride's hooks are configured.
 - **The parent's venv**, `.venv` or `venv`, so Python runs straight away in the worktree.
 - **Every path in the `worktree-links` list** in the parent's `.stride.json`, the git-ignored files the repository's own commit hooks read, such as a `.semgrep/` rules folder. A path the parent lacks is reported, and a name with a space, a wildcard, a leading `/` or a `..` is refused.
+- **Every borrowed link**, for a project that borrows skills or hooks from another repo. A link is borrowed when git ignores it in the parent and following it to the end lands outside the parent. No setting names them.
+
+Borrowed links are looked for at any depth inside `.claude/`, `.codex/` and `.agents/`, and at the top level of the project for links to folders, such as a rules folder a borrowed hook reads. When `.claude`, `.codex` or `.agents` is itself a borrowed link, the worktree gets a real folder with a link to each thing inside it. These are left out:
+
+- **A top-level link to a file,** such as `.env`
+- **A top-level link to the root of another repository, or to a folder holding a `.env` file,** so a worktree stays without paid keys
+- **A link that ends inside `~/.claude`,** the person's own settings
+- **A link that leads nowhere**
 
 A path is linked only when the parent has it and the worktree doesn't. A path the branch tracks, or one linked earlier, is left alone. `.claude/worktrees` is never linked, even though stride's section lists it: the worktree sits inside that folder, so a link would point back at itself and its siblings. Each link is added to the repository's shared `info/exclude` without a trailing slash, because git matches a trailing-slash ignore line such as `.claude/tools/` only against a real folder, never against a link. Without that line every linked folder would show in `git status` as untracked.
 
@@ -103,9 +111,9 @@ After the settings are shared, run the linking script with the two absolute path
 "$main_repo/.claude/tools/link_stride_install.sh" "$main_repo" "$worktree"
 ```
 
-It prints one line naming what it linked, and one naming each `worktree-links` path the parent lacks. When nothing was linked and nothing is missing, it prints nothing. That's the case for a repo with no stride section, no venv and no `worktree-links`.
+It prints one line naming what it linked, one saying how many borrowed links it made, and one naming each `worktree-links` path the parent lacks. When nothing was linked and nothing is missing, it prints nothing. That's the case for a repo with no stride section, no venv, no `worktree-links` and no borrowed links.
 
-<mark>**A linked file is the parent's file.**</mark> Editing a linked skill, command or tool inside the worktree edits the parent's copy, and the change shows in every worktree at once. Those paths aren't the branch's to change. To change stride itself, edit it in the parent or reinstall.
+<mark>**A linked file is the parent's file.**</mark> Editing a linked skill, command or tool inside the worktree edits the parent's copy, and the change shows in every worktree at once. A borrowed file belongs to the repo that lends it, so editing one edits the lender's copy, for every project that borrows it. Those paths aren't the branch's to change. To change stride itself, edit it in the parent or reinstall.
 
 Scope: the venv link covers the common `.venv` / `venv` layout only. Poetry, Pipenv and Conda keep their environments outside the repo. No Windows symlink support yet. A linked venv's `VIRTUAL_ENV` points at the parent path, which is cosmetic, and the worktree always runs the parent's Python.
 
