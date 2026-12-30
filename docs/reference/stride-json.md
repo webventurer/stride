@@ -107,6 +107,8 @@ A new worktree is a fresh checkout, so it has none of the repository's git-ignor
 
 Every job in a batch shares the main checkout's copy, so a hook should read these files, not write to them. A path the main checkout doesn't have is reported by name in the setup output, and the rest of the setup carries on. A path with a space or a wildcard in it, one that starts with `/`, or one that contains `..`, is refused with a message and nothing is linked for it. A value that isn't a list of text is ignored with a message. A missing field links nothing extra. `/linear:setup` doesn't write this field.
 
+A project that borrows skills or hooks from another repo doesn't name them here. The setup carries over by itself each git-ignored link inside `.claude/`, `.codex/` or `.agents/`, and each top-level link to a folder, that ends outside the main checkout. It leaves out a top-level link to a file, to the root of another repository or to a folder holding a `.env` file, and any link that ends inside `~/.claude`. Editing a borrowed file in a worktree edits the lender's copy. Use `worktree-links` for ignored files and folders that aren't borrowed links.
+
 ## Keep the file out of git
 
 Add `.stride.json` to `.gitignore`:
